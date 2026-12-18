@@ -13,7 +13,7 @@ import {
   awardsData,
 } from '../data/portfolioData';
 import { Project } from '../types';
-import { EASE, Reveal, SectionHead } from './ui';
+import { EASE, Reveal, SectionHead, Rich } from './ui';
 import { ProteinCanvas } from './ProteinCanvas';
 import { Spectrum } from './Spectrum';
 
@@ -167,7 +167,7 @@ export const About: React.FC = () => {
     ['Licence', 'Registered Chemist (PRC, 2025)'],
     ['Degree', 'BS Biochemistry, Magna Cum Laude'],
     ['Languages', 'English, Filipino; French and Japanese (basic)'],
-    ['Off the bench', 'First violin, CBBC Symphony Orchestra'],
+    ['Music', 'Passionate violinist'],
   ];
   return (
     <section id="about" className={`${wrap} py-28 md:py-40`}>
@@ -222,8 +222,8 @@ const featured = [
     when: '2025 - 2026',
     where: 'De La Salle University - Manila',
     title: 'Bean-derived liprotide nanocarriers for curcumin',
-    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. My undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
-    meta: 'Accepted, Chemical Papers (Springer Nature). 1st of 5 authors.',
+    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Our undergraduate thesis, which received the Outstanding Undergraduate Thesis Award; mung albumin liprotides reached 91% curcumin encapsulation efficiency.',
+    meta: 'Accepted, Chemical Papers (Springer Nature). Co-first author (of 5).',
     visual: 'photo' as const,
   },
   {
@@ -287,7 +287,7 @@ const FeaturedVisual: React.FC<{ kind: 'photo' | 'spectrum' | 'protein' }> = ({ 
           <Spectrum className="w-full" />
         </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 4.</span> Schematic MS spectrum (illustrative, not measured data).
+          <span className="text-muted">Fig. 4.</span> Illustrative MS/MS spectrum of a hypothetical phosphopeptide, VLE(pS)PEGLFR, at 2+. Fragment m/z values are computed; the dominant peak is the neutral loss of phosphoric acid (98 Da) typical of phosphoserine. Intensities are not measured data.
         </figcaption>
       </figure>
     );
@@ -378,8 +378,8 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <h3 className="mt-8 font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight">{project.title}</h3>
-              <p className="mt-3 text-muted">{project.subtitle}</p>
+              <h3 className="mt-8 font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight"><Rich text={project.title} /></h3>
+              <p className="mt-3 text-muted"><Rich text={project.subtitle} /></p>
               <p className="mt-6 text-sm">
                 <span className="text-faint">Role: </span>
                 {project.role}
@@ -390,23 +390,27 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
                   {project.publicationInfo.journal} ({project.publicationInfo.publisher}), {project.publicationInfo.authorship}
                 </p>
               )}
-              <p className="mt-8 text-lg leading-relaxed text-paper/90">{project.abstract}</p>
+              <p className="mt-8 text-lg leading-relaxed text-paper/90"><Rich text={project.abstract} /></p>
+              {project.methodologies.length > 0 && (<>
               <h4 className="mt-10 mb-3 text-sm text-faint">Methods</h4>
               <ul className="space-y-2 text-sm text-muted leading-relaxed">
                 {project.methodologies.map((m) => (
                   <li key={m} className="pl-4 relative before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-px before:bg-accent">
-                    {m}
+                    <Rich text={m} />
                   </li>
                 ))}
               </ul>
+              </>)}
+              {project.keyOutcomes.length > 0 && (<>
               <h4 className="mt-8 mb-3 text-sm text-faint">Outcomes</h4>
               <ul className="space-y-2 text-sm leading-relaxed">
                 {project.keyOutcomes.map((m) => (
                   <li key={m} className="pl-4 relative before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-px before:bg-paper">
-                    {m}
+                    <Rich text={m} />
                   </li>
                 ))}
               </ul>
+              </>)}
               {project.tools.length > 0 && (
                 <p className="mt-8 text-sm text-muted">
                   <span className="text-faint">Tools: </span>
@@ -442,7 +446,7 @@ export const ResearchIndex: React.FC = () => {
               >
                 <span className="col-span-3 md:col-span-2 text-sm text-faint tabular-nums">{p.date}</span>
                 <span className="col-span-9 md:col-span-6 text-lg md:text-xl leading-snug transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-2">
-                  {p.title}
+                  <Rich text={p.title} />
                 </span>
                 <span className="hidden md:block col-span-2 text-sm text-muted">{p.category}</span>
                 <span className="hidden md:flex col-span-2 justify-end items-center gap-2 text-sm text-muted group-hover:text-paper transition-colors">
@@ -464,12 +468,15 @@ const place = (lon: number, lat: number) => [40 + (lon - 100) * 12, 40 + (40 - l
 const MNL = place(121.0, 14.6);
 const stops = [
   { name: 'Singapore', sub: 'NUS Science Summer Institute; AOAC SEA training, 2025', at: place(103.8, 1.35), end: false },
-  { name: 'Taipei', sub: 'Academia Sinica, Institute of Chemistry, 2026', at: place(121.56, 25.03), end: false },
+  { name: 'Taipei', sub: 'Academia Sinica, Institute of Chemistry, 2026', at: place(121.56, 25.03), end: true },
   { name: 'Tokyo', sub: 'GCI World 2026, The University of Tokyo', at: place(139.7, 35.68), end: true },
 ];
 
 export const Journey: React.FC = () => {
   const reduce = useReducedMotion();
+  const mapRef = useRef<SVGSVGElement>(null);
+  const seen = useInView(mapRef, { once: true, amount: 0.25 });
+  const show = reduce || seen;
   const arc = (a: readonly [number, number], b: readonly [number, number]) => {
     const mx = (a[0] + b[0]) / 2;
     const my = (a[1] + b[1]) / 2;
@@ -487,7 +494,7 @@ export const Journey: React.FC = () => {
           </p>
         </Reveal>
         <div className="lg:col-span-8">
-          <svg viewBox="0 0 640 580" className="w-full" role="img" aria-label="Arcs from Manila to Singapore, Taipei and Tokyo">
+          <svg ref={mapRef} viewBox="0 30 640 520" className="w-full" role="img" aria-label="Arcs from Manila to Singapore, Taipei and Tokyo">
             {/* faint graticule */}
             {Array.from({ length: 9 }).map((_, i) => (
               <line key={`v${i}`} x1={i * 80} y1={0} x2={i * 80} y2={580} stroke="#1b1b1d" />
@@ -503,8 +510,7 @@ export const Journey: React.FC = () => {
                 stroke="#e34234"
                 strokeWidth={1.25}
                 initial={reduce ? false : { pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: '-20%' }}
+                animate={show ? { pathLength: 1 } : undefined}
                 transition={{ duration: 1.6, ease: EASE, delay: 0.2 + i * 0.35 }}
               />
             ))}
@@ -517,8 +523,7 @@ export const Journey: React.FC = () => {
               <motion.g
                 key={s.name}
                 initial={reduce ? false : { opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
+                animate={show ? { opacity: 1 } : undefined}
                 transition={{ duration: 0.8, delay: 1.2 + i * 0.35 }}
               >
                 <circle cx={s.at[0]} cy={s.at[1]} r={3.5} fill="#ebe8e2" />
@@ -558,7 +563,7 @@ export const Experience: React.FC = () => (
               <ul className="mt-5 space-y-2 text-sm md:text-base text-paper/80 leading-relaxed max-w-3xl">
                 {e.description.map((d) => (
                   <li key={d} className="pl-4 relative before:absolute before:left-0 before:top-[0.7em] before:w-1.5 before:h-px before:bg-accent">
-                    {d}
+                    <Rich text={d} />
                   </li>
                 ))}
               </ul>

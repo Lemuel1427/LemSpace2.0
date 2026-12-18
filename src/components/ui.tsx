@@ -66,3 +66,12 @@ export const useSmoothScroll = () => {
     };
   }, []);
 };
+
+/** Renders text with *asterisk-marked* spans in italics (for scientific names). */
+export const Rich: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {text.split(/(\*[^*]+\*)/g).map((part, i) =>
+      part.startsWith('*') && part.endsWith('*') && part.length > 2 ? <em key={i}>{part.slice(1, -1)}</em> : <React.Fragment key={i}>{part}</React.Fragment>
+    )}
+  </>
+);
