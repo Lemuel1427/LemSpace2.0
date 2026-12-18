@@ -497,7 +497,7 @@ export const experienceData: ExperienceItem[] = [
       "Conducted analytical method validation in accordance with ICH guidelines (linearity, accuracy, precision, specificity, forced degradation).",
       "Ensured adherence to ISO/IEC 17025:2017 standards through environmental monitoring, reagent lifecycle management, chemical inventory, calibration logs, SST verification, and hazardous waste disposal."
     ],
-    skillsUsed: ["HPLC", "Agilent OpenLab CDS", "Method Validation (ICH)", "ISO/IEC 17025", "GLP/GDP", "Sample Preparation"]
+    skillsUsed: ["HPLC", "Method Validation (ICH)", "ISO/IEC 17025", "GLP/GDP", "Sample Preparation"]
   },
   {
     id: "dlsu-cosca",
@@ -643,7 +643,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "Thermo Orbitrap Fusion Lumos Tribrid MS", context: "LC-MS/MS DDA & targeted proteomics", type: "instrument" },
       { name: "Dionex UltiMate 3000 UHPLC", context: "Nano/micro-flow chromatographic separation", type: "instrument" },
-      { name: "Agilent HPLC (OpenLab CDS)", context: "API potency assays & ICH method validation", type: "instrument" },
+      { name: "Agilent HPLC", context: "API potency assays & ICH method validation", type: "instrument" },
       { name: "Ni-NTA/Fe3+ IMAC Enrichment", context: "Phosphopeptide isolation", type: "technique" },
       { name: "StageTip C18 / SDB-XC Desalting", context: "Peptide clean-up for MS", type: "technique" },
       { name: "Mammalian Cell Culture", context: "HEK293, PC9, GL01 lines, aseptic protocols", type: "technique" },
