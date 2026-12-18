@@ -3,7 +3,6 @@ import { Project, ExperienceItem, EducationItem, TrainingItem, MembershipItem, S
 export const personalInfo = {
   name: "Lemuel Angelo Rayel",
   title: "Registered Chemist (RCh) & Data Scientist",
-  shortBio: "Bridging analytical biochemistry and computational data science to advance proteomics, metabolomics, and targeted drug delivery.",
   fullBio: `I am a Registered Chemist and a Data Science graduate student from the Philippines, drawn to the place where experimental and computational biochemistry meet data science.
 
 I started at the bench, where I could test a system directly and question what we think we know. That made me curious about the known unknowns: why proteins and small molecules interact the way they do, and what mechanism sits behind an effect. Then I got just as curious about the unknown unknowns, the patterns hiding in all the molecular data we now collect. I don't want to pick one, though. So I'm learning three things: experiments to test a biochemical system, molecular modeling and simulation to explain its mechanisms, and data science to find the questions we haven't thought to ask yet.`,
@@ -11,14 +10,7 @@ I started at the bench, where I could test a system directly and question what w
   location: "San Pedro, Laguna & Manila, Philippines",
   linkedIn: "https://www.linkedin.com/in/lemuel-angelo-rayel",
   linkedInDisplay: "Lemuel Angelo Rayel",
-  github: "https://github.com/lemuel-rayel",
-  cvDownloadName: "Lemuel_Angelo_Rayel_CV.pdf",
-  stats: [
-    { label: "Academic Standing", value: "Magna Cum Laude", detail: "cGPA 3.7 / 4.0 (DLSU)" },
-    { label: "Licensure", value: "Registered Chemist", detail: "PRC Chemist Licensure (RCh)" },
-    { label: "Publications & Theses", value: "Springer Nature", detail: "1st Author (Chemical Papers)" },
-    { label: "International Research", value: "Academia Sinica", detail: "Institute of Chemistry, Taiwan" }
-  ]
+  github: "https://github.com/Lemuel1427"
 };
 
 export const projectsData: Project[] = [
@@ -127,8 +119,8 @@ export const projectsData: Project[] = [
     ],
     tools: ["Thermo Orbitrap Fusion Lumos", "Dionex UltiMate 3000", "Proteome Discoverer", "Skyline", "RStudio", "Bioconductor"],
     keyOutcomes: [
-      "Identified critical kinase hyperactivity z-scores in EGFR-mutant cancer pathways",
-      "Optimized 54-peptide spike-in LC gradient program with highest consensus accuracy"
+      "Inferred kinase activity with KSEA and linked the findings (e.g., endocytosis, glycolysis) to EGFR-mutant PC9 biology",
+      "Recommended the best of five LC gradient methods by composite ranking of accuracy, identification confidence, and signal intensity"
     ],
     featured: true
   },
@@ -417,7 +409,7 @@ export const experienceData: ExperienceItem[] = [
     description: [
       "Extracted, digested, and purified PC9 lung adenocarcinoma proteins; isolated phosphopeptides using Ni-NTA/Fe3+ IMAC and StageTip micro-columns.",
       "Operated Thermo Scientific UltiMate 3000 UHPLC and Orbitrap Fusion Lumos Tribrid Mass Spectrometer with Xcalibur and Proteome Discoverer.",
-      "Evaluated 5 LC gradient programs via targeted MRM-HR in Skyline with a 54-peptide spike-in panel, optimizing chromatographic resolution and mass accuracy.",
+      "Evaluated 5 LC gradient programs via targeted MRM-HR in Skyline with a 54-peptide spike-in panel and recommended the optimal method.",
       "Engineered an NNLS deconvolution engine with Bayesian Information Criterion (BIC) in Python/Streamlit for 15N isotopic labeling efficiency quantification, resolving 9 software defects.",
       "Designed a differential correlation (rewiring) pipeline across four lung cancer proteomic cohorts in R, benchmarked against differential abundance, WGCNA, and STRING, and nominated rewired composite biomarkers."
     ],
