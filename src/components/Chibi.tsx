@@ -7,7 +7,7 @@ const IGNORE = 'a,button,input,textarea,select,label,summary,img,svg,canvas,vide
 const BASE = `${import.meta.env.BASE_URL}img/`;
 // Safari only renders transparency from HEVC-with-alpha; other browsers use VP9 WebM with alpha.
 const isWebKit = typeof navigator !== 'undefined' && /Apple/.test(navigator.vendor);
-const SRC = isWebKit ? `${BASE}chibi.mov?v=2` : `${BASE}chibi.webm?v=2`;
+const SRC = isWebKit ? `${BASE}chibi.mov?v=3` : `${BASE}chibi.webm?v=3`;
 
 export const ChibiPeek: React.FC = () => {
   const reduce = useReducedMotion();
