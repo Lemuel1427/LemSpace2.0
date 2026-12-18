@@ -34,7 +34,6 @@
   }
 }
 
-/* Lenis smooth scroll */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -46,7 +45,6 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Underline that sweeps in on hover */
 .link-sweep {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
@@ -82,7 +80,7 @@ html.lenis body {
   .cv-doc li, .cv-doc .break-inside-avoid { break-inside: avoid; }
 }
 
-/* Chibi peek: the clip itself hides and reappears; fade the first and last few frames so no sliver pops in. */
+/* Fade the first and last frames so no sliver of the chibi pops in at the screen edge. */
 .cb-peek { animation: cb-fade 3.4s linear forwards; }
 @keyframes cb-fade {
   0% { opacity: 0; }

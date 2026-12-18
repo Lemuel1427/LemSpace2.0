@@ -2,11 +2,7 @@ import React, { useEffect, useRef } from 'react';
 
 type Segment = { chain: string; pts: [number, number, number][] };
 
-/**
- * Slowly rotating C-alpha trace of the RIPK1 kinase domain dimer (PDB 6RLN).
- * Draws itself in on first view, leans gently toward the cursor, and pauses
- * when off screen. Shows a still frame when reduced motion is preferred.
- */
+/** C-alpha trace of the RIPK1 kinase domain dimer (PDB 6RLN); data in public/data/ripk1_6rln_ca.json. */
 export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> = ({ className, drawInMs = 2600 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

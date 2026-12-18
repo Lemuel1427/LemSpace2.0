@@ -5,10 +5,10 @@ import { EASE } from './ui';
 /** Animated vector redraw of the site logo: an L outline with stacked ridge lines and a dot grid. */
 const N = 15;
 const STEPS = 64;
-const X0 = 52; // left edge of the L frame
-const X1 = 440; // right corner of the base
-const TOP = 105; // top-left corner of the frame
-const CORNER = 383; // y of the right corner
+const X0 = 52;
+const X1 = 440;
+const TOP = 105;
+const CORNER = 383;
 
 const ridge = (i: number, wave: number) => {
   const t = i / (N - 1);

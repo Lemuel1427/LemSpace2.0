@@ -30,8 +30,8 @@ export const PAIRS: { a: string; b: string; unstable: number; stable: number }[]
   { a: 'MLPH', b: 'MUC5AC', unstable: -0.25, stable: 0.34 },
 ];
 
-const POS = [227, 66, 52]; // vermilion
-const NEG = [124, 154, 186]; // cool grey-blue
+const POS = [227, 66, 52];
+const NEG = [124, 154, 186];
 const HOLD = 2600;
 const MOVE = 1600;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -81,7 +81,6 @@ const Legend: React.FC<{ state: number }> = ({ state }) => (
   </div>
 );
 
-/* ------------------------------------------------------------ Ring network */
 export const RewiringRing: React.FC<{ className?: string }> = ({ className }) => {
   const wrap = useRef<HTMLDivElement>(null);
   const paths = useRef<(SVGPathElement | null)[]>([]);
@@ -116,7 +115,7 @@ export const RewiringRing: React.FC<{ className?: string }> = ({ className }) =>
     });
   };
   const state = useToggle(wrap, paint);
-  useEffect(() => paint(0), []); // initial frame and reduced motion
+  useEffect(() => paint(0), []);
 
   return (
     <div ref={wrap} className={className}>

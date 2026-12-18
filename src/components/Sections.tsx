@@ -20,7 +20,6 @@ import { LogoMark } from './LogoMark';
 
 const wrap = 'max-w-[1320px] mx-auto px-6 md:px-10';
 
-/* ------------------------------------------------------------------ Nav */
 const links = [
   { n: '01', name: 'About', href: '#about' },
   { n: '02', name: 'Research', href: '#research' },
@@ -98,7 +97,6 @@ export const Nav: React.FC<{ onOpenCv: () => void }> = ({ onOpenCv }) => {
   );
 };
 
-/* ----------------------------------------------------------------- Hero */
 const NameLine: React.FC<{ children: React.ReactNode; delay: number; className?: string }> = ({ children, delay, className }) => {
   const reduce = useReducedMotion();
   return (
@@ -159,7 +157,6 @@ export const Hero: React.FC = () => {
   );
 };
 
-/* ---------------------------------------------------------------- About */
 export const About: React.FC = () => {
   const paras = personalInfo.fullBio.split(/\n\s*\n/);
   const facts = [
@@ -216,7 +213,6 @@ export const About: React.FC = () => {
   );
 };
 
-/* ----------------------------------------------- Featured (scroll-told) */
 const featured = [
   {
     key: 'liprotides',
@@ -342,7 +338,6 @@ export const Featured: React.FC = () => {
   );
 };
 
-/* ------------------------------------------------------ Research index */
 const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> = ({ project, onClose }) => {
   useEffect(() => {
     if (!project) return;
@@ -519,7 +514,6 @@ export const ResearchIndex: React.FC = () => {
   );
 };
 
-/* -------------------------------------------------------------- Journey */
 const place = (lon: number, lat: number) => [40 + (lon - 100) * 12, 40 + (40 - lat) * 12] as const;
 const MNL = place(121.0, 14.6);
 const stops = [
@@ -551,7 +545,6 @@ export const Journey: React.FC = () => {
         </Reveal>
         <div className="lg:col-span-8">
           <svg ref={mapRef} viewBox="0 30 640 520" className="w-full" role="img" aria-label="Arcs from Manila to Singapore, Taipei and Tokyo">
-            {/* faint graticule */}
             {Array.from({ length: 9 }).map((_, i) => (
               <line key={`v${i}`} x1={i * 80} y1={0} x2={i * 80} y2={580} stroke="#1b1b1d" />
             ))}
@@ -606,7 +599,6 @@ export const Journey: React.FC = () => {
   );
 };
 
-/* ----------------------------------------------------------- Experience */
 export const Experience: React.FC = () => (
   <section id="experience" className={`${wrap} py-28 md:py-40`}>
     <SectionHead num="03" title="Experience" />
@@ -648,7 +640,6 @@ export const Experience: React.FC = () => (
   </section>
 );
 
-/* ------------------------------------------------------------ Education */
 export const Education: React.FC = () => (
   <section id="education" className={`${wrap} py-28 md:py-40`}>
     <SectionHead num="04" title="Education & training" />
@@ -695,7 +686,6 @@ export const Education: React.FC = () => (
   </section>
 );
 
-/* -------------------------------------------------------------- Honors */
 export const Honors: React.FC = () => {
   const certs = certificationsData.filter((c) => c.category !== 'Licensure');
   return (
@@ -748,7 +738,6 @@ export const Honors: React.FC = () => {
   );
 };
 
-/* --------------------------------------------------------------- Skills */
 export const Skills: React.FC = () => (
   <section className={`${wrap} pb-28 md:pb-40`}>
     <Reveal>
@@ -772,7 +761,6 @@ export const Skills: React.FC = () => (
   </section>
 );
 
-/* -------------------------------------------------------------- Contact */
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const copy = () => {
@@ -825,7 +813,6 @@ export const Contact: React.FC = () => {
   );
 };
 
-/* --------------------------------------------------------------- Footer */
 export const Footer: React.FC = () => (
   <footer className={`${wrap} py-10 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-sm text-faint`}>
     <span>&copy; {new Date().getFullYear()} Lemuel Angelo Rayel</span>
