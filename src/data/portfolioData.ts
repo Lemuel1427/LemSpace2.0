@@ -218,7 +218,7 @@ export const projectsData: Project[] = [
       "Standardized data entry protocols for the census platform",
       "Technical training and data governance protocols for local officials"
     ],
-    tools: [],
+    tools: ["Google Forms"],
     keyOutcomes: [
       "Successfully transitioned over 1,000 resident records into a secure digital infrastructure",
       "Enabled data-driven resource allocation by moving from manual records to a centralized digital system"
@@ -232,8 +232,8 @@ export const projectsData: Project[] = [
     role: "Co-creator & Algorithm Specialist",
     status: "Completed Project",
     date: "2024",
-    summary: "Co-created a medicine recommender application using cosine similarity scores, showcasing skill in similarity-based algorithms and their potential for personalized healthcare solutions—relevant to data-driven approaches in neuroscience.",
-    abstract: "Personalized healthcare requires matching patient-specific profiles with pharmacological therapeutic alternatives. Developed a content-based recommendation system employing cosine similarity metrics across multi-dimensional biochemical feature vectors and active ingredient profiles. The architecture demonstrates how similarity-based ranking algorithms can optimize personalized treatment strategies and neuro-pharmacological interventions.",
+    summary: "Co-created a medicine recommender application using cosine similarity scores, showcasing skill in similarity-based algorithms and their potential for personalized healthcare solutions.",
+    abstract: "Personalized healthcare requires matching patient-specific profiles with pharmacological therapeutic alternatives. Developed a content-based recommendation system employing cosine similarity metrics across multi-dimensional biochemical feature vectors and active ingredient profiles. The architecture demonstrates how similarity-based ranking algorithms can optimize personalized treatment strategies.",
     methodologies: [
       "Pharmacological feature extraction and vector space embedding",
       "Cosine similarity scoring across high-dimensional drug attribute matrices",
@@ -244,7 +244,7 @@ export const projectsData: Project[] = [
     keyOutcomes: [
       "Built an interactive similarity recommender delivering rapid drug alternative suggestions",
       "Achieved robust ranking accuracy across multi-indication pharmaceutical datasets",
-      "Highlighted algorithmic translation potential for personalized clinical therapeutics and neuroscience"
+      "Highlighted algorithmic translation potential for personalized clinical therapeutics"
     ],
     featured: false
   },
@@ -280,8 +280,8 @@ export const projectsData: Project[] = [
     role: "Co-builder & Computer Vision Specialist",
     status: "Completed Project",
     date: "2024",
-    summary: "Co-built a wildfire prediction model using convolutional neural networks (CNNs) on satellite imagery, evidencing proficiency in deep learning for image-based prediction tasks, which parallels techniques used in analyzing brain imaging data.",
-    abstract: "Early wildfire risk detection is vital for ecological conservation and disaster mitigation. Designed and trained convolutional neural network (CNN) architectures on multi-spectral satellite imagery and environmental covariates to predict high-probability ignition zones. The spatial feature representation and receptive field architectures directly parallel computer vision techniques used in high-resolution neuroimaging analysis.",
+    summary: "Co-built a wildfire prediction model using convolutional neural networks (CNNs) on satellite imagery, evidencing proficiency in deep learning for image-based prediction tasks.",
+    abstract: "Early wildfire risk detection is vital for ecological conservation and disaster mitigation. Designed and trained convolutional neural network (CNN) architectures on multi-spectral satellite imagery and environmental covariates to predict high-probability ignition zones.",
     methodologies: [
       "Multi-spectral satellite imagery preprocessing, normalization, and patch augmentation",
       "Deep convolutional neural network (CNN) architecture design and fine-tuning",
@@ -291,7 +291,6 @@ export const projectsData: Project[] = [
     tools: ["Python", "PyTorch / TensorFlow", "CNNs", "Computer Vision", "Satellite Imagery (GIS)", "Scikit-Learn"],
     keyOutcomes: [
       "Trained high-accuracy CNN model for localized wildfire ignition and spread forecasting",
-      "Demonstrated cross-domain adaptability of image deep learning pipelines to medical and neuroimaging datasets",
       "Successfully mitigated class imbalance in remote sensing datasets using weighted focal loss"
     ],
     featured: false
@@ -443,7 +442,7 @@ export const experienceData: ExperienceItem[] = [
     id: "academia-sinica",
     role: "Proteomics Laboratory Intern",
     organization: "Academia Sinica, Institute of Chemistry",
-    department: "Laboratory of Biological Mass Spectrometry",
+    department: "Yu-Ju Chen Lab",
     location: "Taipei, Taiwan",
     period: "Jun 2026 - Sep 2026",
     type: "Research",
@@ -490,7 +489,6 @@ export const experienceData: ExperienceItem[] = [
     id: "xprt-analyst",
     role: "Pharmaceutical Laboratory Analyst Intern",
     organization: "XPRT Analytical Services Corporation",
-    department: "Analytical Chemistry & Quality Control",
     location: "Makati City, Philippines",
     period: "Jun 2025 - Aug 2025",
     type: "Laboratory & QC",
@@ -542,8 +540,7 @@ export const educationData: EducationItem[] = [
     focusAreas: [
       "Advanced Machine Learning & Deep Learning",
       "High-Dimensional Statistical Inference",
-      "Big Data Architectures & Cloud Computing",
-      "Computational Omics & Biological Data Mining"
+      "Computational Omics"
     ]
   },
   {
@@ -557,7 +554,7 @@ export const educationData: EducationItem[] = [
     thesis: "Preparation and Evaluation of Bean-Derived Liprotide Nanocarriers to Enhance Curcumin Cytotoxicity Against HT-29 Colorectal Cancer Cells",
     focusAreas: [
       "Organic, Analytical, & Physical Chemistry",
-      "Biochemical Reaction Kinetics & Biomembranes",
+      "Drug Delivery & Nanoformulation",
       "Bioinformatics & Python for Scientific Computing",
       "Interdisciplinary Data Science Integration"
     ]
@@ -662,10 +659,10 @@ export const skillCategories: SkillCategory[] = [
     iconName: "Binary",
     skills: [
       { name: "Python (NumPy, Pandas, SciPy)", context: "Algorithmic data processing & analysis", type: "software" },
-      { name: "Scikit-Learn & PyTorch", context: "Statistical machine learning & modeling", type: "software" },
+      { name: "Scikit-Learn (basic PyTorch)", context: "Statistical machine learning & modeling", type: "software" },
       { name: "R & RStudio (Bioconductor)", context: "PCA, Pearson correlation, KSEA, GO/KEGG", type: "software" },
       { name: "Streamlit", context: "Scientific web apps & analytical pipelines", type: "software" },
-      { name: "TypeScript / JavaScript", context: "Full-stack scientific interfaces", type: "software" },
+      { name: "TypeScript / JavaScript", context: "Web interfaces for scientific tools", type: "software" },
       { name: "Plotly, Seaborn & Matplotlib", context: "Publication-grade (300 DPI) visualization", type: "software" },
       { name: "MATLAB & OriginPro", context: "Numerical modeling & curve fitting", type: "software" }
     ]
