@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Printer, Mail, Phone, MapPin, Linkedin } from 'lucide-react';
 import { Rich } from './ui';
 import { personalInfo, experienceData, educationData, certificationsData, projectsData } from '../data/portfolioData';
@@ -29,20 +30,20 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
     window.print();
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-[#0A0A0B]/90 backdrop-blur-md animate-in fade-in"
+      className="cv-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-[#0A0A0B]/90 backdrop-blur-md animate-in fade-in"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] my-auto bg-[#141416] border border-[#27272A] shadow-2xl flex flex-col text-left overflow-hidden"
+        className="cv-card relative w-full max-w-4xl max-h-[90vh] my-auto bg-[#141416] border border-[#27272A] shadow-2xl flex flex-col text-left overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Subtle vermillion hairline accent */}
         <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#E34234]" />
 
         {/* CV Modal Toolbar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1C1C1F] bg-[#141416] shrink-0">
+        <div className="cv-toolbar flex items-center justify-between px-6 py-4 border-b border-[#1C1C1F] bg-[#141416] shrink-0">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#E34234]" />
             <h3 className="text-xs font-mono uppercase tracking-widest text-white">
@@ -71,7 +72,7 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
         </div>
 
         {/* Scrollable CV Document Body */}
-        <div className="p-6 sm:p-10 overflow-y-auto space-y-8 bg-[#0A0A0B] text-[#A1A1AA] print:bg-white print:text-black text-sm">
+        <div className="cv-doc p-6 sm:p-10 overflow-y-auto space-y-8 bg-[#0A0A0B] text-[#A1A1AA] print:bg-white print:text-black text-sm">
           
           {/* Header */}
           <div className="border-b border-[#1C1C1F] pb-6">
@@ -206,5 +207,7 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
 
       </div>
     </div>
+  ,
+    document.body
   );
 };
