@@ -615,7 +615,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "StageTip C18 / SDB-XC Desalting", context: "Peptide clean-up for MS", type: "technique" },
       { name: "Mammalian Cell Culture", context: "HEK293, PC9, GL01 lines, aseptic protocols", type: "technique" },
       { name: "ELISA & TRIzol RNA Extraction", context: "Immune biomarker & nucleic acid quantification", type: "technique" },
-      { name: "Powder XRD & SEM", context: "Nanomaterial characterization (NUS)", type: "instrument" }
+      { name: "Powder XRD & SEM", context: "Nanomaterial characterization (NUS)", type: "instrument" },
+      { name: "ISO/IEC 17025:2017 & GLP/GDP", context: "Regulatory laboratory compliance & ALCOA+", type: "standard" }
     ]
   },
   {
