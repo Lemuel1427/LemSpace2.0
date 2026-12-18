@@ -52,15 +52,9 @@ export const SkillsSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-[#71717A] uppercase text-xs tracking-[0.3em] font-semibold mb-3">
-              Core Competencies
-            </h2>
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white">
               Skills & Scientific Toolchain
             </h3>
-            <p className="mt-3 text-[#A1A1AA] text-base leading-relaxed">
-              Synthesizing bench-top experimental protocols, ISO regulatory standards, and computational algorithms.
-            </p>
           </div>
 
           {/* Quick Skill Search */}
@@ -100,9 +94,6 @@ export const SkillsSection: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="text-sm font-medium text-white">{skill.name}</span>
-                    <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-[#0A0A0B] text-[#A1A1AA] border border-[#27272A]">
-                      {skill.type || 'technique'}
-                    </span>
                   </div>
                   {skill.context && (
                     <p className="mt-2 text-xs text-[#71717A] leading-relaxed font-mono">
@@ -193,11 +184,6 @@ export const SkillsSection: React.FC = () => {
                           {skill.name}
                         </span>
                       </div>
-                      {skill.type && (
-                        <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-[#141416] text-[#71717A] border border-[#27272A]">
-                          {skill.type}
-                        </span>
-                      )}
                     </div>
                     {skill.context && (
                       <p className="mt-2 text-xs text-[#71717A] font-mono pl-5 leading-relaxed">

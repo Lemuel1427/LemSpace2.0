@@ -15,7 +15,7 @@ export const AboutSection: React.FC = () => {
       icon: FlaskConical,
       title: 'Targeted Proteomics & Mass Spectrometry',
       description:
-        'Hands-on operation of Thermo Scientific Orbitrap Fusion Lumos Tribrid MS and Dionex UltiMate 3000 UHPLC. Expert in Ni-NTA/Fe3+ IMAC phosphopeptide enrichment, StageTip desalting, and LC gradient optimization via Skyline and Proteome Discoverer.'
+        'Hands-on operation of Thermo Scientific Orbitrap Fusion Lumos Tribrid MS and Dionex UltiMate 3000 UHPLC. Experience with Ni-NTA/Fe3+ IMAC phosphopeptide enrichment, StageTip desalting, and LC gradient optimization via Skyline and Proteome Discoverer.'
     },
     {
       icon: Binary,
@@ -43,15 +43,9 @@ export const AboutSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="max-w-3xl">
-          <h2 className="text-[#71717A] uppercase text-xs tracking-[0.3em] font-semibold mb-3">
-            Biography & Research Trajectory
-          </h2>
           <h3 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white leading-tight">
-            Uniting Analytical Chemistry with <span className="font-normal text-white">High-Dimensional Data Science</span>
+            About
           </h3>
-          <p className="mt-4 text-[#A1A1AA] text-base leading-relaxed">
-            Registered Chemist (RCh) motivated to solve complex biochemical challenges by combining bench-top physical rigor with algorithmic machine learning and computational statistics.
-          </p>
         </div>
 
         {/* Biography Deep Dive */}
@@ -65,7 +59,7 @@ export const AboutSection: React.FC = () => {
               To expand my technical capabilities in high-throughput structural biology, I completed specialized proteomics research at <strong className="text-white font-medium">Academia Sinica Institute of Chemistry (Taipei, Taiwan)</strong> in the Laboratory of Biological Mass Spectrometry. There, I characterized lung adenocarcinoma phosphoproteomes using the Thermo Orbitrap Fusion Lumos Tribrid and built computational tools implementing <strong className="text-white font-medium">NNLS deconvolution with BIC regularization</strong>.
             </p>
             <p>
-              Currently, I am advancing my studies as a <strong className="text-white font-medium">Master of Science in Data Science</strong> student at DLSU Manila while co-investigating botanical metabolomic discovery projects funded by the Philippine Institute of Traditional and Alternative Health Care (PITAHC) at the University of the Philippines Manila.
+              Currently, I am advancing my studies as a <strong className="text-white font-medium">Master of Science in Data Science</strong> student at DLSU Manila while co-investigating botanical metabolomic discovery projects proposed to the Philippine Institute of Traditional and Alternative Health Care (PITAHC) at the University of the Philippines Manila.
             </p>
             <p>
               Throughout my data science journey, I have co-developed diverse machine learning systems—from similarity-based medicine recommenders with cosine metrics and regional energy analytics dashboards, to convolutional neural networks (CNNs) for satellite wildfire risk prediction and ensemble classifiers for competitive game outcome forecasting.
@@ -85,11 +79,11 @@ export const AboutSection: React.FC = () => {
                   </div>
                   <div className="flex justify-between">
                     <span>French</span>
-                    <span className="text-[#71717A] font-mono">A2 / B1 (Reading)</span>
+                    <span className="text-[#71717A] font-mono">B1 reading, A2 otherwise</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Japanese</span>
-                    <span className="text-[#71717A] font-mono">A1 / A2 (Elementary)</span>
+                    <span className="text-[#71717A] font-mono">A2 reading, A1 otherwise</span>
                   </div>
                 </div>
               </div>

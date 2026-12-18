@@ -2,9 +2,9 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Omics & Proteomics' | 'Metabolomics & Drug Discovery' | 'Computational & ML' | 'Nanotechnology' | 'Community & Data Systems';
+  category: 'Omics & Proteomics' | 'Metabolomics & Drug Discovery' | 'Computational & ML' | 'Nanotechnology & Materials' | 'Community & Data Systems';
   role: string;
-  status: 'Accepted / Published' | 'Under Review' | 'Active Research' | 'Completed Thesis' | 'Completed Project';
+  status: 'Accepted' | 'Under Review' | 'Active Research' | 'Proposed' | 'Completed' | 'Completed Thesis' | 'Completed Project';
   date: string;
   summary: string;
   abstract: string;
@@ -45,6 +45,21 @@ export interface EducationItem {
   focusAreas: string[];
 }
 
+export interface TrainingItem {
+  id: string;
+  title: string;
+  institution: string;
+  location: string;
+  period: string;
+  summary?: string;
+}
+
+export interface MembershipItem {
+  name: string;
+  role: string;
+  period: string;
+}
+
 export interface SkillCategory {
   id: string;
   title: string;
@@ -62,7 +77,7 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   date: string;
-  category: 'Licensure' | 'Bioinformatics & Omics' | 'Data Science & Coding' | 'Laboratory Standards';
+  category: 'Licensure' | 'Bioinformatics & Omics' | 'Data Science & Coding' | 'Laboratory Standards' | 'Professional Development';
   highlight?: boolean;
 }
 

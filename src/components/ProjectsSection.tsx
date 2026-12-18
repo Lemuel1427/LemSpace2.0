@@ -17,7 +17,7 @@ export const ProjectsSection: React.FC = () => {
 
   const categories = [
     'All',
-    'Nanotechnology',
+    'Nanotechnology & Materials',
     'Computational & ML',
     'Metabolomics & Drug Discovery',
     'Omics & Proteomics',
@@ -44,15 +44,9 @@ export const ProjectsSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-[#71717A] uppercase text-xs tracking-[0.3em] font-semibold mb-3">
-              Research Showcase
-            </h2>
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white">
               Selected Works & Publications
             </h3>
-            <p className="mt-3 text-[#A1A1AA] text-base leading-relaxed">
-              Peer-reviewed publications, algorithmic deconvolution engines, and high-throughput omics investigations.
-            </p>
           </div>
 
           {/* Search Bar */}

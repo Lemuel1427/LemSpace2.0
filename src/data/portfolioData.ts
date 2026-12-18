@@ -1,10 +1,10 @@
-import { Project, ExperienceItem, EducationItem, SkillCategory, CertificationItem, AwardItem } from '../types';
+import { Project, ExperienceItem, EducationItem, TrainingItem, MembershipItem, SkillCategory, CertificationItem, AwardItem } from '../types';
 
 export const personalInfo = {
   name: "Lemuel Angelo Rayel",
   title: "Registered Chemist (RCh) & Data Scientist",
   shortBio: "Bridging analytical biochemistry and computational data science to advance proteomics, metabolomics, and targeted drug delivery.",
-  fullBio: `I am a Registered Chemist (RCh) and Data Science researcher based in the Philippines, currently completing my Master of Science in Data Science at De La Salle University - Manila after graduating Magna Cum Laude with a B.S. in Biochemistry (Minor in Data Science). 
+  fullBio: `I am a Registered Chemist (RCh) and Data Science researcher based in the Philippines, currently pursuing a Master of Science in Data Science at De La Salle University - Manila after graduating Magna Cum Laude with a B.S. in Biochemistry (Minor in Data Science). 
 
 My work unites wet-bench biochemistry with high-performance computational pipelines—ranging from LC-MS/MS mass spectrometry and proteomic deconvolution algorithms to molecular dynamics simulations and machine learning. Having conducted specialized proteomics training at Academia Sinica (Institute of Chemistry, Taiwan) and pharmaceutical validation under ISO/IEC 17025 standards, I focus on turning complex omics datasets into actionable clinical and therapeutic discoveries.`,
   email: "lemuel.rayel@gmail.com",
@@ -26,19 +26,19 @@ export const projectsData: Project[] = [
     id: "liprotides-curcumin",
     title: "Curcumin-Loaded Bean Liprotide Nanocarriers",
     subtitle: "Preparation & Cytotoxicity Evaluation Against HT-29 Colorectal Cancer Cells",
-    category: "Nanotechnology",
+    category: "Nanotechnology & Materials",
     role: "1st Author & Principal Researcher",
-    status: "Accepted / Published",
+    status: "Accepted",
     date: "2025 - 2026",
-    summary: "Formulated and characterized novel protein-fatty acid nanocarriers (liprotides) from mung bean and soybean proteins to enhance bioavailability and cytotoxicity of curcumin in cancer therapeutics.",
-    abstract: "Poor aqueous solubility and physiological stability limit the clinical efficacy of curcumin. This study established bean-derived liprotide complexes (protein-oleic acid assemblies) to encapsulate curcumin. Characterized via dynamic light scattering, spectrofluorimetry, and in vitro cytotoxicity assays against HT-29 colorectal adenocarcinoma cells, the formulation demonstrated marked enhancement of therapeutic bioavailability and selective cytotoxicity.",
+    summary: "Formulated and characterized novel protein-fatty acid nanocarriers (liprotides) from mung bean and soybean proteins to enhance the delivery and cytotoxicity of curcumin in cancer therapeutics.",
+    abstract: "Poor aqueous solubility and physiological stability limit the clinical efficacy of curcumin. This study established bean-derived liprotide complexes (protein-oleic acid assemblies) to encapsulate curcumin. Characterized via dynamic light scattering, spectrofluorimetry, and in vitro cytotoxicity assays against HT-29 colorectal adenocarcinoma cells, the formulation enhanced curcumin delivery and selective cytotoxicity.",
     methodologies: [
       "Liprotide complex synthesis and thermodynamic characterization",
       "Spectrophotometric encapsulation efficiency quantification",
       "Cell viability assays (MTT/cytotoxicity) on HT-29 colorectal cancer cells",
       "Statistical evaluation of IC50 dosage response curves"
     ],
-    tools: ["Spectrophotometry", "DLS", "GraphPad Prism", "OriginPro", "Cell Culture Facilities"],
+    tools: ["Spectrophotometry", "DLS", "OriginPro", "Cell Culture Facilities"],
     keyOutcomes: [
       "Accepted for publication in Chemical Papers (Springer Nature) as 1st of 5 authors",
       "Recipient of the Outstanding Undergraduate Thesis Award at De La Salle University - Manila",
@@ -57,8 +57,8 @@ export const projectsData: Project[] = [
     title: "15N Metabolic Labeling Efficiency Deconvolution Engine",
     subtitle: "Algorithmic Enhancement with Non-Negative Least Squares & BIC Penalization",
     category: "Computational & ML",
-    role: "Developer & Algorithm Specialist",
-    status: "Active Research",
+    role: "Developer",
+    status: "Completed",
     date: "2026",
     summary: "Developed mathematical deconvolution algorithms in Python and Streamlit to evaluate 15N isotopic labeling efficiency in heavy peptide internal standards for targeted proteomics.",
     abstract: "Conducted at Academia Sinica Institute of Chemistry (Taipei, Taiwan). Traditional labeling efficiency estimators suffered from rigid single/dual-population assumptions. Built an NNLS algorithm across a 0-100% labeling grid with Bayesian Information Criterion (BIC) penalty to prevent overfitting to detector noise, integrating bootstrap confidence resampling and 300 DPI visualization exports.",
@@ -83,33 +83,32 @@ export const projectsData: Project[] = [
     subtitle: "Metabolomic & Cytotoxic Evaluation for Anticancer Lead Discovery",
     category: "Metabolomics & Drug Discovery",
     role: "Co-investigator & Proposal Co-author",
-    status: "Active Research",
+    status: "Proposed",
     date: "2025 - 2026",
-    summary: "Co-developed high-level research proposal and methodology funded by PITAHC for investigating the cytotoxic and therapeutic potential of indigenous poisonous plants.",
-    abstract: "In collaboration with UP Manila Molecular Diagnostics and Multi-omics Laboratory and PITAHC. Designed high-throughput extraction protocols, LC-MS metabolomics dereplication strategies, and mammalian cell culture toxicity assays (GL01 lung cancer, HEK293 non-cancerous) to identify novel therapeutic scaffold compounds.",
+    summary: "Co-developed a research proposal and methodology, proposed to PITAHC, for investigating the cytotoxic and therapeutic potential of indigenous poisonous plants.",
+    abstract: "Proposed to PITAHC with the UP Manila Molecular Diagnostics and Multi-omics Laboratory. Designed high-throughput extraction protocols, LC-MS metabolomics dereplication strategies, and mammalian cell culture toxicity assays (GL01 lung cancer, HEK293 non-cancerous) to identify novel therapeutic scaffold compounds.",
     methodologies: [
       "Grant development and technical budget allocation compliant with national standards",
       "LC-MS metabolomic profiling & feature extraction",
       "Mammalian cell culture maintenance (HEK293, GL01) & aseptic protocols",
       "ELISA quantification of immune response cytokines and TRIzol RNA extraction"
     ],
-    tools: ["LC-MS", "OpenLab CDS", "Cytoscape", "GNPS", "ELISA Microplate Reader", "Spectrophotometer"],
+    tools: ["LC-MS", "Cytoscape", "GNPS", "ELISA Microplate Reader", "Spectrophotometer"],
     keyOutcomes: [
-      "Secured collaborative research backing with Philippine public health priority alignment",
       "Established multi-omics profiling protocol for indigenous botanical chemical mapping"
     ],
     featured: true
   },
   {
     id: "garlic-development-program",
-    title: "GARLIC: Ilocos Cultivar Bioactive Profiling",
+    title: "Garlic Applied Research from the Local Ilocos Cultivar (GARLIC) Development Program",
     subtitle: "Chemical Mapping & Therapeutic Formulation Strategies",
     category: "Metabolomics & Drug Discovery",
     role: "Co-investigator",
-    status: "Active Research",
+    status: "Proposed",
     date: "2025 - 2026",
     summary: "Comprehensive chemical mapping and formulation of indigenous Allium sativum for anticancer, hypertension, and hypercholesterolemia applications.",
-    abstract: "Formulated comprehensive research framework under the Philippine Institute of Traditional and Alternative Health Care (PITAHC). Designed LC-MS metabolomic workflows to separate organosulfur compounds and evaluate in vitro stability and bioactivity profiles.",
+    abstract: "Co-developed a research framework proposed to the Philippine Institute of Traditional and Alternative Health Care (PITAHC). Designed LC-MS metabolomic workflows to separate organosulfur compounds and evaluate in vitro stability and bioactivity profiles.",
     methodologies: [
       "Metabolomic dereplication via chromatographic separation and MS library matching",
       "In vitro toxicity and therapeutic formulation modeling",
@@ -126,8 +125,8 @@ export const projectsData: Project[] = [
     title: "PC9 Lung Adenocarcinoma Phosphoproteomics & Method Selection",
     subtitle: "Targeted MRM-HR Evaluation & Kinase-Substrate Enrichment (KSEA)",
     category: "Omics & Proteomics",
-    role: "Proteomics Research Intern (Academia Sinica)",
-    status: "Active Research",
+    role: "Proteomics Laboratory Intern (Academia Sinica)",
+    status: "Completed",
     date: "2026",
     summary: "Characterized PC9 lung adenocarcinoma phosphoproteome on a Thermo Orbitrap Fusion Lumos Tribrid and evaluated 5 LC gradient methods using Skyline.",
     abstract: "Carried out cell lysis, SDC/SLS extraction, Lys-C/trypsin digestion, and Ni-NTA/Fe3+ IMAC phosphopeptide enrichment. Acquired DDA data in Xcalibur, localized phosphosites (≥75% probability), and conducted KSEA to reconstruct kinase signaling pathways in EGFR-mutant cells.",
@@ -145,25 +144,43 @@ export const projectsData: Project[] = [
     featured: true
   },
   {
-    id: "ripk1-mlkl-simulations",
-    title: "Molecular Dynamics of RIPK1 & MLKL Necrosome Signaling",
-    subtitle: "In Silico Biophysical Simulations of Regulated Cell Death",
+    id: "ripk1-kinase-networks",
+    title: "Structural and Energy Network Studies of the RIPK1 Kinase Domain",
+    subtitle: "In Silico Study of a Cell Death Master Switch",
     category: "Computational & ML",
-    role: "Collaborating Researcher",
+    role: "Primary Researcher & 1st Author",
     status: "Active Research",
     date: "2025 - Current",
-    summary: "Simulated conformational transitions and kinase domain activation in RIPK1 and MLKL complexes using atomistic molecular dynamics in GROMACS.",
-    abstract: "Necroptosis is tightly regulated by receptor-interacting serine/threonine-protein kinase 1 (RIPK1) and mixed lineage kinase domain-like protein (MLKL). Utilized CHARMM-GUI for membrane and solvent parameterization, running nanosecond-scale molecular dynamics trajectories in GROMACS to explore allosteric destabilization targets.",
+    summary: "All-atom molecular dynamics of the RIPK1 kinase domain, analysed through structural dynamics and residue interaction energy networks.",
+    abstract: "Receptor-interacting serine/threonine-protein kinase 1 (RIPK1) acts as a master switch between cell survival and cell death. This study uses molecular dynamics simulations of the RIPK1 kinase domain to characterise its conformational dynamics and the residue interaction energy networks that hold its structure together.",
     methodologies: [
-      "Homology modeling and structure validation (Swiss-Model, PyMOL)",
-      "System preparation and topology generation via CHARMM-GUI",
-      "Atomistic molecular dynamics simulations in GROMACS",
-      "Trajectory analysis, RMSD/RMSF calculations, and hydrogen bond profiling"
+      "System preparation via CHARMM-GUI and molecular dynamics simulations in GROMACS",
+      "Principal component analysis of conformational dynamics",
+      "Inter-chain contact and hydrogen bond analysis",
+      "Residue interaction energy network analysis"
     ],
-    tools: ["GROMACS", "CHARMM-GUI", "PyMOL", "Swiss-Model", "AutoDock", "Linux HPC"],
+    tools: ["GROMACS", "CHARMM-GUI", "PyMOL", "Python"],
     keyOutcomes: [
-      "Mapped critical hydrogen-bonding networks stabilizing MLKL pseudo-kinase domain",
-      "Predicted small-molecule allosteric docking binding pockets for potential inhibitors"
+      "Manuscripts in preparation as 1st author"
+    ]
+  },
+  {
+    id: "hint1-ligand-recognition",
+    title: "Ligand Recognition, Binding Dynamics, and Energetics in Human HINT1",
+    subtitle: "Computational Characterisation of a Ligand-Binding Protein",
+    category: "Computational & ML",
+    role: "Co-author (2nd of 2 authors)",
+    status: "Active Research",
+    date: "Current",
+    summary: "Computational characterisation of how human HINT1 recognises and binds its ligands, including molecular docking.",
+    abstract: "Primary research on ligand recognition, binding dynamics, and energetics in human histidine triad nucleotide-binding protein 1 (HINT1), combining molecular docking with structural analysis of the bound complexes.",
+    methodologies: [
+      "Molecular docking of ligands to human HINT1",
+      "Analysis of binding dynamics and energetics"
+    ],
+    tools: ["AutoDock Tools", "SwissDock", "PyMOL"],
+    keyOutcomes: [
+      "Ongoing primary research (2nd of 2 authors)"
     ]
   },
   {
@@ -174,17 +191,16 @@ export const projectsData: Project[] = [
     role: "Laboratory Research Assistant",
     status: "Active Research",
     date: "2025 - 2026",
-    summary: "Preprocessed and analyzed maternal plasma LC-MS metabolomics data, employing GNPS and Cytoscape for molecular network cluster discovery.",
-    abstract: "Preeclampsia represents a major maternal-fetal health challenge. Preprocessed high-resolution LC-MS metabolomic features, applied normalization protocols, and built spectral similarity networks using GNPS and Cytoscape to isolate discriminant maternal metabolites.",
+    summary: "Preprocessed LC-MS metabolomics data and used GNPS and Cytoscape molecular networking to identify differential metabolites.",
+    abstract: "Preeclampsia is a major maternal-fetal health challenge. Contributed to biomarker discovery by performing LC-MS data preprocessing, including normalization and feature extraction, and molecular network analysis using GNPS and Cytoscape to identify differential metabolites.",
     methodologies: [
       "LC-MS raw data conversion (ProteoWizard MSConvert) and peak picking",
-      "Normalization and variance stabilization of plasma metabolome",
+      "Normalization and feature extraction",
       "Molecular networking on GNPS and topological cluster visualization in Cytoscape"
     ],
     tools: ["GNPS", "Cytoscape", "ProteoWizard", "RStudio", "Excel"],
     keyOutcomes: [
-      "Identified differential lipid and amino acid clusters associated with gestational complications",
-      "Established reproducible preprocessing pipeline for Filipino maternal cohort samples"
+      "Contributed to biomarker discovery in maternal-fetal health"
     ]
   },
   {
@@ -192,20 +208,20 @@ export const projectsData: Project[] = [
     title: "Digital Census & Governance Analytics Platform",
     subtitle: "Modernizing Local Government Data Infrastructure for 1,000+ Residents",
     category: "Community & Data Systems",
-    role: "Lead Systems & Data Developer",
-    status: "Accepted / Published",
+    role: "Service-Learning Program Worker",
+    status: "Completed",
     date: "2023 - 2024",
-    summary: "Engineered a centralized digital census platform for Barangay 675 Paco, Manila, shifting from error-prone paper logs to real-time resource allocation analytics.",
-    abstract: "Spearheaded through the De La Salle University Center for Social Concern and Action (COSCA). Designed secure data collection protocols, conducted field stakeholder mapping, trained community officials on data security, and established real-time demographic visualizers.",
+    summary: "Engineered and launched a digital census platform for Barangay 675 Paco, Manila, moving from manual records to a centralized digital system for data-driven resource allocation.",
+    abstract: "Spearheaded through the De La Salle University Center for Social Concern and Action (COSCA). Conducted field stakeholder mapping, standardized data entry protocols, and trained local officials on data security.",
     methodologies: [
       "Field stakeholder mapping and semi-structured community interviews",
-      "Database schema architecture and real-time visualization dashboards",
+      "Standardized data entry protocols for the census platform",
       "Technical training and data governance protocols for local officials"
     ],
-    tools: ["TypeScript", "Python", "Data Governance Frameworks", "Spreadsheets"],
+    tools: [],
     keyOutcomes: [
       "Successfully transitioned over 1,000 resident records into a secure digital infrastructure",
-      "Delivered real-time analytics to municipal leaders for targeted public welfare resource distribution"
+      "Enabled data-driven resource allocation by moving from manual records to a centralized digital system"
     ]
   },
   {
@@ -303,6 +319,122 @@ export const projectsData: Project[] = [
       "Established a standardized benchmarking harness for multi-algorithm classification evaluation"
     ],
     featured: false
+  },
+  {
+    id: "lung-cancer-rewiring",
+    title: "Differential Correlation Rewiring Across Four Lung Cancer Proteomic Cohorts",
+    subtitle: "Network Rewiring, Benchmarking, and Biomarker Nomination",
+    category: "Omics & Proteomics",
+    role: "Proteomics Laboratory Intern (Academia Sinica)",
+    status: "Completed",
+    date: "2026",
+    summary: "Designed and ran a full pipeline comparing differential correlation (rewiring) networks across four lung cancer proteomic cohorts and 11 group contrasts.",
+    abstract: "Built Spearman correlation networks and tested differential correlation with Fisher's z / Bonett-Wright tests (with an exact permutation fallback for the n = 4 per group dataset). Benchmarked the rewiring signal against differential abundance, WGCNA modules, and STRING interactions, then nominated rewired composite biomarkers. All code and figures were produced in R.",
+    methodologies: [
+      "Spearman correlation networks with Fisher's z / Bonett-Wright differential-correlation testing",
+      "Four hub-centrality definitions, housekeeping filtering, KNN imputation, and size-weighted enrichment nulls",
+      "Benchmarking against differential abundance, WGCNA modules, and STRING; Reactome/KEGG/GO enrichment",
+      "Nested cross-validated classifiers (random forest, elastic-net, linear SVM) with size-matched random-feature controls",
+      "DGIdb druggability screening and consensus-clustering subgroup discovery"
+    ],
+    tools: ["R", "WGCNA", "STRING", "DGIdb", "Random Forest", "Elastic-Net", "SVM"],
+    keyOutcomes: [
+      "Nominated rewired composite biomarkers and screened them for druggability",
+      "Produced a complete methodological report"
+    ]
+  },
+  {
+    id: "gcms-alcoholic-beverages",
+    title: "GC-MS Metabolomics in the Analysis of Alcoholic Beverages",
+    subtitle: "Manuscript Under Review",
+    category: "Metabolomics & Drug Discovery",
+    role: "1st Author (1st of 6 authors)",
+    status: "Under Review",
+    date: "Current",
+    summary: "GC-MS metabolomics applied to the analysis of alcoholic beverages.",
+    abstract: "Manuscript on GC-MS metabolomics in the analysis of alcoholic beverages, currently under review.",
+    methodologies: [
+      "GC-MS metabolomic analysis"
+    ],
+    tools: ["GC-MS"],
+    keyOutcomes: [
+      "Manuscript under review (1st of 6 authors)"
+    ]
+  },
+  {
+    id: "chitosan-nanocomposites-review",
+    title: "Chitosan/Inorganic Nanocomposites for Anticancer Applications",
+    subtitle: "Research Review",
+    category: "Nanotechnology & Materials",
+    role: "Lead Collaborator",
+    status: "Active Research",
+    date: "Current",
+    summary: "Research review of chitosan/inorganic nanocomposites for anticancer applications.",
+    abstract: "Ongoing research review of chitosan/inorganic nanocomposites and their anticancer applications.",
+    methodologies: [
+      "Systematic literature review"
+    ],
+    tools: ["Literature Review"],
+    keyOutcomes: [
+      "Review in progress (lead collaborator)"
+    ]
+  },
+  {
+    id: "anionic-polysaccharide-review",
+    title: "Anionic Polysaccharides/Inorganic Nanocomposites for Anticancer Applications",
+    subtitle: "Research Review",
+    category: "Nanotechnology & Materials",
+    role: "Lead Collaborator",
+    status: "Active Research",
+    date: "Current",
+    summary: "Research review of anionic polysaccharide/inorganic nanocomposites for anticancer applications.",
+    abstract: "Ongoing research review of anionic polysaccharide/inorganic nanocomposites and their anticancer applications.",
+    methodologies: [
+      "Systematic literature review"
+    ],
+    tools: ["Literature Review"],
+    keyOutcomes: [
+      "Review in progress (lead collaborator)"
+    ]
+  },
+  {
+    id: "gci-home-credit",
+    title: "Home Credit Default Risk and Telecom Pricing Analysis",
+    subtitle: "GCI World 2026, Matsuo-Iwasawa Laboratory, The University of Tokyo",
+    category: "Computational & ML",
+    role: "Participant, GCI World 2026",
+    status: "Completed",
+    date: "2026",
+    summary: "Built a loan repayment risk prediction workflow for the Home Credit Default Risk competition and a data-informed proposal on Philippine telecom competition and plan pricing.",
+    abstract: "For the Home Credit Default Risk competition, engineered tabular features and compared multiple model families through validation, exploring feature engineering, hyperparameter tuning, and ensembles. For the final business assignment, developed a proposal on Philippine telecommunications competition and plan pricing from operator reports, public plan information, GDP, and wage data.",
+    methodologies: [
+      "Feature engineering on tabular credit data",
+      "Logistic regression, decision trees, histogram gradient boosting, LightGBM, CatBoost, and XGBoost",
+      "Hyperparameter tuning and ensembles of complementary predictions",
+      "Logistic regression, two-proportion sample size calculations, Wilson intervals, and bootstrap inference for the telecom proposal"
+    ],
+    tools: ["Python", "Pandas", "Scikit-Learn", "LightGBM", "CatBoost", "XGBoost"],
+    keyOutcomes: [
+      "Completed the competition and final business assignment deliverables"
+    ]
+  },
+  {
+    id: "water-hyacinth-fire-retardant",
+    title: "Water Hyacinth (Eichhornia crassipes) as a Probable Fire Retardant for Cellulosic Materials",
+    subtitle: "Research Completed (Unpublished)",
+    category: "Nanotechnology & Materials",
+    role: "1st Author (1st of 5 authors)",
+    status: "Completed Project",
+    date: "2021",
+    summary: "Study of water hyacinth as a probable fire retardant for cellulosic materials.",
+    abstract: "Completed research, unpublished, on utilizing water hyacinth (Eichhornia crassipes) as a probable fire retardant for cellulosic materials.",
+    methodologies: [
+      "Preparation and testing of water hyacinth-derived fire retardant"
+    ],
+    tools: ["Wet-Lab Testing"],
+    keyOutcomes: [
+      "Research completed (1st of 5 authors)"
+    ]
   }
 ];
 
@@ -313,14 +445,14 @@ export const experienceData: ExperienceItem[] = [
     organization: "Academia Sinica, Institute of Chemistry",
     department: "Laboratory of Biological Mass Spectrometry",
     location: "Taipei, Taiwan",
-    period: "Jun 2026 - Aug 2026",
+    period: "Jun 2026 - Sep 2026",
     type: "Research",
-    badge: "International Fellowship",
     description: [
       "Extracted, digested, and purified PC9 lung adenocarcinoma proteins; isolated phosphopeptides using Ni-NTA/Fe3+ IMAC and StageTip micro-columns.",
       "Operated Thermo Scientific UltiMate 3000 UHPLC and Orbitrap Fusion Lumos Tribrid Mass Spectrometer with Xcalibur and Proteome Discoverer.",
       "Evaluated 5 LC gradient programs via targeted MRM-HR in Skyline with a 54-peptide spike-in panel, optimizing chromatographic resolution and mass accuracy.",
-      "Engineered an NNLS deconvolution engine with Bayesian Information Criterion (BIC) in Python/Streamlit for 15N isotopic labeling efficiency quantification, resolving 9 software defects."
+      "Engineered an NNLS deconvolution engine with Bayesian Information Criterion (BIC) in Python/Streamlit for 15N isotopic labeling efficiency quantification, resolving 9 software defects.",
+      "Designed a differential correlation (rewiring) pipeline across four lung cancer proteomic cohorts in R, benchmarked against differential abundance, WGCNA, and STRING, and nominated rewired composite biomarkers."
     ],
     skillsUsed: ["LC-MS/MS", "Orbitrap Fusion Lumos", "IMAC Phospho-enrichment", "Skyline", "Python", "Streamlit", "Proteome Discoverer", "RStudio"]
   },
@@ -332,7 +464,6 @@ export const experienceData: ExperienceItem[] = [
     location: "City of Manila, Philippines",
     period: "Oct 2025 - Jan 2026",
     type: "Research",
-    badge: "Public Health Grant",
     description: [
       "Co-developed comprehensive research proposal for PITAHC on indigenous Allium sativum chemical mapping and formulation via LC-MS.",
       "Contributed to 'Metabolomic Predictors of Preeclampsia in Filipino Pregnant Women', executing LC-MS data preprocessing, normalization, and GNPS/Cytoscape molecular networking.",
@@ -348,7 +479,6 @@ export const experienceData: ExperienceItem[] = [
     location: "City of Manila, Philippines",
     period: "Sep 2025 - Dec 2025",
     type: "Research",
-    badge: "Wet-Lab & Omics",
     description: [
       "Maintained and propagated mammalian cell lines (HEK293) and lung cancer cells (GL01) under strict aseptic BSL-2 conditions.",
       "Executed ELISA protocols for immune response biomarkers and performed TRIzol-based RNA extractions with spectrophotometric validation.",
@@ -364,11 +494,10 @@ export const experienceData: ExperienceItem[] = [
     location: "Makati City, Philippines",
     period: "Jun 2025 - Aug 2025",
     type: "Laboratory & QC",
-    badge: "ISO 17025 Compliant",
     description: [
       "Analyzed active pharmaceutical ingredients (APIs) in commercial formulations (tablets, injectables, creams) via Agilent HPLC in accordance with USP/NF.",
       "Conducted analytical method validation in accordance with ICH guidelines (linearity, accuracy, precision, specificity, forced degradation).",
-      "Upheld ISO/IEC 17025:2017 accreditation, managing chemical inventories, calibration logs, SST verification, and hazardous waste disposal."
+      "Ensured adherence to ISO/IEC 17025:2017 standards through environmental monitoring, reagent lifecycle management, chemical inventory, calibration logs, SST verification, and hazardous waste disposal."
     ],
     skillsUsed: ["HPLC", "Agilent OpenLab CDS", "Method Validation (ICH)", "ISO/IEC 17025", "GLP/GDP", "Sample Preparation"]
   },
@@ -376,11 +505,10 @@ export const experienceData: ExperienceItem[] = [
     id: "dlsu-cosca",
     role: "Service-Learning Program Worker",
     organization: "DLSU Center for Social Concern and Action",
-    department: "Community Development & Chemistry Dept.",
+    department: "With the Dept. of English and Applied Linguistics & Dept. of Chemistry",
     location: "City of Manila, Philippines",
     period: "Jan 2023 - Aug 2024",
     type: "Community & Leadership",
-    badge: "Social Impact",
     description: [
       "Engineered digital census platform serving over 1,000 residents in Barangay 675 Paco, replacing manual paper rosters with real-time analytics.",
       "Directed prototyping of eco-friendly scented candles by upcycling spent coffee grounds and husks, designing a circular economy revenue stream for a local cooperative."
@@ -395,7 +523,6 @@ export const experienceData: ExperienceItem[] = [
     location: "Makati City, Philippines",
     period: "Jan 2020",
     type: "Data Analytics",
-    badge: "Grid Analytics",
     description: [
       "Audited large-scale smart metering time-series datasets to map regional peak/off-peak energy consumption and detect anomalies.",
       "Assisted in technical field audits, smart meter calibration, and cross-verification between physical readings and digital grid management records."
@@ -426,7 +553,7 @@ export const educationData: EducationItem[] = [
     location: "City of Manila, Philippines",
     period: "Oct 2021 - Aug 2025",
     grade: "Magna Cum Laude (cGPA 3.7 / 4.0)",
-    honors: "Outstanding Undergraduate Thesis Award | Star Scholar Award | Dean's 1st Honors List",
+    honors: "Outstanding Undergraduate Thesis Award | Star Scholarship Award | Dean's 1st Honors List",
     thesis: "Preparation and Evaluation of Bean-Derived Liprotide Nanocarriers to Enhance Curcumin Cytotoxicity Against HT-29 Colorectal Cancer Cells",
     focusAreas: [
       "Organic, Analytical, & Physical Chemistry",
@@ -435,6 +562,79 @@ export const educationData: EducationItem[] = [
       "Interdisciplinary Data Science Integration"
     ]
   }
+];
+
+export const trainingData: TrainingItem[] = [
+  {
+    id: "gci-world-2026",
+    title: "Global Consumer Intelligence (GCI World 2026): Data Science and AI Course",
+    institution: "Matsuo-Iwasawa Laboratory, The University of Tokyo",
+    location: "Tokyo, Japan",
+    period: "Sep 2026 - Dec 2026",
+    summary: "Python data analysis, statistical modeling and machine learning, the Home Credit Default Risk competition, and a final business assignment on Philippine telecom pricing."
+  },
+  {
+    id: "sinica-proteomics-training",
+    title: "Training on End-to-End Proteomics Workflow",
+    institution: "Academia Sinica, Institute of Chemistry",
+    location: "Taipei, Taiwan",
+    period: "Jun 2026 - Aug 2026",
+    summary: "Cell lysis to LC-MS/MS: protein extraction, digestion, IMAC phosphopeptide enrichment, Orbitrap operation, Proteome Discoverer, and proteomics data analysis in R."
+  },
+  {
+    id: "ust-lcms-training",
+    title: "LC-MS Data Analysis Training",
+    institution: "University of Santo Tomas",
+    location: "City of Manila, Philippines",
+    period: "Nov 2025",
+    summary: "LC-MS dereplication, method optimization, and GNPS classical molecular networking."
+  },
+  {
+    id: "acs-author-lab",
+    title: "ACS Author Lab",
+    institution: "American Chemical Society",
+    location: "Online (Washington D.C., United States)",
+    period: "Aug 2025 - Sep 2025",
+    summary: "Manuscript structure, scientific writing, journal selection, and responding to peer review."
+  },
+  {
+    id: "iso-17025-training",
+    title: "ISO/IEC 17025:2017 Laboratory Management System Awareness Training",
+    institution: "AOAC Southeast Asia; XPRT Analytical Services Corporation",
+    location: "Singapore",
+    period: "Aug 2025"
+  },
+  {
+    id: "nus-ssi-2025",
+    title: "NUS Science Summer Institute 2025",
+    institution: "National University of Singapore",
+    location: "Singapore",
+    period: "Jul 2025",
+    summary: "Green and sustainable chemistry, AI in chemical research, nanosynthesis, PXRD and SEM; oral presentation at the programme symposium."
+  },
+  {
+    id: "xprt-gdp-glp",
+    title: "Training on Good Documentation and Laboratory Practices",
+    institution: "XPRT Analytical Services Corporation",
+    location: "City of Makati, Philippines",
+    period: "Jun 2025 - Aug 2025",
+    summary: "OECD GLP principles, ALCOA+ documentation, SOP writing, and laboratory quality skills."
+  }
+];
+
+export const membershipsData: MembershipItem[] = [
+  { name: "Integrated Chemists of the Philippines", role: "Regular Member", period: "2025 - Present" },
+  { name: "American Chemical Society", role: "Community Associate", period: "2024 - Present" },
+  { name: "CBBC Symphony Orchestra", role: "Violino Primo", period: "2015 - Present" },
+  { name: "DLSU Alternative Learning System", role: "Volunteer Student-Teacher", period: "2025 - 2026" },
+  { name: "AOAC International", role: "Student Member", period: "2025 - 2026" },
+  { name: "AOAC Southeast Asia", role: "Student Member", period: "2025 - 2026" },
+  { name: "DLSU College of Science Student Government", role: "Program Representative for Chemistry and Biochemistry", period: "2024 - 2025" },
+  { name: "Lasallian Scholars Society", role: "Member and Academic Tutor", period: "2021 - 2025" },
+  { name: "De La Salle University Chemistry Society", role: "Member", period: "2021 - 2025" },
+  { name: "Philippine Association of Chemistry Students", role: "Two-time Captain, National Chemistry Competition", period: "2022 - 2025" },
+  { name: "NSTP Literacy Training Service, Finance Committee", role: "Head", period: "2022 - 2023" },
+  { name: "La Salle Green Hills Orchestra; Glee Club", role: "Violino Primo; Tenor", period: "2019 - 2021" }
 ];
 
 export const skillCategories: SkillCategory[] = [
@@ -497,12 +697,19 @@ export const skillCategories: SkillCategory[] = [
       { name: "National Chemistry Team Captain", context: "Two-time Captain, Philippine Assoc. of Chem Students", type: "standard" },
       { name: "Orchestral Violinist (Violino Primo)", context: "CBBC Symphony Orchestra", type: "technique" },
       { name: "Languages: English & Filipino", context: "Fluent / Bilingual professional proficiency", type: "standard" },
-      { name: "Languages: French (B1) & Japanese (A2)", context: "Reading & elementary conversational proficiency", type: "standard" }
+      { name: "Languages: French & Japanese", context: "French: B1 reading, A2 otherwise. Japanese: A2 reading, A1 otherwise", type: "standard" }
     ]
   }
 ];
 
 export const certificationsData: CertificationItem[] = [
+  {
+    id: "dlsu-cif-protein",
+    title: "Mastering and Troubleshooting Protein Detection and Analysis",
+    issuer: "De La Salle University Central Instrumentation Facility",
+    date: "Oct 2026",
+    category: "Laboratory Standards"
+  },
   {
     id: "chemist-licensure",
     title: "Chemist Licensure (Registered Chemist - RCh)",
@@ -522,15 +729,15 @@ export const certificationsData: CertificationItem[] = [
   {
     id: "genome-sequence-sanger",
     title: "Genome Sequence Analysis - Asia",
-    issuer: "Wellcome Sanger Institute Scientific Training (United Kingdom)",
+    issuer: "Wellcome Sanger Institute Scientific Training and Events (United Kingdom)",
     date: "May 2026",
     category: "Bioinformatics & Omics",
     highlight: true
   },
   {
     id: "bioinformatics-biologists-sanger",
-    title: "Bioinformatics for Biologists: Interpreting Genomics Datasets",
-    issuer: "Wellcome Sanger Institute Scientific Training (United Kingdom)",
+    title: "Bioinformatics for Biologists: Analysing and Interpreting Genomics Datasets",
+    issuer: "Wellcome Sanger Institute Scientific Training and Events (United Kingdom)",
     date: "Mar 2026",
     category: "Bioinformatics & Omics"
   },
@@ -582,6 +789,41 @@ export const certificationsData: CertificationItem[] = [
     issuer: "TESDA / MFI Polytechnic Institute",
     date: "Nov 2021",
     category: "Data Science & Coding"
+  },
+  {
+    id: "nus-oral-presentation",
+    title: "Oral Presentation of Study",
+    issuer: "National University of Singapore",
+    date: "Jul 2025",
+    category: "Professional Development"
+  },
+  {
+    id: "us-state-personal-growth",
+    title: "Strategies for Personal Growth and Development",
+    issuer: "U.S. Department of State",
+    date: "Jun 2025",
+    category: "Professional Development"
+  },
+  {
+    id: "dlsu-problem-solving",
+    title: "Problem Solving Skills",
+    issuer: "De La Salle University Office of Counseling and Career Services",
+    date: "Nov 2022",
+    category: "Professional Development"
+  },
+  {
+    id: "yale-financial-markets",
+    title: "Financial Markets",
+    issuer: "Yale University",
+    date: "Dec 2021",
+    category: "Professional Development"
+  },
+  {
+    id: "cisco-it-essentials",
+    title: "IT Essentials",
+    issuer: "Cisco Networking Academy; MFI Polytechnic Institute Inc.",
+    date: "Jun 2019",
+    category: "Data Science & Coding"
   }
 ];
 
@@ -591,7 +833,7 @@ export const awardsData: AwardItem[] = [
     title: "Magna Cum Laude (cGPA 3.7 / 4.0)",
     institution: "De La Salle University - Manila",
     date: "Aug 2025",
-    description: "Conferred for exceptional academic distinction across 198 Philippine Credit Units in B.S. Biochemistry Minor in Data Science.",
+    description: "B.S. Biochemistry, Minor in Data Science (198 Philippine Credit Units).",
     highlight: true
   },
   {
@@ -599,15 +841,20 @@ export const awardsData: AwardItem[] = [
     title: "Outstanding Undergraduate Thesis Award",
     institution: "De La Salle University - Manila",
     date: "Aug 2025",
-    description: "Recognized for groundbreaking research on bean-derived liprotide nanocarriers enhancing curcumin cytotoxicity against HT-29 colorectal cancer.",
+    description: "For the thesis on bean-derived liprotide nanocarriers to enhance curcumin cytotoxicity against HT-29 colorectal cancer cells.",
     highlight: true
+  },
+  {
+    id: "deans-list",
+    title: "Dean's 1st Honors List Qualifier",
+    institution: "De La Salle University - Manila",
+    date: "Aug 2025"
   },
   {
     id: "health-hack-1st",
     title: "1st Place - Health Hack Hackathon",
     institution: "ASES Manila & AstraZeneca",
     date: "May 2025",
-    description: "Awarded 1st place for innovative biochemical & computational healthcare solution tackling real-world clinical challenges.",
     highlight: true
   },
   {
@@ -615,15 +862,14 @@ export const awardsData: AwardItem[] = [
     title: "DOST Excellence Award",
     institution: "Philippine Department of Science and Technology",
     date: "Sep 2025",
-    description: "Recognized for scientific scholarship, rigorous research outputs, and academic distinction in the natural sciences.",
     highlight: true
   },
   {
     id: "nus-ssi-study-award",
-    title: "Far East Organization Study Award & Oral Presentation",
-    institution: "National University of Singapore (NUS SSI)",
-    date: "Jul 2025",
-    description: "Selected for outstanding academic status and delivered an oral presentation at the programme symposium on green chemistry & nanosynthesis.",
+    title: "SSI Far East Organization Study Award",
+    institution: "National University of Singapore",
+    date: "Mar 2025",
+    description: "Awarded for outstanding academic status, NUS Science Summer Institute 2025.",
     highlight: true
   },
   {
@@ -631,7 +877,6 @@ export const awardsData: AwardItem[] = [
     title: "DLSU Star Scholarship Award",
     institution: "De La Salle University - Manila",
     date: "Jun 2021",
-    description: "Prestigious full scholarship granted to top university applicants across the nation based on stellar academic merit.",
     highlight: true
   },
   {
@@ -639,6 +884,17 @@ export const awardsData: AwardItem[] = [
     title: "DOST Merit Scholarship Award",
     institution: "Philippine Department of Science and Technology",
     date: "Sep 2021",
-    description: "National competitive merit scholarship awarded to young leaders pursuing degrees in priority science and technology fields."
+  },
+  {
+    id: "dlsu-literature-essay",
+    title: "3rd Place, Essay Category (36th DLSU Annual Awards for Literature)",
+    institution: "De La Salle University - Manila",
+    date: "Mar 2022"
+  },
+  {
+    id: "lsgh-highest-honors",
+    title: "With Highest Honors",
+    institution: "La Salle Green Hills",
+    date: "Jun 2021"
   }
 ];

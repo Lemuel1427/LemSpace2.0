@@ -140,6 +140,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {/* Tools & Instrumentation */}
+        {project.tools.length > 0 && (
         <div className="mt-6 pt-5 border-t border-[#1C1C1F]">
           <h4 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#71717A] font-mono mb-3 flex items-center gap-2">
             <Wrench className="w-3.5 h-3.5 text-[#A1A1AA]" />
@@ -156,6 +157,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             ))}
           </div>
         </div>
+        )}
 
         {/* Modal Footer */}
         <div className="mt-8 pt-4 border-t border-[#1C1C1F] flex justify-end">
