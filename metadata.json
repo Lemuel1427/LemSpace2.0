@@ -1,7 +1,6 @@
 {
   "name": "Lemuel Angelo Rayel - Portfolio",
-  "description": "Professional personal portfolio of Lemuel Angelo Rayel, Registered Chemist (RCh) and Data Scientist specializing in proteomics, metabolomics, and computational biochemistry.",
+  "description": "Personal portfolio of Lemuel Angelo Rayel, Registered Chemist and MS Data Science student.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
-
