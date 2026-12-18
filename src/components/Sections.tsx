@@ -425,37 +425,98 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
   );
 };
 
+type SortKey = 'curated' | 'date' | 'name' | 'topic' | 'status';
+const STATUS_ORDER = ['Active Research', 'Under Review', 'Accepted', 'Completed Thesis', 'Completed', 'Completed Project', 'Proposed'];
+const years = (d: string) => {
+  const ys = (d.match(/\d{4}/g) || []).map(Number);
+  const ongoing = /current/i.test(d);
+  return { end: ongoing ? 9999 : Math.max(...ys, 0), start: ys.length ? Math.min(...ys) : 9999 };
+};
+const plain = (t: string) => t.replace(/\*/g, '');
+const byDate = (a: Project, b: Project) => {
+  const A = years(a.date), B = years(b.date);
+  return B.end - A.end || B.start - A.start;
+};
+const sorters: Record<Exclude<SortKey, 'curated'>, (a: Project, b: Project) => number> = {
+  date: byDate,
+  name: (a, b) => plain(a.title).localeCompare(plain(b.title)),
+  topic: (a, b) => a.category.localeCompare(b.category) || byDate(a, b),
+  status: (a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || byDate(a, b),
+};
+
 export const ResearchIndex: React.FC = () => {
   const [active, setActive] = useState<Project | null>(null);
+  const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: 'curated', asc: true });
+  const reduce = useReducedMotion();
   const close = React.useCallback(() => setActive(null), []);
+  const list = React.useMemo(() => {
+    if (sort.key === 'curated') return projectsData;
+    const out = [...projectsData].sort(sorters[sort.key]);
+    return sort.asc ? out : out.reverse();
+  }, [sort]);
+  const choose = (key: SortKey) =>
+    setSort((s) => (s.key === key && key !== 'curated' ? { key, asc: !s.asc } : { key, asc: true }));
+  const SortBtn: React.FC<{ k: SortKey; label: string; className?: string }> = ({ k, label, className = '' }) => {
+    const on = sort.key === k;
+    return (
+      <button
+        type="button"
+        onClick={() => choose(k)}
+        aria-pressed={on}
+        className={`inline-flex items-center gap-1 transition-colors cursor-pointer ${on ? 'text-paper' : 'text-faint hover:text-muted'} ${className}`}
+      >
+        {label}
+        {k !== 'curated' && (
+          <span aria-hidden className={`text-accent transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`}>
+            {on && !sort.asc ? '\u2191' : '\u2193'}
+          </span>
+        )}
+      </button>
+    );
+  };
   return (
     <section className={`${wrap} py-24 md:py-32`}>
       <Reveal>
-        <div className="flex items-baseline justify-between mb-8">
+        <div className="flex items-baseline justify-between mb-6">
           <h3 className="font-serif text-3xl md:text-4xl">All projects</h3>
           <span className="text-sm text-faint tabular-nums">{projectsData.length} entries</span>
         </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm mb-4 md:hidden" role="group" aria-label="Sort projects">
+          <span className="text-faint">Sort</span>
+          <SortBtn k="curated" label="Selected" />
+          <SortBtn k="date" label="Date" />
+          <SortBtn k="name" label="Name" />
+          <SortBtn k="topic" label="Topic" />
+          <SortBtn k="status" label="Status" />
+        </div>
+        <div className="hidden md:grid grid-cols-12 gap-4 pb-3 text-sm" role="group" aria-label="Sort projects">
+          <SortBtn k="date" label="Date" className="col-span-2" />
+          <span className="col-span-6 flex items-center gap-5">
+            <SortBtn k="name" label="Name" />
+            <SortBtn k="curated" label="Selected order" />
+          </span>
+          <SortBtn k="topic" label="Topic" className="col-span-2" />
+          <SortBtn k="status" label="Status" className="col-span-2 justify-end" />
+        </div>
       </Reveal>
       <ul className="border-t border-rule">
-        {projectsData.map((p, i) => (
-          <Reveal key={p.id} delay={Math.min(i * 0.03, 0.3)} y={12}>
-            <li>
-              <button
-                onClick={() => setActive(p)}
-                className="group w-full text-left grid grid-cols-12 gap-4 py-5 border-b border-rule items-baseline cursor-pointer"
-              >
-                <span className="col-span-3 md:col-span-2 text-sm text-faint tabular-nums">{p.date}</span>
-                <span className="col-span-9 md:col-span-6 text-lg md:text-xl leading-snug transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-2">
-                  <Rich text={p.title} />
-                </span>
-                <span className="hidden md:block col-span-2 text-sm text-muted">{p.category}</span>
-                <span className="hidden md:flex col-span-2 justify-end items-center gap-2 text-sm text-muted group-hover:text-paper transition-colors">
-                  {p.status}
-                  <ArrowRight className="w-4 h-4 text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500" />
-                </span>
-              </button>
-            </li>
-          </Reveal>
+        {list.map((p) => (
+          <motion.li key={p.id} layout={reduce ? false : 'position'} transition={{ duration: 0.6, ease: EASE }}>
+            <button
+              onClick={() => setActive(p)}
+              className="group w-full text-left grid grid-cols-12 gap-4 py-5 border-b border-rule items-baseline cursor-pointer"
+            >
+              <span className="col-span-3 md:col-span-2 text-sm text-faint tabular-nums">{p.date}</span>
+              <span className="col-span-9 md:col-span-6 text-lg md:text-xl leading-snug transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-2">
+                <Rich text={p.title} />
+              </span>
+              <span className="hidden md:block col-span-2 text-sm text-muted">{p.category}</span>
+              <span className="hidden md:flex col-span-2 justify-end items-center gap-2 text-sm text-muted group-hover:text-paper transition-colors">
+                {p.status}
+                <ArrowRight className="w-4 h-4 text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500" />
+              </span>
+            </button>
+          </motion.li>
         ))}
       </ul>
       <ProjectPanel project={active} onClose={close} />
