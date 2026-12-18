@@ -150,7 +150,7 @@ export const Hero: React.FC = () => {
           <Reveal delay={0.85} className="md:col-span-4 md:col-start-9">
             <p className="text-xs text-faint leading-relaxed">
               <span className="text-muted">Fig. 1.</span> C&alpha; trace of the RIPK1 kinase domain dimer (PDB 6RLN), the
-              structure behind my molecular dynamics study. Chain B in red.
+              structure behind my molecular dynamics study.
             </p>
           </Reveal>
         </div>
