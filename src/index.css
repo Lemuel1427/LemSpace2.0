@@ -82,14 +82,11 @@ html.lenis body {
   .cv-doc li, .cv-doc .break-inside-avoid { break-inside: avoid; }
 }
 
-/* Chibi peek: slide in from a bottom corner, settle, linger about two seconds, slip back out. */
-.cb-peek { animation: cb-peek 3.8s linear forwards; }
-.cb-peek-l { --cb-out: -105%; --cb-over: 0%; --cb-rest: -4%; transform-origin: 0% 100%; }
-.cb-peek-r { --cb-out: 105%; --cb-over: 0%; --cb-rest: 4%; transform-origin: 100% 100%; }
-@keyframes cb-peek {
-  0%   { transform: translateX(var(--cb-out)); animation-timing-function: cubic-bezier(.22, .9, .3, 1); }
-  17%  { transform: translateX(var(--cb-over)); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  25%  { transform: translateX(var(--cb-rest)); }
-  75%  { transform: translateX(var(--cb-rest)); animation-timing-function: cubic-bezier(.55, 0, .8, .25); }
-  100% { transform: translateX(var(--cb-out)); }
+/* Chibi peek: the clip itself hides and reappears; fade the first and last few frames so no sliver pops in. */
+.cb-peek { animation: cb-fade 5s linear forwards; }
+@keyframes cb-fade {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { opacity: 0; }
 }
