@@ -6,7 +6,7 @@ export const personalInfo = {
   shortBio: "Bridging analytical biochemistry and computational data science to advance proteomics, metabolomics, and targeted drug delivery.",
   fullBio: `I am a Registered Chemist and a Data Science graduate student from the Philippines, drawn to the place where experimental and computational biochemistry meet data science.
 
-I started at the bench because it let me investigate a system directly, generate evidence, and challenge what we think we know. That made me curious about the known unknowns: why particular interactions occur, and what mechanisms explain an effect. But I became just as bothered by the unknown unknowns, the questions not yet asked and the patterns still hidden in the enormous amounts of molecular data we now generate. I do not want to choose between asking why a molecular system behaves as it does and discovering what else might be happening within it. So I am building the experimental judgment to investigate mechanisms and the computational perspective to uncover patterns that lead to new questions. Where I come from, this field is still considered niche, and I hope to help it thrive at home.`,
+I started at the bench because it let me investigate a system directly, generate evidence, and challenge what we think we know. That made me curious about the known unknowns: why particular interactions occur, and what mechanisms explain an effect. But I became just as bothered by the unknown unknowns, the questions not yet asked and the patterns still hidden in the enormous amounts of molecular data we now generate. I do not want to choose between asking why a molecular system behaves as it does and asking what else might be happening within it. So I am building the experimental judgment to investigate mechanisms and the computational perspective to uncover patterns that lead to new questions.`,
   email: "lemuel.rayel@gmail.com",
   location: "San Pedro, Laguna & Manila, Philippines",
   linkedIn: "https://www.linkedin.com/in/lemuel-angelo-rayel",
@@ -28,7 +28,7 @@ export const projectsData: Project[] = [
     subtitle: "Preparation & Cytotoxicity Evaluation Against HT-29 Colorectal Cancer Cells",
     category: "Nanotechnology & Materials",
     role: "Co-first Author (of 5) & Thesis Co-author",
-    status: "Accepted",
+    status: "Published",
     date: "2025 - 2026",
     summary: "Synthesized liprotides (protein-oleic acid complexes) from mung bean and soybean proteins, loaded them with curcumin, and tested their cytotoxicity against HT-29 colorectal cancer cells.",
     abstract: "Mung bean and soybean proteins were extracted by alkaline extraction and isoelectric precipitation, separated into albumin and globulin fractions, and complexed with oleic acid at 80 \u00b0C to form four liprotides. Complexation was confirmed by ATR-FTIR (including Amide I secondary structure analysis), DSC, and turbidity. Curcumin was encapsulated by spontaneous hydrophobic interactions, with encapsulation efficiency measured by HPLC, and loaded carriers were imaged by TEM. Cytotoxicity against HT-29 cells was measured with the PrestoBlue assay.",
@@ -41,7 +41,7 @@ export const projectsData: Project[] = [
     ],
     tools: ["Agilent 1260 Infinity II HPLC-DAD", "Shimadzu IRSpirit ATR-FTIR", "TA Instruments DSC 25", "FLUOstar Omega Microplate Reader", "Telstar LyoQuest Freeze Dryer", "UV-Vis Spectroscopy"],
     keyOutcomes: [
-      "Accepted for publication in Chemical Papers (Springer Nature) as co-first author (of 5)",
+      "Published in Chemical Papers (Springer Nature) as co-first author (of 5)",
       "Mung albumin liprotides showed the highest curcumin encapsulation efficiency (91%)",
       "Soy globulin liprotides reduced HT-29 viability to 67.43 \u00b1 1.01% alone and 61.33 \u00b1 2.68% with curcumin after 24 h",
       "Received the Outstanding Undergraduate Thesis Award at De La Salle University - Manila"
