@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, Printer, Mail, Phone, MapPin, Linkedin } from 'lucide-react';
+import { Rich } from './ui';
 import { personalInfo, experienceData, educationData, certificationsData, projectsData } from '../data/portfolioData';
 
 interface CurriculumVitaeModalProps {
@@ -152,7 +153,7 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
                     {exp.description.map((point, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <span className="w-1.5 h-1.5 bg-white mt-1.5 shrink-0" />
-                        <span>{point}</span>
+                        <span><Rich text={point} /></span>
                       </li>
                     ))}
                   </ul>
@@ -175,7 +176,7 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
                       {proj.status}
                     </span>
                   </div>
-                  <p className="text-[#A1A1AA] mt-1">{proj.summary}</p>
+                  <p className="text-[#A1A1AA] mt-1"><Rich text={proj.summary} /></p>
                   {proj.publicationInfo?.journal && (
                     <span className="inline-block mt-2 font-mono text-white text-[11px]">
                       {proj.publicationInfo.journal} ({proj.publicationInfo.publisher}) — {proj.publicationInfo.authorship}

@@ -27,27 +27,29 @@ export const projectsData: Project[] = [
     title: "Curcumin-Loaded Bean Liprotide Nanocarriers",
     subtitle: "Preparation & Cytotoxicity Evaluation Against HT-29 Colorectal Cancer Cells",
     category: "Nanotechnology & Materials",
-    role: "1st Author & Principal Researcher",
+    role: "Co-first Author (of 5) & Thesis Co-author",
     status: "Accepted",
     date: "2025 - 2026",
-    summary: "Formulated and characterized novel protein-fatty acid nanocarriers (liprotides) from mung bean and soybean proteins to enhance the delivery and cytotoxicity of curcumin in cancer therapeutics.",
-    abstract: "Poor aqueous solubility and physiological stability limit the clinical efficacy of curcumin. This study established bean-derived liprotide complexes (protein-oleic acid assemblies) to encapsulate curcumin. Characterized via dynamic light scattering, spectrofluorimetry, and in vitro cytotoxicity assays against HT-29 colorectal adenocarcinoma cells, the formulation enhanced curcumin delivery and selective cytotoxicity.",
+    summary: "Synthesized liprotides (protein-oleic acid complexes) from mung bean and soybean proteins, loaded them with curcumin, and tested their cytotoxicity against HT-29 colorectal cancer cells.",
+    abstract: "Mung bean and soybean proteins were extracted by alkaline extraction and isoelectric precipitation, separated into albumin and globulin fractions, and complexed with oleic acid at 80 \u00b0C to form four liprotides. Complexation was confirmed by ATR-FTIR (including Amide I secondary structure analysis), DSC, and turbidity. Curcumin was encapsulated by spontaneous hydrophobic interactions, with encapsulation efficiency measured by HPLC, and loaded carriers were imaged by TEM. Cytotoxicity against HT-29 cells was measured with the PrestoBlue assay.",
     methodologies: [
-      "Liprotide complex synthesis and thermodynamic characterization",
-      "Spectrophotometric encapsulation efficiency quantification",
-      "Cell viability assays (MTT/cytotoxicity) on HT-29 colorectal cancer cells",
-      "Statistical evaluation of IC50 dosage response curves"
+      "Protein extraction by alkaline extraction and isoelectric precipitation; albumin/globulin fractionation; Bradford assay",
+      "Liprotide synthesis with oleic acid at 80 \u00b0C and lyophilization",
+      "ATR-FTIR with Amide I secondary structure deconvolution, DSC, and turbidity assay",
+      "HPLC-DAD quantification of curcumin encapsulation efficiency; TEM imaging",
+      "PrestoBlue cell viability assay on HT-29 colorectal adenocarcinoma cells"
     ],
-    tools: ["Spectrophotometry", "DLS", "OriginPro", "Cell Culture Facilities"],
+    tools: ["Agilent 1260 Infinity II HPLC-DAD", "Shimadzu IRSpirit ATR-FTIR", "TA Instruments DSC 25", "FLUOstar Omega Microplate Reader", "Telstar LyoQuest Freeze Dryer", "UV-Vis Spectroscopy"],
     keyOutcomes: [
-      "Accepted for publication in Chemical Papers (Springer Nature) as 1st of 5 authors",
-      "Recipient of the Outstanding Undergraduate Thesis Award at De La Salle University - Manila",
-      "Demonstrated up to 2.4-fold enhanced cellular uptake and cytotoxic selectivity"
+      "Accepted for publication in Chemical Papers (Springer Nature) as co-first author (of 5)",
+      "Mung albumin liprotides showed the highest curcumin encapsulation efficiency (91%)",
+      "Soy globulin liprotides reduced HT-29 viability to 67.43 \u00b1 1.01% alone and 61.33 \u00b1 2.68% with curcumin after 24 h",
+      "Received the Outstanding Undergraduate Thesis Award at De La Salle University - Manila"
     ],
     publicationInfo: {
       journal: "Chemical Papers",
       publisher: "Springer Nature",
-      authorship: "1st of 5 authors",
+      authorship: "Co-first author (of 5)",
       award: "DLSU Outstanding Undergraduate Thesis Award"
     },
     featured: true
@@ -80,45 +82,31 @@ export const projectsData: Project[] = [
   {
     id: "emc-3p-poisonous-plants",
     title: "Integrative Omics of Philippine Poisonous Plants (EMC-3P)",
-    subtitle: "Metabolomic & Cytotoxic Evaluation for Anticancer Lead Discovery",
+    subtitle: "Proposal: Ethnobotanical, Metabolomic & Cytotoxic Evaluation for Anticancer Lead Discovery",
     category: "Metabolomics & Drug Discovery",
-    role: "Co-investigator & Proposal Co-author",
+    role: "Proposal Co-author (with F. M. Heralde III, UP Manila)",
     status: "Proposed",
-    date: "2025 - 2026",
-    summary: "Co-developed a research proposal and methodology, proposed to PITAHC, for investigating the cytotoxic and therapeutic potential of indigenous poisonous plants.",
-    abstract: "Proposed to PITAHC with the UP Manila Molecular Diagnostics and Multi-omics Laboratory. Designed high-throughput extraction protocols, LC-MS metabolomics dereplication strategies, and mammalian cell culture toxicity assays (GL01 lung cancer, HEK293 non-cancerous) to identify novel therapeutic scaffold compounds.",
-    methodologies: [
-      "Grant development and technical budget allocation compliant with national standards",
-      "LC-MS metabolomic profiling & feature extraction",
-      "Mammalian cell culture maintenance (HEK293, GL01) & aseptic protocols",
-      "ELISA quantification of immune response cytokines and TRIzol RNA extraction"
-    ],
-    tools: ["LC-MS", "Cytoscape", "GNPS", "ELISA Microplate Reader", "Spectrophotometer"],
-    keyOutcomes: [
-      "Established multi-omics profiling protocol for indigenous botanical chemical mapping"
-    ],
+    date: "2025",
+    summary: "Co-wrote a research proposal to PITAHC for an ethnobotanical, metabolomic, and cytotoxic evaluation of Philippine poisonous plants as sources of anticancer leads.",
+    abstract: "A 15-month project proposed to the Philippine Institute of Traditional and Alternative Health Care (PITAHC) by the Department of Biochemistry and Molecular Biology, College of Medicine, UP Manila. It plans to document the traditional uses and toxicity of about 50 poisonous Philippine plants, authenticate species by DNA barcoding, generate metabolomic profiles, and evaluate anticancer activity. My part was synthesizing the ethnopharmacological literature and co-writing the proposal.",
+    methodologies: [],
+    tools: [],
+    keyOutcomes: [],
     featured: true
   },
   {
     id: "garlic-development-program",
     title: "Garlic Applied Research from the Local Ilocos Cultivar (GARLIC) Development Program",
-    subtitle: "Chemical Mapping & Therapeutic Formulation Strategies",
+    subtitle: "Proposal: Anti-hypertensive and Cholesterol-Lowering Formulation from Ilocos Pink Garlic",
     category: "Metabolomics & Drug Discovery",
-    role: "Co-investigator",
+    role: "Proposal Co-author",
     status: "Proposed",
     date: "2025 - 2026",
-    summary: "Comprehensive chemical mapping and formulation of indigenous Allium sativum for anticancer, hypertension, and hypercholesterolemia applications.",
-    abstract: "Co-developed a research framework proposed to the Philippine Institute of Traditional and Alternative Health Care (PITAHC). Designed LC-MS metabolomic workflows to separate organosulfur compounds and evaluate in vitro stability and bioactivity profiles.",
-    methodologies: [
-      "Metabolomic dereplication via chromatographic separation and MS library matching",
-      "In vitro toxicity and therapeutic formulation modeling",
-      "Ethnopharmacological systematic review and preliminary chemical data synthesis"
-    ],
-    tools: ["LC-MS/MS", "ProteoWizard", "GNPS", "RStudio", "ChemDraw"],
-    keyOutcomes: [
-      "Standardized analytical workflow for high-value bioactive sulfur metabolites",
-      "Defined dosage and stability parameters for natural product therapeutic formulations"
-    ]
+    summary: "Co-wrote a three-project program proposal to PITAHC for developing a standardized dosage form from the Ilocos Pink variety of *Allium sativum*.",
+    abstract: "A program proposed to PITAHC by UP Manila (Department of Biochemistry and Molecular Biology; Institute of Pharmaceutical Sciences, NIH) with Herbanext Laboratories. It plans three projects: GARLICHEM (lead compound identification and chemical mapping by bioassay-guided fractionation), GARLIFORM (formulation of anti-hypertensives), and GARLISAFE (initial safety evaluation), aiming for a dosage form of Ilocos Pink *Allium sativum* with anti-hypertensive and cholesterol-lowering activity.",
+    methodologies: [],
+    tools: [],
+    keyOutcomes: []
   },
   {
     id: "pc9-proteomics-lcms",
@@ -142,6 +130,29 @@ export const projectsData: Project[] = [
       "Optimized 54-peptide spike-in LC gradient program with highest consensus accuracy"
     ],
     featured: true
+  },
+  {
+    id: "lung-cancer-rewiring",
+    title: "Differential Correlation Rewiring Across Four Lung Cancer Proteomic Cohorts",
+    subtitle: "Network Rewiring, Benchmarking, and Biomarker Nomination",
+    category: "Omics & Proteomics",
+    role: "Proteomics Laboratory Intern (Academia Sinica)",
+    status: "Completed",
+    date: "2026",
+    summary: "Designed and ran a full pipeline comparing differential correlation (rewiring) networks across four lung cancer proteomic cohorts and 11 group contrasts.",
+    abstract: "Built Spearman correlation networks and tested differential correlation with Fisher's z / Bonett-Wright tests (with an exact permutation fallback for the n = 4 per group dataset). Benchmarked the rewiring signal against differential abundance, WGCNA modules, and STRING interactions, then nominated rewired composite biomarkers. All code and figures were produced in R.",
+    methodologies: [
+      "Spearman correlation networks with Fisher's z / Bonett-Wright differential-correlation testing",
+      "Four hub-centrality definitions, housekeeping filtering, KNN imputation, and size-weighted enrichment nulls",
+      "Benchmarking against differential abundance, WGCNA modules, and STRING; Reactome/KEGG/GO enrichment",
+      "Nested cross-validated classifiers (random forest, elastic-net, linear SVM) with size-matched random-feature controls",
+      "DGIdb druggability screening and consensus-clustering subgroup discovery"
+    ],
+    tools: ["R", "WGCNA", "STRING", "DGIdb", "Random Forest", "Elastic-Net", "SVM"],
+    keyOutcomes: [
+      "Nominated rewired composite biomarkers and screened them for druggability",
+      "Produced a complete methodological report"
+    ]
   },
   {
     id: "ripk1-kinase-networks",
@@ -184,26 +195,6 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    id: "preeclampsia-metabolomics",
-    title: "Metabolomic Predictors of Preeclampsia in Filipino Women",
-    subtitle: "Clinical Biomarker Discovery via LC-MS & Molecular Networking",
-    category: "Metabolomics & Drug Discovery",
-    role: "Laboratory Research Assistant",
-    status: "Active Research",
-    date: "2025 - 2026",
-    summary: "Preprocessed LC-MS metabolomics data and used GNPS and Cytoscape molecular networking to identify differential metabolites.",
-    abstract: "Preeclampsia is a major maternal-fetal health challenge. Contributed to biomarker discovery by performing LC-MS data preprocessing, including normalization and feature extraction, and molecular network analysis using GNPS and Cytoscape to identify differential metabolites.",
-    methodologies: [
-      "LC-MS raw data conversion (ProteoWizard MSConvert) and peak picking",
-      "Normalization and feature extraction",
-      "Molecular networking on GNPS and topological cluster visualization in Cytoscape"
-    ],
-    tools: ["GNPS", "Cytoscape", "ProteoWizard", "RStudio", "Excel"],
-    keyOutcomes: [
-      "Contributed to biomarker discovery in maternal-fetal health"
-    ]
-  },
-  {
     id: "digital-census-dlsu",
     title: "Digital Census & Governance Analytics Platform",
     subtitle: "Modernizing Local Government Data Infrastructure for 1,000+ Residents",
@@ -226,121 +217,93 @@ export const projectsData: Project[] = [
   },
   {
     id: "medicine-recommender",
-    title: "Personalized Medicine Recommender System",
-    subtitle: "Vector Embeddings & Cosine Similarity for Healthcare Personalization",
+    title: "Medicine Recommender System",
+    subtitle: "Content-Based Recommendations from Uses, Side Effects, and Substitutes",
     category: "Computational & ML",
-    role: "Co-creator & Algorithm Specialist",
+    role: "Group Member (DATA102 Data Mining, group of 6)",
     status: "Completed Project",
-    date: "2024",
-    summary: "Co-created a medicine recommender application using cosine similarity scores, showcasing skill in similarity-based algorithms and their potential for personalized healthcare solutions.",
-    abstract: "Personalized healthcare requires matching patient-specific profiles with pharmacological therapeutic alternatives. Developed a content-based recommendation system employing cosine similarity metrics across multi-dimensional biochemical feature vectors and active ingredient profiles. The architecture demonstrates how similarity-based ranking algorithms can optimize personalized treatment strategies.",
+    date: "2025",
+    summary: "Built a medicine recommender that suggests alternatives using cosine similarity over each drug's uses, side effects, and substitutes.",
+    abstract: "For people outside the medical field, choosing between medicines with complex names and compositions is hard. Using the Kaggle dataset 250K Medicines - Usage, Side Effects, and Substitutes (cleaned to a 10,000-medicine subset), the group built a content-based recommender that ranks alternative medicines by cosine similarity of their uses, side effects, and substitutes, and matched medicine names to prices scraped from Philippine pharmacy websites.",
     methodologies: [
-      "Pharmacological feature extraction and vector space embedding",
-      "Cosine similarity scoring across high-dimensional drug attribute matrices",
-      "Personalized patient condition matching and alternative formulation ranking",
-      "Comparative validation against baseline clinical indications"
+      "Cleaning and text standardization of the 250K Medicines dataset",
+      "Scraping Philippine pharmacy prices and matching them to medicine names",
+      "Feature construction from uses, side effects, and substitutes",
+      "Content-based recommendation ranked by cosine similarity"
     ],
-    tools: ["Python", "Scikit-Learn", "Pandas", "NumPy", "Streamlit", "Vector Embeddings"],
+    tools: ["Python", "Pandas", "Scikit-Learn", "Web Scraping"],
     keyOutcomes: [
-      "Built an interactive similarity recommender delivering rapid drug alternative suggestions",
-      "Achieved robust ranking accuracy across multi-indication pharmaceutical datasets",
-      "Highlighted algorithmic translation potential for personalized clinical therapeutics"
+      "Built a working recommender that suggests alternative medicines for a given drug"
     ],
     featured: false
   },
   {
     id: "energy-utilization-sea",
-    title: "Southeast Asia & Philippines Energy Utilization Analytics",
-    subtitle: "Interactive Geo-Spatial & Time-Series Visual Analytics Platform",
+    title: "ASEAN PowerPulse: Energy Trends Dashboard",
+    subtitle: "Interactive Dashboard of Philippine and Southeast Asian Energy Data",
     category: "Community & Data Systems",
-    role: "Co-developer & Data Visualization Specialist",
+    role: "Group Member (DATA101 Data Visualization, group of 4)",
     status: "Completed Project",
-    date: "2024",
-    summary: "Contributed to an interactive visualization tool for energy utilization patterns in the Philippines and Southeast Asia, highlighting expertise in data processing, visualization, and deriving actionable insights from complex datasets.",
-    abstract: "Energy transition and grid resilience require transparent, granular insights into regional power generation, renewable adoption, and per-capita consumption. Co-developed an interactive exploratory visualization dashboard tracking historical and real-time energy utilization metrics across ASEAN nations, enabling data-driven policy benchmarking and anomaly identification.",
+    date: "2025",
+    summary: "Co-developed an interactive dashboard of energy trends in the Philippines and Southeast Asia for energy policymakers.",
+    abstract: "Energy data for the region are scattered across sources that are outdated, static, or cover few countries. The group combined the Our World in Data energy dataset (21,813 observations) with Philippine Power Statistics on regional electrification (17 regions, 2000 to 2023) and GeoJSON maps, prototyped the design in Figma, and built a dashboard with a Southeast Asia view and a Philippines view.",
     methodologies: [
-      "Multi-source ASEAN energy consumption dataset aggregation and harmonization",
-      "Time-series decomposition and geo-spatial interactive mapping",
-      "Actionable metric extraction for renewable penetration and grid demand trends",
-      "Responsive dashboard design with intuitive multi-variable filtering"
+      "Merging OWID energy data, Philippine Power Statistics, and GeoJSON boundaries",
+      "Choropleth maps, GDP vs energy consumption scatter plots, and generation bar charts",
+      "Linked views, metric tabs for dynamic filtering, and zoom",
+      "Prototyping in Figma before building the app"
     ],
-    tools: ["Python", "Plotly / Dash", "GeoPandas", "Pandas", "D3.js", "Data Wrangling"],
+    tools: ["Python", "Pandas", "GeoJSON", "Figma"],
     keyOutcomes: [
-      "Mapped comparative energy utilization trends across the Philippines and Southeast Asian counterparts",
-      "Empowered regional stakeholders with self-service interactive visual exploration",
-      "Surfaced key seasonal demand shifts and renewable integration benchmarks"
+      "Delivered a dashboard covering electrification rates, consumption trends, production mix, and renewable growth"
     ],
     featured: false
   },
   {
     id: "wildfire-cnn-prediction",
-    title: "Satellite Wildfire Prediction & Risk Assessment Model",
-    subtitle: "Deep Learning with Convolutional Neural Networks on Multi-Spectral Imagery",
+    title: "Wildfire Prediction from Satellite Images",
+    subtitle: "Convolutional Neural Network for Wildfire Risk in Canadian Regions",
     category: "Computational & ML",
-    role: "Co-builder & Computer Vision Specialist",
+    role: "Co-author (DATA100 Principles of Data Science, group of 12)",
     status: "Completed Project",
     date: "2024",
-    summary: "Co-built a wildfire prediction model using convolutional neural networks (CNNs) on satellite imagery, evidencing proficiency in deep learning for image-based prediction tasks.",
-    abstract: "Early wildfire risk detection is vital for ecological conservation and disaster mitigation. Designed and trained convolutional neural network (CNN) architectures on multi-spectral satellite imagery and environmental covariates to predict high-probability ignition zones.",
+    summary: "Co-built a convolutional neural network that classifies satellite images of Canadian regions as wildfire or no wildfire, reaching 90.5% test accuracy.",
+    abstract: "Wildfires are increasing in area and severity with climate change. This study trained a CNN on labelled satellite images (wildfire and no wildfire) of Canadian regions, split 70/15/15 into training, validation, and test sets. Images were resized from 350 x 350 to 256 x 256 pixels and augmented to reduce overfitting.",
     methodologies: [
-      "Multi-spectral satellite imagery preprocessing, normalization, and patch augmentation",
-      "Deep convolutional neural network (CNN) architecture design and fine-tuning",
-      "Cross-entropy loss optimization with spatial validation splits to prevent spatial autocorrelation",
-      "Evaluation using precision-recall AUC, ROC curves, and confusion matrix benchmarking"
+      "Image preprocessing: resizing to 256 x 256 and augmentation (flips, rotations up to 45\u00b0, brightness, contrast, saturation, and hue changes)",
+      "CNN with convolution, ReLU, max pooling, and dropout layers in PyTorch",
+      "Learning-rate scheduling on validation loss",
+      "Evaluation with precision, recall, F1 score, and confusion matrix"
     ],
-    tools: ["Python", "PyTorch / TensorFlow", "CNNs", "Computer Vision", "Satellite Imagery (GIS)", "Scikit-Learn"],
+    tools: ["Python", "PyTorch", "torchvision", "Scikit-Learn", "Matplotlib", "Seaborn"],
     keyOutcomes: [
-      "Trained high-accuracy CNN model for localized wildfire ignition and spread forecasting",
-      "Successfully mitigated class imbalance in remote sensing datasets using weighted focal loss"
+      "90.5% accuracy on the test images",
+      "Wildfire class: 89.25% precision, 93.76% recall, 91.45% F1 score"
     ],
     featured: false
   },
   {
     id: "game-outcome-predictor",
-    title: "Competitive Game Outcome Predictor & Classification Engine",
-    subtitle: "Ensemble Machine Learning Benchmarking: Decision Trees, KNN & Random Forests",
+    title: "Explaining Match Outcomes in League of Legends",
+    subtitle: "Interpretable Win Prediction with Decision Trees",
     category: "Computational & ML",
-    role: "Co-developer & Machine Learning Engineer",
+    role: "Group Member (DATA103 Introduction to Machine Learning, group of 4)",
     status: "Completed Project",
-    date: "2023 - 2024",
-    summary: "Helped develop a game outcome predictor employing decision trees, k-Nearest Neighbors (KNN), and random forests, reflecting a solid understanding of ensemble methods and classification algorithms.",
-    abstract: "Predicting competitive outcomes requires capturing complex non-linear feature interactions from temporal gameplay telemetry. Engineered predictive models comparing multiple supervised classification paradigms—Decision Trees, k-Nearest Neighbors (KNN), and Random Forest ensemble classifiers—with rigorous cross-validation and feature importance benchmarking.",
+    date: "2025",
+    summary: "Predicted League of Legends match winners from in-game objectives with a decision tree, benchmarked against random forest and logistic regression.",
+    abstract: "Using a Kaggle dataset of 51,490 matches, the group trained an interpretable decision tree classifier to predict match winners from objectives such as first blood, first tower, first inhibitor, first baron, and first dragon, and compared it with random forest and logistic regression for both end-game and early-game feature sets.",
     methodologies: [
-      "Telemetry feature engineering, scaling, and categorical one-hot encoding",
-      "Model architecture training: Decision Trees, k-NN, and Random Forest ensembles",
-      "Hyperparameter optimization using stratified k-fold grid search",
-      "Feature importance interpretation (Gini impurity decrease and permutation importance)"
+      "Preprocessing and exploratory data analysis of 51,490 matches",
+      "Decision tree classifier, benchmarked against random forest and logistic regression",
+      "Separate end-game and early-game models",
+      "Accuracy, precision, recall, F1, confusion matrices, threshold curves, and feature importance"
     ],
-    tools: ["Python", "Scikit-Learn", "Random Forests", "Decision Trees", "k-NN", "Seaborn", "Matplotlib"],
+    tools: ["Python", "Scikit-Learn", "Pandas", "Seaborn", "Matplotlib"],
     keyOutcomes: [
-      "Identified key gameplay decision features that dictate win/loss probability inflection points",
-      "Achieved superior out-of-sample generalization using tuned Random Forest ensembles",
-      "Established a standardized benchmarking harness for multi-algorithm classification evaluation"
+      "End-game models: 96.4% accuracy (decision tree), 96.6% (random forest), 96.0% (logistic regression)",
+      "Early-game models: 89.3% (decision tree), 89.6% (random forest), 82.3% (logistic regression)"
     ],
     featured: false
-  },
-  {
-    id: "lung-cancer-rewiring",
-    title: "Differential Correlation Rewiring Across Four Lung Cancer Proteomic Cohorts",
-    subtitle: "Network Rewiring, Benchmarking, and Biomarker Nomination",
-    category: "Omics & Proteomics",
-    role: "Proteomics Laboratory Intern (Academia Sinica)",
-    status: "Completed",
-    date: "2026",
-    summary: "Designed and ran a full pipeline comparing differential correlation (rewiring) networks across four lung cancer proteomic cohorts and 11 group contrasts.",
-    abstract: "Built Spearman correlation networks and tested differential correlation with Fisher's z / Bonett-Wright tests (with an exact permutation fallback for the n = 4 per group dataset). Benchmarked the rewiring signal against differential abundance, WGCNA modules, and STRING interactions, then nominated rewired composite biomarkers. All code and figures were produced in R.",
-    methodologies: [
-      "Spearman correlation networks with Fisher's z / Bonett-Wright differential-correlation testing",
-      "Four hub-centrality definitions, housekeeping filtering, KNN imputation, and size-weighted enrichment nulls",
-      "Benchmarking against differential abundance, WGCNA modules, and STRING; Reactome/KEGG/GO enrichment",
-      "Nested cross-validated classifiers (random forest, elastic-net, linear SVM) with size-matched random-feature controls",
-      "DGIdb druggability screening and consensus-clustering subgroup discovery"
-    ],
-    tools: ["R", "WGCNA", "STRING", "DGIdb", "Random Forest", "Elastic-Net", "SVM"],
-    keyOutcomes: [
-      "Nominated rewired composite biomarkers and screened them for druggability",
-      "Produced a complete methodological report"
-    ]
   },
   {
     id: "gcms-alcoholic-beverages",
@@ -419,14 +382,14 @@ export const projectsData: Project[] = [
   },
   {
     id: "water-hyacinth-fire-retardant",
-    title: "Water Hyacinth (Eichhornia crassipes) as a Probable Fire Retardant for Cellulosic Materials",
+    title: "Water Hyacinth (*Eichhornia crassipes*) as a Probable Fire Retardant for Cellulosic Materials",
     subtitle: "Research Completed (Unpublished)",
     category: "Nanotechnology & Materials",
     role: "1st Author (1st of 5 authors)",
     status: "Completed Project",
     date: "2021",
     summary: "Study of water hyacinth as a probable fire retardant for cellulosic materials.",
-    abstract: "Completed research, unpublished, on utilizing water hyacinth (Eichhornia crassipes) as a probable fire retardant for cellulosic materials.",
+    abstract: "Completed research, unpublished, on utilizing water hyacinth (*Eichhornia crassipes*) as a probable fire retardant for cellulosic materials.",
     methodologies: [
       "Preparation and testing of water hyacinth-derived fire retardant"
     ],
@@ -464,9 +427,9 @@ export const experienceData: ExperienceItem[] = [
     period: "Oct 2025 - Jan 2026",
     type: "Research",
     description: [
-      "Co-developed comprehensive research proposal for PITAHC on indigenous Allium sativum chemical mapping and formulation via LC-MS.",
-      "Contributed to 'Metabolomic Predictors of Preeclampsia in Filipino Pregnant Women', executing LC-MS data preprocessing, normalization, and GNPS/Cytoscape molecular networking.",
-      "Synthesized ethnopharmacological literature and preliminary metabolomic data to align project objectives with national health priorities."
+      "Co-wrote the GARLIC Development Program proposal to PITAHC for an anti-hypertensive and cholesterol-lowering formulation from Ilocos Pink *Allium sativum*.",
+      "Contributed to the project 'Metabolomic Predictors of Preeclampsia in Filipino Pregnant Women'.",
+      "Learned LC-MS data preprocessing, normalization, and GNPS/Cytoscape molecular networking."
     ],
     skillsUsed: ["LC-MS Metabolomics", "GNPS", "Cytoscape", "ProteoWizard", "Proposal Writing", "Clinical Data Analysis"]
   },
@@ -481,7 +444,7 @@ export const experienceData: ExperienceItem[] = [
     description: [
       "Maintained and propagated mammalian cell lines (HEK293) and lung cancer cells (GL01) under strict aseptic BSL-2 conditions.",
       "Executed ELISA protocols for immune response biomarkers and performed TRIzol-based RNA extractions with spectrophotometric validation.",
-      "Co-authored high-level PITAHC research proposal investigating cytotoxic potential of poisonous plants for anticancer lead discovery."
+      "Co-authored the EMC-3P proposal to PITAHC on Philippine poisonous plants for anticancer lead discovery, synthesizing the ethnopharmacological literature."
     ],
     skillsUsed: ["Cell Culture (HEK293, GL01)", "ELISA", "RNA Extraction", "Spectrophotometry", "Aseptic Technique"]
   },
@@ -494,8 +457,8 @@ export const experienceData: ExperienceItem[] = [
     type: "Laboratory & QC",
     description: [
       "Analyzed active pharmaceutical ingredients (APIs) in commercial formulations (tablets, injectables, creams) via Agilent HPLC in accordance with USP/NF.",
-      "Conducted analytical method validation in accordance with ICH guidelines (linearity, accuracy, precision, specificity, forced degradation).",
-      "Ensured adherence to ISO/IEC 17025:2017 standards through environmental monitoring, reagent lifecycle management, chemical inventory, calibration logs, SST verification, and hazardous waste disposal."
+      "Conducted analytical method validation in accordance with ICH guidelines (linearity, accuracy, precision, specificity).",
+      "Ensured adherence to ISO/IEC 17025:2017 standards through environmental monitoring, reagent lifecycle management, chemical inventory, calibration logs, and hazardous waste disposal."
     ],
     skillsUsed: ["HPLC", "Method Validation (ICH)", "ISO/IEC 17025", "GLP/GDP", "Sample Preparation"]
   },
@@ -536,7 +499,7 @@ export const educationData: EducationItem[] = [
     institution: "De La Salle University - Manila",
     location: "City of Manila, Philippines",
     period: "Aug 2026 - Present",
-    grade: "Admitted & In Progress",
+    grade: "Enrolled",
     focusAreas: [
       "Advanced Machine Learning & Deep Learning",
       "High-Dimensional Statistical Inference",
@@ -643,7 +606,11 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "Thermo Orbitrap Fusion Lumos Tribrid MS", context: "LC-MS/MS DDA & targeted proteomics", type: "instrument" },
       { name: "Dionex UltiMate 3000 UHPLC", context: "Nano/micro-flow chromatographic separation", type: "instrument" },
-      { name: "Agilent HPLC", context: "API potency assays & ICH method validation", type: "instrument" },
+      { name: "Agilent HPLC / HPLC-DAD", context: "API potency assays, ICH method validation; curcumin encapsulation (thesis)", type: "instrument" },
+      { name: "ATR-FTIR (Shimadzu IRSpirit)", context: "Protein secondary structure (Amide I) analysis", type: "instrument" },
+      { name: "Differential Scanning Calorimetry (TA Instruments DSC 25)", context: "Thermal denaturation of protein complexes", type: "instrument" },
+      { name: "UV-Vis & Microplate Reader (FLUOstar Omega)", context: "Bradford assay, PrestoBlue cell viability", type: "instrument" },
+      { name: "Protein Extraction & Lyophilization", context: "Alkaline extraction, isoelectric precipitation, freeze drying", type: "technique" },
       { name: "Ni-NTA/Fe3+ IMAC Enrichment", context: "Phosphopeptide isolation", type: "technique" },
       { name: "StageTip C18 / SDB-XC Desalting", context: "Peptide clean-up for MS", type: "technique" },
       { name: "Mammalian Cell Culture", context: "HEK293, PC9, GL01 lines, aseptic protocols", type: "technique" },
