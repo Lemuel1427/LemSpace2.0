@@ -82,7 +82,7 @@ html.lenis body {
   .cv-doc li, .cv-doc .break-inside-avoid { break-inside: avoid; }
 }
 
-/* Chibi peek: slide in from a bottom corner, settle, linger about two seconds with a small sway, slip back out. */
+/* Chibi peek: slide in from a bottom corner, settle, linger about two seconds, slip back out. */
 .cb-peek { animation: cb-peek 3.8s linear forwards; }
 .cb-peek-l { --cb-out: -105%; --cb-over: 0%; --cb-rest: -4%; transform-origin: 0% 100%; }
 .cb-peek-r { --cb-out: 105%; --cb-over: 0%; --cb-rest: 4%; transform-origin: 100% 100%; }
@@ -92,20 +92,4 @@ html.lenis body {
   25%  { transform: translateX(var(--cb-rest)); }
   75%  { transform: translateX(var(--cb-rest)); animation-timing-function: cubic-bezier(.55, 0, .8, .25); }
   100% { transform: translateX(var(--cb-out)); }
-}
-.cb-peek-sway { animation: cb-sway 3.8s ease-in-out forwards; transform-origin: 50% 100%; }
-.cb-peek-r .cb-peek-sway { animation-name: cb-sway-r; }
-@keyframes cb-sway {
-  0%, 22%   { transform: rotate(0deg); }
-  38%       { transform: rotate(3.5deg); }
-  54%       { transform: rotate(-1.5deg); }
-  68%       { transform: rotate(1deg); }
-  76%, 100% { transform: rotate(0deg); }
-}
-@keyframes cb-sway-r {
-  0%, 22%   { transform: rotate(0deg); }
-  38%       { transform: rotate(-3.5deg); }
-  54%       { transform: rotate(1.5deg); }
-  68%       { transform: rotate(-1deg); }
-  76%, 100% { transform: rotate(0deg); }
 }
