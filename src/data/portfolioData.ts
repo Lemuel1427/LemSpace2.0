@@ -102,26 +102,49 @@ export const projectsData: Project[] = [
   },
   {
     id: "pc9-proteomics-lcms",
-    title: "PC9 Lung Adenocarcinoma Phosphoproteomics & Method Selection",
-    subtitle: "Targeted MRM-HR Evaluation & Kinase-Substrate Enrichment (KSEA)",
+    title: "Proteome and Phosphoproteome of PC9 Lung Adenocarcinoma Cells",
+    subtitle: "From Cell Lysis to Kinase Activity Inference",
     category: "Omics",
     role: "Proteomics Laboratory Intern (Academia Sinica)",
     status: "Completed Project",
     date: "2026",
-    summary: "Characterized PC9 lung adenocarcinoma phosphoproteome on a Thermo Orbitrap Fusion Lumos Tribrid and evaluated 5 LC gradient methods using Skyline.",
-    abstract: "Carried out cell lysis, SDC/SLS extraction, Lys-C/trypsin digestion, and Ni-NTA/Fe3+ IMAC phosphopeptide enrichment. Acquired DDA data in Xcalibur, localized phosphosites (≥75% probability), and conducted KSEA to reconstruct kinase signaling pathways in EGFR-mutant cells.",
+    summary: "Prepared PC9 lung adenocarcinoma samples from cell lysis to phosphopeptide enrichment, acquired them on an Orbitrap Fusion Lumos, and analyzed the proteome and phosphoproteome in R.",
+    abstract: "PC9 cells carry an activating EGFR mutation. I lysed the cells (SDC/SLS buffer, heat, sonication), precipitated and quantified the proteins, reduced and alkylated them, digested with Lys-C/trypsin, desalted on C18 StageTips, and enriched phosphopeptides by Ni-NTA/Fe3+ IMAC. Triplicate proteome and phosphoproteome runs were acquired by DDA and searched in Proteome Discoverer, then analyzed in R for reproducibility, phosphosite characterization, functional enrichment, and kinase activity.",
     methodologies: [
-      "Fe3+-IMAC enrichment & C18 StageTip peptide desalting",
-      "Orbitrap Fusion Lumos Tribrid Mass Spectrometry DDA acquisition",
-      "Skyline composite ranking of 5 LC gradients (accuracy, mass error, idotp)",
-      "Kinase-Substrate Enrichment Analysis (KSEA) & GO/KEGG functional pathways in R"
+      "SDC/SLS lysis, CHCl3/MeOH precipitation, BCA quantification, TCEP/IAM reduction and alkylation, Lys-C/trypsin digestion",
+      "C18 StageTip desalting; Ni-NTA/Fe3+ IMAC phosphopeptide enrichment with SDB-XC desalting",
+      "DDA on a Dionex UltiMate 3000 UHPLC with an Orbitrap Fusion Lumos; Proteome Discoverer (Sequest HT, Percolator, IMP-ptmRS)",
+      "Replicate reproducibility (Pearson correlation, PCA); phosphosites filtered at \u226575% localization probability and normalized to parent-protein abundance",
+      "GO/KEGG enrichment and kinase-substrate enrichment analysis (KSEA) in R"
     ],
-    tools: ["Thermo Orbitrap Fusion Lumos", "Dionex UltiMate 3000", "Proteome Discoverer", "Skyline", "RStudio", "Bioconductor"],
+    tools: ["Thermo Orbitrap Fusion Lumos", "Dionex UltiMate 3000", "Xcalibur", "Proteome Discoverer", "R", "Bioconductor"],
     keyOutcomes: [
-      "Inferred kinase activity with KSEA and linked the findings (e.g., endocytosis, glycolysis) to EGFR-mutant PC9 biology",
-      "Recommended the best of five LC gradient methods by composite ranking of accuracy, identification confidence, and signal intensity"
+      "Inferred kinase activity with KSEA and linked the findings (e.g., endocytosis, glycolysis) to EGFR-mutant PC9 biology"
     ],
     featured: true
+  },
+  {
+    id: "lc-method-selection-skyline",
+    title: "Selecting an LC Gradient for Targeted Peptide Quantification",
+    subtitle: "A Skyline Comparison of Five Targeted LC-MS Methods",
+    category: "Omics",
+    role: "Proteomics Laboratory Intern (Academia Sinica)",
+    status: "Completed Project",
+    date: "2026",
+    summary: "Compared five LC gradient methods in Skyline to find which gives the most accurate, confident, and sensitive quantification of a targeted peptide panel in a PC9 membrane digest.",
+    abstract: "A PC9 membrane digest was spiked with a synthetic panel of 54 heavy-labeled peptides and measured by targeted MRM-HR with five LC gradients (two 23-minute and three 35-minute programs). I reviewed and integrated the peaks in Skyline, filtered them on isotope dot product, mass error, and library dot product, scored each method's accuracy against the cross-method consensus light-to-heavy ratio, and ranked the methods on accuracy and identification confidence, with signal intensity and retention time as tie-breakers.",
+    methodologies: [
+      "Targeted MRM-HR of light/heavy peptide pairs with parallel Glu-C and Lys-C spectral libraries",
+      "Manual peak review and integration in Skyline",
+      "Quality filters: idotp \u2265 0.90, mass error within 10 ppm, library dot product \u2265 0.80",
+      "Consensus accuracy from the median log2 light-to-heavy ratio across methods; composite ranking in R"
+    ],
+    tools: ["Skyline", "R", "Excel"],
+    keyOutcomes: [
+      "The longer, shallower 35-minute gradients beat the 23-minute gradients on every metric",
+      "Recommended one 35-minute gradient for the closest agreement with the consensus ratio and the strongest signal",
+      "Noted the trade-offs: later retention times and a longer run per injection"
+    ]
   },
   {
     id: "lung-cancer-rewiring",
@@ -275,29 +298,6 @@ export const projectsData: Project[] = [
     keyOutcomes: [
       "90.5% accuracy on the test images",
       "Wildfire class: 89.25% precision, 93.76% recall, 91.45% F1 score"
-    ],
-    featured: false
-  },
-  {
-    id: "game-outcome-predictor",
-    title: "Explaining Match Outcomes in League of Legends",
-    subtitle: "Interpretable Win Prediction with Decision Trees",
-    category: "Computational & ML",
-    role: "Co-developer",
-    status: "Completed Project",
-    date: "2025",
-    summary: "Predicted League of Legends match winners from in-game objectives with a decision tree, benchmarked against random forest and logistic regression.",
-    abstract: "Using a Kaggle dataset of 51,490 matches, the group trained an interpretable decision tree classifier to predict match winners from objectives such as first blood, first tower, first inhibitor, first baron, and first dragon, and compared it with random forest and logistic regression for both end-game and early-game feature sets.",
-    methodologies: [
-      "Preprocessing and exploratory data analysis of 51,490 matches",
-      "Decision tree classifier, benchmarked against random forest and logistic regression",
-      "Separate end-game and early-game models",
-      "Accuracy, precision, recall, F1, confusion matrices, threshold curves, and feature importance"
-    ],
-    tools: ["Python", "Scikit-Learn", "Pandas", "Seaborn", "Matplotlib"],
-    keyOutcomes: [
-      "End-game models: 96.4% accuracy (decision tree), 96.6% (random forest), 96.0% (logistic regression)",
-      "Early-game models: 89.3% (decision tree), 89.6% (random forest), 82.3% (logistic regression)"
     ],
     featured: false
   },
@@ -634,7 +634,7 @@ export const skillCategories: SkillCategory[] = [
     description: "Computational structural biology, mass spectrometry networks, and molecular docking.",
     skills: [
       { name: "Thermo Proteome Discoverer", context: "Sequest HT, Percolator, IMP-ptmRS" },
-      { name: "Skyline", context: "Targeted MRM-HR peptide method optimization" },
+      { name: "Skyline", context: "Targeted MRM-HR peak review and LC method comparison" },
       { name: "GNPS (Global Natural Products Social)", context: "MS/MS molecular networking & dereplication" },
       { name: "Cytoscape", context: "Metabolic interaction network analysis" },
       { name: "ProteoWizard (MSConvert)", context: "mzXML/mzML spectral conversion" },
