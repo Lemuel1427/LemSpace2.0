@@ -81,3 +81,8 @@ html.lenis body {
   .cv-doc h2, .cv-doc h3, .cv-doc h4 { break-after: avoid; }
   .cv-doc li, .cv-doc .break-inside-avoid { break-inside: avoid; }
 }
+
+@keyframes cb-walk {
+  from { transform: translateX(var(--cb-from)); }
+  to { transform: translateX(var(--cb-to)); }
+}
