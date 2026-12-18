@@ -168,7 +168,7 @@ export const About: React.FC = () => {
     ['License', 'Registered Chemist (PRC, 2025)'],
     ['Degree', 'BS Biochemistry, Magna Cum Laude'],
     ['Languages', 'English, Filipino; French and Japanese (basic)'],
-    ['Music', 'Passionate violinist'],
+    ['When not pipetting', 'Passionate violinist, and a devoted consumer of desserts served below 0 °C'],
   ];
   return (
     <section id="about" className={`${wrap} py-28 md:py-40`}>
