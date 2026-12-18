@@ -141,9 +141,9 @@ export const Hero: React.FC = () => {
           </NameLine>
         </h1>
         <div className="mt-10 grid md:grid-cols-12 gap-8 items-end">
-          <Reveal delay={0.7} className="md:col-span-5">
+          <Reveal delay={0.7} className="md:col-span-7">
             <p className="text-lg md:text-xl leading-snug text-paper/90">
-              Chemist and data science researcher working across proteomics, metabolomics, and molecular simulation.
+              Experimental and computational biochemist for the known unknowns.<br />Molecular data scientist for the unknown unknowns.
             </p>
           </Reveal>
           <Reveal delay={0.85} className="md:col-span-4 md:col-start-9">
