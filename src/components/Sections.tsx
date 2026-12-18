@@ -224,7 +224,7 @@ const featured = [
     where: 'De La Salle University - Manila',
     title: 'Bean-derived liprotide nanocarriers for curcumin',
     body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, and even more once loaded with curcumin. This is my undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
-    meta: 'Accepted, Chemical Papers (Springer Nature). Co-first author (of 5).',
+    meta: 'Published, Chemical Papers (Springer Nature). Co-first author (of 5).',
     link: 'https://doi.org/10.1007/s11696-026-05493-y',
     visual: 'photo' as const,
   },
@@ -428,7 +428,7 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
 };
 
 type SortKey = 'curated' | 'date' | 'name' | 'topic' | 'status';
-const STATUS_ORDER = ['Active Research', 'Under Review', 'Accepted', 'Completed Thesis', 'Completed', 'Completed Project', 'Proposed'];
+const STATUS_ORDER = ['Active Research', 'Under Review', 'Published', 'Completed Thesis', 'Completed', 'Completed Project', 'Proposed'];
 const years = (d: string) => {
   const ys = (d.match(/\d{4}/g) || []).map(Number);
   const ongoing = /current/i.test(d);
