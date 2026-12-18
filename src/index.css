@@ -77,3 +77,18 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Print only the CV when the CV dialog is open */
+@media print {
+  @page { margin: 14mm; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body:has(.cv-overlay) > *:not(.cv-overlay) { display: none !important; }
+  .cv-overlay { position: static !important; display: block !important; padding: 0 !important; background: none !important; backdrop-filter: none !important; overflow: visible !important; }
+  .cv-card { max-height: none !important; overflow: visible !important; border: 0 !important; box-shadow: none !important; background: #fff !important; display: block !important; }
+  .cv-card > .absolute, .cv-toolbar { display: none !important; }
+  .cv-doc { overflow: visible !important; padding: 0 !important; }
+  .cv-doc, .cv-doc * { color: #111 !important; background: transparent !important; border-color: #d4d4d4 !important; box-shadow: none !important; }
+  .cv-doc a { text-decoration: none !important; }
+  .cv-doc h2, .cv-doc h3, .cv-doc h4 { break-after: avoid; }
+  .cv-doc li, .cv-doc .break-inside-avoid { break-inside: avoid; }
+}

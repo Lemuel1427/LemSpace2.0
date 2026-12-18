@@ -121,7 +121,7 @@ export const Hero: React.FC = () => {
   const lift = useTransform(scrollYProgress, [0, 1], [0, -80]);
   return (
     <section id="top" ref={ref} className="relative min-h-[100svh] flex items-end overflow-hidden">
-      <motion.div style={{ opacity: fade }} className="absolute inset-0 lg:left-[42%] opacity-60 lg:opacity-100">
+      <motion.div style={{ opacity: fade }} className="absolute inset-x-0 top-16 h-[42svh] lg:top-0 lg:bottom-0 lg:h-auto lg:left-[42%]">
         <ProteinCanvas className="w-full h-full" />
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent lg:via-ink/20" />
@@ -597,6 +597,14 @@ export const Journey: React.FC = () => {
               </motion.g>
             ))}
           </svg>
+          <ul className="md:hidden mt-6 space-y-3 text-sm">
+            {stops.map((s) => (
+              <li key={s.name} className="flex gap-3">
+                <span className="font-serif text-lg w-24 shrink-0">{s.name}</span>
+                <span className="text-muted">{s.sub}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
