@@ -83,7 +83,7 @@ html.lenis body {
 }
 
 /* Chibi peek: the clip itself hides and reappears; fade the first and last few frames so no sliver pops in. */
-.cb-peek { animation: cb-fade 5s linear forwards; }
+.cb-peek { animation: cb-fade 3.4s linear forwards; }
 @keyframes cb-fade {
   0% { opacity: 0; }
   4% { opacity: 1; }
