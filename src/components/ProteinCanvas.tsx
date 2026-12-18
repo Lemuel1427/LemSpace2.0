@@ -81,7 +81,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> 
       if (!reduce && visible) raf = requestAnimationFrame(draw);
     };
 
-    fetch('/data/ripk1_6rln_ca.json')
+    fetch(`${import.meta.env.BASE_URL}data/ripk1_6rln_ca.json`)
       .then((r) => r.json())
       .then((data: Segment[]) => {
         const all = data.flatMap((s) => s.pts);

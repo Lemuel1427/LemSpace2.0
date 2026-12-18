@@ -46,7 +46,7 @@ export const Nav: React.FC<{ onOpenCv: () => void }> = ({ onOpenCv }) => {
     >
       <div className={`${wrap} h-16 flex items-center justify-between`}>
         <a href="#top" className="flex items-center gap-3">
-          <img src="/img/logo.png" alt="" className="w-8 h-8 rounded-sm bg-paper object-contain p-0.5" />
+          <img src={`${import.meta.env.BASE_URL}img/logo.png`} alt="" className="w-8 h-8 rounded-sm bg-paper object-contain p-0.5" />
           <span className="text-sm tracking-tight">Lemuel Angelo Rayel</span>
         </a>
         <nav className="hidden lg:flex items-center gap-7 text-sm text-muted">
@@ -177,7 +177,7 @@ export const About: React.FC = () => {
           <figure>
             <div className="overflow-hidden">
               <motion.img
-                src="/img/lab-fumehood.jpg"
+                src={`${import.meta.env.BASE_URL}img/lab-fumehood.jpg`}
                 alt="Lemuel at a fume hood in the DLSU chemistry laboratory"
                 className="w-full aspect-[4/5] object-cover grayscale-[35%] contrast-[1.05]"
                 initial={{ scale: 1.08 }}
@@ -274,7 +274,7 @@ const FeaturedVisual: React.FC<{ kind: 'photo' | 'spectrum' | 'protein' }> = ({ 
   if (kind === 'photo')
     return (
       <figure>
-        <img src="/img/lab-balance.jpg" alt="Lemuel weighing a sample on an analytical balance" className="w-full aspect-[4/5] object-cover grayscale-[35%]" />
+        <img src={`${import.meta.env.BASE_URL}img/lab-balance.jpg`} alt="Lemuel weighing a sample on an analytical balance" className="w-full aspect-[4/5] object-cover grayscale-[35%]" />
         <figcaption className="mt-3 text-xs text-faint">
           <span className="text-muted">Fig. 3.</span> Weighing samples on an analytical balance, National University of Singapore.
         </figcaption>
@@ -616,7 +616,7 @@ export const Experience: React.FC = () => (
               <div>{e.location}</div>
               {e.id === 'up-manila-intern' && (
                 <figure className="mt-6 max-w-[240px]">
-                  <img src="/img/lab-upmanila.jpg" alt="Lemuel pipetting in a biosafety cabinet at UP Manila" loading="lazy" className="w-full aspect-[4/5] object-cover grayscale-[35%]" />
+                  <img src={`${import.meta.env.BASE_URL}img/lab-upmanila.jpg`} alt="Lemuel pipetting in a biosafety cabinet at UP Manila" loading="lazy" className="w-full aspect-[4/5] object-cover grayscale-[35%]" />
                   <figcaption className="mt-2 text-xs text-faint leading-snug">
                     <span className="text-muted">Fig. 6.</span> Cell culture work in the biosafety cabinet, UP Manila.
                   </figcaption>
