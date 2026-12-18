@@ -78,14 +78,11 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
               Lemuel Angelo Rayel
             </h1>
             <p className="text-xs uppercase tracking-[0.25em] text-[#71717A] font-mono mt-1">
-              Registered Chemist (RCh) • M.S. Data Science Candidate
+              Registered Chemist (RCh) • M.S. Data Science Student
             </p>
             <div className="mt-4 flex flex-wrap gap-y-1 gap-x-6 text-xs text-[#71717A] font-mono">
               <span className="flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5 text-white" /> {personalInfo.email}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-white" /> {personalInfo.phone}
               </span>
               <span className="flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-white" /> {personalInfo.location}

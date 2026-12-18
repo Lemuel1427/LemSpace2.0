@@ -16,7 +16,8 @@ export const CertificationsAwards: React.FC = () => {
     'Licensure',
     'Bioinformatics & Omics',
     'Data Science & Coding',
-    'Laboratory Standards'
+    'Laboratory Standards',
+    'Professional Development'
   ];
 
   const filteredCerts = certificationsData.filter(
@@ -29,15 +30,9 @@ export const CertificationsAwards: React.FC = () => {
         
         {/* Section Header */}
         <div className="max-w-2xl">
-          <h2 className="text-[#71717A] uppercase text-xs tracking-[0.3em] font-semibold mb-3">
-            Credentials & Distinctions
-          </h2>
           <h3 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white">
             Honours, Awards & Certifications
           </h3>
-          <p className="mt-3 text-[#A1A1AA] text-base leading-relaxed">
-            Government licensure, international scientific credentials, and national academic distinctions.
-          </p>
         </div>
 
         {/* Featured Licensure Banner */}
@@ -48,23 +43,15 @@ export const CertificationsAwards: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-[#1F1F23] text-white border border-[#E34234]/40">
-                  Official PRC Licensure
-                </span>
                 <span className="text-xs font-mono text-[#71717A]">October 2025</span>
               </div>
               <h4 className="text-lg sm:text-xl font-medium text-white tracking-tight">
                 Chemist Licensure (Registered Chemist - RCh)
               </h4>
               <p className="mt-1 text-xs sm:text-sm text-[#71717A] leading-relaxed max-w-2xl">
-                Professional Regulation Commission (PRC), Republic of the Philippines. Legally licensed to conduct, oversee, and certify chemical assays, safety protocols, and laboratory procedures.
+                Professional Regulation Commission (PRC), Republic of the Philippines.
               </p>
             </div>
-          </div>
-
-          <div className="shrink-0 flex items-center gap-2 px-4 py-2 bg-[#0A0A0B] border border-[#27272A] text-white text-xs font-mono">
-            <CheckCircle className="w-4 h-4 text-[#E34234]" />
-            <span className="uppercase tracking-wider">Active & Verified</span>
           </div>
         </div>
 
@@ -98,11 +85,6 @@ export const CertificationsAwards: React.FC = () => {
                       {award.description}
                     </p>
                   )}
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-[#1C1C1F] flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#A1A1AA]">
-                  <Award className="w-3.5 h-3.5 text-white" />
-                  <span>Merit Distinction</span>
                 </div>
               </div>
             ))}

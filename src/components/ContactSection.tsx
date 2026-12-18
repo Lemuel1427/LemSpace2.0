@@ -11,29 +11,23 @@ import {
   Building,
   MessageSquare
 } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, membershipsData } from '../data/portfolioData';
 
 export const ContactSection: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'Research Collaboration / Inquiry with Lemuel Angelo Rayel',
+    subject: '',
     message: ''
   });
 
-  const copyToClipboard = (text: string, type: 'email' | 'phone') => {
+  const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    if (type === 'email') {
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2500);
-    } else {
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2500);
-    }
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2500);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -48,29 +42,15 @@ export const ContactSection: React.FC = () => {
     setTimeout(() => setFormSubmitted(false), 6000);
   };
 
-  const memberships = [
-    { name: 'Integrated Chemists of the Philippines (ICP)', role: 'Regular Member' },
-    { name: 'American Chemical Society (ACS)', role: 'Community Associate' },
-    { name: 'AOAC International (USA)', role: 'Student Member' },
-    { name: 'AOAC Southeast Asia (Singapore)', role: 'Student Member' },
-    { name: 'Philippine Association of Chemistry Students', role: 'Two-time National Team Captain' }
-  ];
-
   return (
     <section id="contact" className="py-24 bg-[#0A0A0B] border-b border-[#1C1C1F]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
         <div className="max-w-2xl">
-          <h2 className="text-[#71717A] uppercase text-xs tracking-[0.3em] font-semibold mb-3">
-            Inquiries & Correspondence
-          </h2>
           <h3 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white">
             Connect & Collaborate
           </h3>
-          <p className="mt-3 text-[#A1A1AA] text-base leading-relaxed">
-            Interested in proteomics collaborations, clinical metabolomics investigations, or computational algorithms? Feel free to reach out.
-          </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -123,7 +103,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                 </div>
                 <button
-                  onClick={() => copyToClipboard(personalInfo.email, 'email')}
+                  onClick={() => copyToClipboard(personalInfo.email)}
                   className="p-2 text-[#71717A] hover:text-white transition-colors"
                   title="Copy email address"
                   aria-label="Copy email address"
@@ -132,8 +112,8 @@ export const ContactSection: React.FC = () => {
                 </button>
               </div>
 
-              {/* Location & Phone */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              {/* Location */}
+              <div className="pt-1">
                 <div className="p-4 bg-[#0A0A0B] border border-[#27272A]">
                   <div className="flex items-center gap-2 text-[#71717A] text-[10px] font-mono uppercase mb-1">
                     <MapPin className="w-3 h-3 text-[#52525B]" />
@@ -143,16 +123,6 @@ export const ContactSection: React.FC = () => {
                     San Pedro, Laguna & Manila, PH
                   </p>
                 </div>
-
-                <div className="p-4 bg-[#0A0A0B] border border-[#27272A]">
-                  <div className="flex items-center gap-2 text-[#71717A] text-[10px] font-mono uppercase mb-1">
-                    <Phone className="w-3 h-3 text-[#52525B]" />
-                    <span>Phone Number</span>
-                  </div>
-                  <p className="text-xs text-white font-mono">
-                    {personalInfo.phone}
-                  </p>
-                </div>
               </div>
             </div>
 
@@ -160,17 +130,20 @@ export const ContactSection: React.FC = () => {
             <div className="p-6 bg-[#141416] border border-[#27272A]">
               <h4 className="text-xs uppercase tracking-[0.25em] text-[#71717A] font-mono mb-4 flex items-center gap-2">
                 <Building className="w-3.5 h-3.5 text-[#52525B]" />
-                <span>Professional Societies</span>
+                <span>Memberships</span>
               </h4>
 
               <div className="space-y-2">
-                {memberships.map((m, idx) => (
+                {membershipsData.map((m, idx) => (
                   <div
                     key={idx}
-                    className="p-3 bg-[#0A0A0B] border border-[#27272A] flex items-center justify-between text-xs"
+                    className="p-3 bg-[#0A0A0B] border border-[#27272A] flex items-start justify-between gap-3 text-xs"
                   >
-                    <span className="text-[#E4E4E7]">{m.name}</span>
-                    <span className="text-[10px] font-mono uppercase text-[#71717A] shrink-0 ml-2">{m.role}</span>
+                    <div>
+                      <div className="text-[#E4E4E7]">{m.name}</div>
+                      <div className="text-[#71717A]">{m.role}</div>
+                    </div>
+                    <span className="text-[#71717A] shrink-0">{m.period}</span>
                   </div>
                 ))}
               </div>
@@ -183,18 +156,18 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center gap-2 mb-2">
               <MessageSquare className="w-4 h-4 text-[#A1A1AA]" />
               <h4 className="text-xl font-light text-white tracking-tight">
-                Send a Direct Research Inquiry
+                Send a message
               </h4>
             </div>
             <p className="text-xs text-[#71717A] mb-6">
-              Complete the fields below to initiate direct correspondence. Submitting opens your email client pre-configured with this message.
+              This opens your email app with the message filled in.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-name" className="block text-[10px] uppercase font-mono tracking-wider text-[#71717A] mb-1.5">
-                    Your Name *
+                    Name
                   </label>
                   <input
                     type="text"
@@ -202,14 +175,13 @@ export const ContactSection: React.FC = () => {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Dr. Jane Doe / Research Director"
-                    className="w-full px-3.5 py-2.5 bg-[#0A0A0B] border border-[#27272A] text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-[#E34234] transition-colors"
+                                        className="w-full px-3.5 py-2.5 bg-[#0A0A0B] border border-[#27272A] text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-[#E34234] transition-colors"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="contact-email" className="block text-[10px] uppercase font-mono tracking-wider text-[#71717A] mb-1.5">
-                    Email Address *
+                    Email
                   </label>
                   <input
                     type="email"
@@ -217,15 +189,14 @@ export const ContactSection: React.FC = () => {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="jane.doe@institution.edu"
-                    className="w-full px-3.5 py-2.5 bg-[#0A0A0B] border border-[#27272A] text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-[#E34234] transition-colors"
+                                        className="w-full px-3.5 py-2.5 bg-[#0A0A0B] border border-[#27272A] text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-[#E34234] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
                 <label htmlFor="contact-subject" className="block text-[10px] uppercase font-mono tracking-wider text-[#71717A] mb-1.5">
-                  Subject *
+                  Subject
                 </label>
                 <input
                   type="text"
@@ -239,7 +210,7 @@ export const ContactSection: React.FC = () => {
 
               <div>
                 <label htmlFor="contact-message" className="block text-[10px] uppercase font-mono tracking-wider text-[#71717A] mb-1.5">
-                  Message Scope *
+                  Message
                 </label>
                 <textarea
                   id="contact-message"
@@ -247,8 +218,7 @@ export const ContactSection: React.FC = () => {
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Describe your research inquiry, dataset, or collaboration proposal..."
-                  className="w-full px-3.5 py-2.5 bg-[#0A0A0B] border border-[#27272A] text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-[#E34234] transition-colors"
+                                    className="w-full px-3.5 py-2.5 bg-[#0A0A0B] border border-[#27272A] text-xs text-white placeholder-[#52525B] focus:outline-none focus:border-[#E34234] transition-colors"
                 />
               </div>
 
@@ -259,13 +229,13 @@ export const ContactSection: React.FC = () => {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white hover:bg-[#D4D4D8] text-black text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Send Inquiry via Email</span>
+                  <span>Send</span>
                 </button>
 
                 {formSubmitted && (
                   <span className="text-xs text-white font-mono flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-white" />
-                    <span>Email client opened with message</span>
+                    <span>Email app opened</span>
                   </span>
                 )}
               </div>

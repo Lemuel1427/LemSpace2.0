@@ -53,7 +53,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCvModal }) => {
 
             {/* Description */}
             <p className="text-base sm:text-lg text-[#A1A1AA] max-w-xl leading-relaxed mb-10 font-normal">
-              Specialized in high-resolution <strong className="text-white font-medium">LC-MS/MS Proteomics</strong>, <strong className="text-white font-medium">Metabolomics</strong>, and <strong className="text-white font-medium">In Silico Deconvolution Algorithms</strong>. Translating complex biological datasets into targeted clinical discoveries.
+              Specialized in high-resolution <strong className="text-white font-medium">LC-MS/MS Proteomics</strong>, <strong className="text-white font-medium">Metabolomics</strong>, and <strong className="text-white font-medium">In Silico Deconvolution Algorithms</strong>.
             </p>
 
             {/* Button Actions - Elegant Dark Archetype */}
@@ -112,66 +112,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCvModal }) => {
                 </button>
               </div>
             </div>
-          </motion.div>
-
-          {/* Right Highlight Column (Cards from Elegant Dark Prototype) */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="lg:col-span-5 flex flex-col justify-center gap-5"
-          >
-            {/* Card 1: Springer Nature */}
-            <div className="group relative bg-[#141416] border border-[#27272A] p-6 hover:border-[#3F3F46] transition-colors">
-              <div className="flex justify-between items-center mb-2">
-                <div className="text-[10px] text-[#52525B] uppercase tracking-widest">2025–2026 — Oncology & Nanotech</div>
-                <span className="text-[10px] text-white font-mono uppercase bg-[#1F1F23] px-2 py-0.5 border border-[#E34234]/40">Accepted</span>
-              </div>
-              <h3 className="text-base sm:text-lg font-medium text-white mb-1">
-                Curcumin-Loaded Bean Liprotides
-              </h3>
-              <p className="text-xs sm:text-sm text-[#71717A] leading-relaxed">
-                Accepted in Chemical Papers (Springer Nature). 1st Author & Recipient of the Outstanding Undergraduate Thesis Award.
-              </p>
-              <div className="mt-4 w-full h-1 bg-[#27272A] overflow-hidden">
-                <div className="w-full h-full bg-white group-hover:bg-[#E34234] transition-colors"></div>
-              </div>
-            </div>
-
-            {/* Card 2: Academia Sinica */}
-            <div className="group relative bg-[#141416] border border-[#27272A] p-6 hover:border-[#3F3F46] transition-colors">
-              <div className="flex justify-between items-center mb-2">
-                <div className="text-[10px] text-[#52525B] uppercase tracking-widest">2026 — Proteomics & Algorithms</div>
-                <span className="text-[10px] text-[#A1A1AA] font-mono uppercase bg-[#1F1F23] px-2 py-0.5 border border-[#27272A]">Academia Sinica</span>
-              </div>
-              <h3 className="text-base sm:text-lg font-medium text-white mb-1">
-                15N Deconvolution Engine
-              </h3>
-              <p className="text-xs sm:text-sm text-[#71717A] leading-relaxed">
-                Non-Negative Least Squares (NNLS) with Bayesian Information Criterion (BIC) for mass spec labeling quantification.
-              </p>
-              <div className="mt-4 w-full h-1 bg-[#27272A] overflow-hidden">
-                <div className="w-3/4 h-full bg-white group-hover:bg-[#E34234] transition-colors"></div>
-              </div>
-            </div>
-
-            {/* Card 3: Academic Merit & Licensure */}
-            <div className="group relative bg-[#141416] border border-[#27272A] p-6 hover:border-[#3F3F46] transition-colors">
-              <div className="flex justify-between items-center mb-2">
-                <div className="text-[10px] text-[#52525B] uppercase tracking-widest">Credentials — DLSU & PRC</div>
-                <span className="text-[10px] text-[#A1A1AA] font-mono uppercase bg-[#1F1F23] px-2 py-0.5 border border-[#27272A]">cGPA 3.7 / 4.0</span>
-              </div>
-              <h3 className="text-base sm:text-lg font-medium text-white mb-1">
-                Magna Cum Laude & Registered Chemist
-              </h3>
-              <p className="text-xs sm:text-sm text-[#71717A] leading-relaxed">
-                BS Biochemistry Minor in Data Science, currently M.S. Data Science Candidate at De La Salle University - Manila.
-              </p>
-              <div className="mt-4 w-full h-1 bg-[#27272A] overflow-hidden">
-                <div className="w-5/6 h-full bg-white group-hover:bg-[#E34234] transition-colors"></div>
-              </div>
-            </div>
-
           </motion.div>
 
         </div>

@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
                 Lemuel Angelo Rayel
               </div>
               <div className="text-[10px] text-[#71717A] font-mono">
-                Registered Chemist (RCh) • M.S. Data Science Candidate
+                Registered Chemist (RCh) • M.S. Data Science Student
               </div>
             </div>
           </div>
@@ -80,9 +80,6 @@ export const Footer: React.FC = () => {
         <div className="mt-10 pt-6 border-t border-[#1C1C1F] flex flex-col sm:flex-row items-center justify-between gap-3 text-[#52525B] text-[11px]">
           <div>
             © {new Date().getFullYear()} Lemuel Angelo Rayel. All rights reserved.
-          </div>
-          <div className="font-mono uppercase tracking-widest text-[10px]">
-            Biochemistry & Computational Data Science
           </div>
         </div>
       </div>

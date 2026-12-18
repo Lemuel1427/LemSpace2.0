@@ -7,7 +7,7 @@ import {
   ChevronRight,
   BookOpen
 } from 'lucide-react';
-import { experienceData, educationData } from '../data/portfolioData';
+import { experienceData, educationData, trainingData } from '../data/portfolioData';
 
 export const ExperienceTimeline: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'experience' | 'education'>('experience');
@@ -19,15 +19,9 @@ export const ExperienceTimeline: React.FC = () => {
         {/* Header & Toggle */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-[#71717A] uppercase text-xs tracking-[0.3em] font-semibold mb-3">
-              Academic & Professional Trajectory
-            </h2>
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white">
               Experience & Education
             </h3>
-            <p className="mt-3 text-[#A1A1AA] text-base leading-relaxed">
-              Proven laboratory and computational experience across premier research institutions in Taiwan and the Philippines.
-            </p>
           </div>
 
           {/* Toggle Buttons */}
@@ -218,6 +212,28 @@ export const ExperienceTimeline: React.FC = () => {
                   </div>
                 </div>
               ))}
+
+              {/* Training */}
+              <div className="pt-6">
+                <h4 className="text-xl font-light text-white tracking-tight mb-4">Training</h4>
+                <div className="divide-y divide-[#1C1C1F] border-y border-[#1C1C1F]">
+                  {trainingData.map((t) => (
+                    <div key={t.id} className="py-4 flex flex-col md:flex-row md:items-start justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-medium text-white">{t.title}</div>
+                        <div className="text-xs text-[#A1A1AA]">{t.institution}</div>
+                        {t.summary && (
+                          <p className="mt-1 text-xs text-[#71717A] leading-relaxed max-w-3xl">{t.summary}</p>
+                        )}
+                      </div>
+                      <div className="text-xs text-[#71717A] shrink-0 md:text-right">
+                        <div>{t.period}</div>
+                        <div>{t.location}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
         </div>
