@@ -223,8 +223,9 @@ const featured = [
     when: '2025 - 2026',
     where: 'De La Salle University - Manila',
     title: 'Bean-derived liprotide nanocarriers for curcumin',
-    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, and even more once loaded with curcumin. Our undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
+    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, and even more once loaded with curcumin. This is my undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
     meta: 'Accepted, Chemical Papers (Springer Nature). Co-first author (of 5).',
+    link: 'https://doi.org/10.1007/s11696-026-05493-y',
     visual: 'photo' as const,
   },
   {
@@ -265,7 +266,7 @@ const FeaturedStep: React.FC<{ i: number; item: (typeof featured)[number]; onAct
         </p>
         <h3 className="font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight mb-6">{item.title}</h3>
         <p className="text-base md:text-lg text-muted leading-relaxed max-w-xl">{item.body}</p>
-        <p className="mt-6 text-sm text-paper/80">{item.meta}</p>
+        <p className="mt-6 text-sm text-paper/80">{item.meta}{item.link && (<>{' '}<a href={item.link} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-4 hover:text-accent">Read the paper</a></>)}</p>
       </Reveal>
     </div>
   );
@@ -388,7 +389,7 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
               {project.publicationInfo?.journal && (
                 <p className="mt-1 text-sm">
                   <span className="text-faint">Publication: </span>
-                  {project.publicationInfo.journal} ({project.publicationInfo.publisher}), {project.publicationInfo.authorship}
+                  {project.publicationInfo.doi ? <a href={project.publicationInfo.doi} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-4 hover:text-accent">{project.publicationInfo.journal}</a> : project.publicationInfo.journal} ({project.publicationInfo.publisher}), {project.publicationInfo.authorship}
                 </p>
               )}
               <p className="mt-8 text-lg leading-relaxed text-paper/90"><Rich text={project.abstract} /></p>

@@ -47,6 +47,7 @@ export const projectsData: Project[] = [
       "Received the Outstanding Undergraduate Thesis Award at De La Salle University - Manila"
     ],
     publicationInfo: {
+      doi: "https://doi.org/10.1007/s11696-026-05493-y",
       journal: "Chemical Papers",
       publisher: "Springer Nature",
       authorship: "Co-first author (of 5)",

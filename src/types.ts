@@ -16,6 +16,7 @@ export interface Project {
     publisher?: string;
     authorship?: string;
     award?: string;
+    doi?: string;
   };
   featured?: boolean;
 }

@@ -180,7 +180,7 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
                   <p className="text-[#A1A1AA] mt-1"><Rich text={proj.summary} /></p>
                   {proj.publicationInfo?.journal && (
                     <span className="inline-block mt-2 font-mono text-white text-[11px]">
-                      {proj.publicationInfo.journal} ({proj.publicationInfo.publisher}) — {proj.publicationInfo.authorship}
+                      {proj.publicationInfo.journal} ({proj.publicationInfo.publisher}) — {proj.publicationInfo.authorship}{proj.publicationInfo.doi && <> · <a href={proj.publicationInfo.doi} target="_blank" rel="noreferrer" className="underline">{proj.publicationInfo.doi.replace('https://', '')}</a></>}
                     </span>
                   )}
                 </div>
