@@ -71,7 +71,7 @@ const Legend: React.FC<{ state: number }> = ({ state }) => (
     {['Stable', 'Unstable'].map((l, i) => (
       <span key={l} className={`inline-flex items-center gap-2 transition-colors duration-500 ${state === i ? 'text-paper' : 'text-faint'}`}>
         <span className={`w-1.5 h-1.5 rounded-full transition-colors duration-500 ${state === i ? 'bg-paper' : 'bg-rule'}`} />
-        {l} tumours
+        {l} tumors
       </span>
     ))}
     <span className="sm:ml-auto inline-flex items-center gap-3 text-faint">
@@ -120,7 +120,7 @@ export const RewiringRing: React.FC<{ className?: string }> = ({ className }) =>
 
   return (
     <div ref={wrap} className={className}>
-      <svg viewBox="0 0 500 500" className="w-full" role="img" aria-label="Ring network of the top rewired protein pairs; edges change sign between stable and unstable tumours">
+      <svg viewBox="0 0 500 500" className="w-full" role="img" aria-label="Ring network of the top rewired protein pairs; edges change sign between stable and unstable tumors">
         <circle cx={C} cy={C} r={R} fill="none" stroke="#1f1f22" />
         {edges.map((e, i) => (
           <path key={i} ref={(el) => (paths.current[i] = el)} d={e.d} fill="none" strokeLinecap="round" />

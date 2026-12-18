@@ -164,8 +164,8 @@ export const projectsData: Project[] = [
     role: "Primary Researcher & 1st Author",
     status: "Active Research",
     date: "2025 - Current",
-    summary: "All-atom molecular dynamics of the RIPK1 kinase domain, analysed through structural dynamics and residue interaction energy networks.",
-    abstract: "Receptor-interacting serine/threonine-protein kinase 1 (RIPK1) acts as a master switch between cell survival and cell death. This study uses molecular dynamics simulations of the RIPK1 kinase domain to characterise its conformational dynamics and the residue interaction energy networks that hold its structure together.",
+    summary: "All-atom molecular dynamics of the RIPK1 kinase domain, analyzed through structural dynamics and residue interaction energy networks.",
+    abstract: "Receptor-interacting serine/threonine-protein kinase 1 (RIPK1) acts as a master switch between cell survival and cell death. This study uses molecular dynamics simulations of the RIPK1 kinase domain to characterize its conformational dynamics and the residue interaction energy networks that hold its structure together.",
     methodologies: [
       "System preparation via CHARMM-GUI and molecular dynamics simulations in GROMACS",
       "Principal component analysis of conformational dynamics",
@@ -174,7 +174,7 @@ export const projectsData: Project[] = [
     ],
     tools: ["GROMACS", "CHARMM-GUI", "PyMOL", "Python"],
     keyOutcomes: [
-      "The two kinase domains stayed in contact throughout but reorganised their interface, with one chain shifting asymmetrically at its \u03b1C helix and activation loop",
+      "The two kinase domains stayed in contact throughout but reorganized their interface, with one chain shifting asymmetrically at its \u03b1C helix and activation loop",
       "Residue interaction energy networks are dominated by conserved salt bridges and charged residues",
       "Two manuscripts in preparation as 1st author"
     ]
@@ -182,12 +182,12 @@ export const projectsData: Project[] = [
   {
     id: "hint1-ligand-recognition",
     title: "Ligand Recognition, Binding Dynamics, and Energetics in Human HINT1",
-    subtitle: "Computational Characterisation of a Ligand-Binding Protein",
+    subtitle: "Computational Characterization of a Ligand-Binding Protein",
     category: "Computational & ML",
     role: "Co-author (2nd of 2 authors)",
     status: "Active Research",
     date: "Current",
-    summary: "Computational characterisation of how human HINT1 recognises and binds its ligands, including molecular docking.",
+    summary: "Computational characterization of how human HINT1 recognizes and binds its ligands, including molecular docking.",
     abstract: "Primary research on ligand recognition, binding dynamics, and energetics in human histidine triad nucleotide-binding protein 1 (HINT1), combining molecular docking with structural analysis of the bound complexes.",
     methodologies: [
       "Molecular docking of ligands to human HINT1",
@@ -272,7 +272,7 @@ export const projectsData: Project[] = [
     status: "Completed Project",
     date: "2024",
     summary: "Co-built a convolutional neural network that classifies satellite images of Canadian regions as wildfire or no wildfire, reaching 90.5% test accuracy.",
-    abstract: "Wildfires are increasing in area and severity with climate change. This study trained a CNN on labelled satellite images (wildfire and no wildfire) of Canadian regions, split 70/15/15 into training, validation, and test sets. Images were resized from 350 x 350 to 256 x 256 pixels and augmented to reduce overfitting.",
+    abstract: "Wildfires are increasing in area and severity with climate change. This study trained a CNN on labeled satellite images (wildfire and no wildfire) of Canadian regions, split 70/15/15 into training, validation, and test sets. Images were resized from 350 x 350 to 256 x 256 pixels and augmented to reduce overfitting.",
     methodologies: [
       "Image preprocessing: resizing to 256 x 256 and augmentation (flips, rotations up to 45\u00b0, brightness, contrast, saturation, and hue changes)",
       "CNN with convolution, ReLU, max pooling, and dropout layers in PyTorch",
@@ -574,7 +574,7 @@ export const trainingData: TrainingItem[] = [
     institution: "National University of Singapore",
     location: "Singapore",
     period: "Jul 2025",
-    summary: "Green and sustainable chemistry, AI in chemical research, nanosynthesis, PXRD and SEM; oral presentation at the programme symposium."
+    summary: "Green and sustainable chemistry, AI in chemical research, nanosynthesis, PXRD and SEM; oral presentation at the program symposium."
   },
   {
     id: "xprt-gdp-glp",
