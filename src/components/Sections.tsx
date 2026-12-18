@@ -168,7 +168,7 @@ export const About: React.FC = () => {
     ['License', 'Registered Chemist (PRC, 2025)'],
     ['Degree', 'BS Biochemistry, Magna Cum Laude'],
     ['Languages', 'English, Filipino; French and Japanese (basic)'],
-    ['When not pipetting', 'Passionate violinist, and a devoted consumer of desserts served below 0 °C'],
+    ['Off the clock', 'Passionate violinist and a devoted consumer of desserts served below 0 °C'],
   ];
   return (
     <section id="about" className={`${wrap} py-28 md:py-40`}>
@@ -241,7 +241,7 @@ const featured = [
     when: '2025 - present',
     where: 'De La Salle University - Manila',
     title: 'Structural and energy networks of the RIPK1 kinase domain',
-    body: 'Three microsecond-long simulations of a pair of RIPK1 kinase domains, the switch between cell survival and death. The two chains never came apart, but they reorganized their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
+    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains never came apart, but they reorganized their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
     meta: 'Primary research, 1st author. Manuscripts in preparation.',
     visual: 'protein' as const,
   },
@@ -309,7 +309,7 @@ export const Featured: React.FC = () => {
   const onActive = React.useCallback((i: number) => setActive(i), []);
   return (
     <section id="research" className={`${wrap} pt-10 md:pt-20`}>
-      <SectionHead num="02" title="Selected research" note="Three pieces of work that show the range, from the wet lab to network statistics to the simulation box." />
+      <SectionHead num="02" title="Selected research" />
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-6">
           {featured.map((f, i) => (

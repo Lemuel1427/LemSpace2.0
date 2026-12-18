@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Omics & Proteomics' | 'Metabolomics & Drug Discovery' | 'Computational & ML' | 'Nanotechnology & Materials' | 'Community & Data Systems';
+  category: 'Omics' | 'Metabolomics & Drug Discovery' | 'Computational & ML' | 'Nanotechnology & Materials' | 'Community & Data Systems';
   role: string;
   status: 'Accepted' | 'Under Review' | 'Active Research' | 'Proposed' | 'Completed' | 'Completed Thesis' | 'Completed Project';
   date: string;
