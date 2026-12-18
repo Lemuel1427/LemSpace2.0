@@ -7,7 +7,7 @@ export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
   useSmoothScroll();
   return (
-    <div className="grain min-h-screen">
+    <div className="min-h-screen">
       <Nav onOpenCv={() => setCvOpen(true)} />
       <main>
         <Hero />
