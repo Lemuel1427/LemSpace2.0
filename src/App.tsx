@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Nav, Hero, About, Featured, ResearchIndex, Journey, Experience, Education, Honors, Skills, Contact, Footer } from './components/Sections';
 import { CurriculumVitaeModal } from './components/CurriculumVitaeModal';
 import { useSmoothScroll } from './components/ui';
-import { ChibiWalker } from './components/Chibi';
+import { ChibiPeek } from './components/Chibi';
 
 export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
@@ -23,7 +23,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <ChibiWalker />
+      <ChibiPeek />
       <CurriculumVitaeModal isOpen={cvOpen} onClose={() => setCvOpen(false)} />
     </div>
   );

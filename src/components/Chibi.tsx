@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
-/** A small me, walking across the bottom of the page with an ice cream. Click any empty space to send him off. */
+/** A small me with an ice cream who peeks in from a bottom corner when someone clicks an empty spot. */
 
 const SKIN = '#d9a47c';
 const SKIN_SHADE = '#c48d66';
@@ -9,9 +9,9 @@ const HAIR = '#1a1615';
 const BLACK = '#141414';
 const VERM = '#e34234';
 
-export const ChibiFigure: React.FC<{ className?: string }> = ({ className }) => (
+export const ChibiFigure: React.FC<{ className?: string; walking?: boolean }> = ({ className, walking = false }) => (
   <svg viewBox="0 0 120 170" className={className} aria-hidden="true">
-    <style>{`
+    {walking && <style>{`
       .cb-body { animation: cb-bob 1s ease-in-out infinite; transform-origin: 60px 160px; }
       .cb-thigh { animation: cb-thigh 1s linear infinite; }
       .cb-shin  { animation: cb-shin 1s linear infinite; }
@@ -31,7 +31,7 @@ export const ChibiFigure: React.FC<{ className?: string }> = ({ className }) => 
         100% { transform: rotate(0deg) }
       }
       @keyframes cb-swing { 0%,100% { transform: rotate(18deg) } 50% { transform: rotate(-18deg) } }
-    `}</style>
+    `}</style>}
     <ellipse cx="60" cy="166" rx="24" ry="3" fill="#000" opacity="0.35" />
 
     {/* legs: thigh swings from the hip, shin bends at the knee; the two legs run half a cycle apart */}
@@ -116,11 +116,10 @@ export const ChibiFigure: React.FC<{ className?: string }> = ({ className }) => 
 );
 
 const IGNORE = 'a,button,input,textarea,select,label,summary,img,svg,canvas,video,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,figcaption,[role="dialog"],.cv-overlay';
-const SPEED = 130; // px per second
 
-export const ChibiWalker: React.FC = () => {
+export const ChibiPeek: React.FC = () => {
   const reduce = useReducedMotion();
-  const [walk, setWalk] = useState<{ id: number; dir: 1 | -1; dur: number } | null>(null);
+  const [peek, setPeek] = useState<{ id: number; side: 'left' | 'right' } | null>(null);
   const busy = useRef(false);
 
   useEffect(() => {
@@ -131,29 +130,25 @@ export const ChibiWalker: React.FC = () => {
       if (!t || t.closest(IGNORE)) return;
       if (window.getSelection()?.toString()) return;
       busy.current = true;
-      const size = window.innerWidth < 640 ? 84 : 120;
-      setWalk({ id: Date.now(), dir: Math.random() < 0.5 ? 1 : -1, dur: (window.innerWidth + size * 2) / SPEED });
+      setPeek({ id: Date.now(), side: Math.random() < 0.5 ? 'left' : 'right' });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
   }, [reduce]);
 
-  if (!walk) return null;
-  const from = walk.dir === 1 ? 'calc(-1 * var(--cb-w))' : '100vw';
-  const to = walk.dir === 1 ? '100vw' : 'calc(-1 * var(--cb-w))';
-
+  if (!peek) return null;
+  const left = peek.side === 'left';
   return (
     <div
-      key={walk.id}
-      className="fixed bottom-0 left-0 z-40 pointer-events-none [--cb-w:84px] sm:[--cb-w:120px] w-[var(--cb-w)]"
-      style={{ animation: `cb-walk ${walk.dur}s linear forwards`, ['--cb-from' as string]: from, ['--cb-to' as string]: to }}
+      key={peek.id}
+      className={`cb-peek fixed bottom-0 z-40 pointer-events-none w-[96px] sm:w-[132px] ${left ? 'left-0 cb-peek-l' : 'right-0 cb-peek-r'}`}
       onAnimationEnd={(e) => {
-        if (e.animationName !== 'cb-walk') return;
+        if (e.target !== e.currentTarget) return;
         busy.current = false;
-        setWalk(null);
+        setPeek(null);
       }}
     >
-      <div style={{ transform: walk.dir === -1 ? 'scaleX(-1)' : undefined }}>
+      <div className="cb-peek-head">
         <ChibiFigure className="w-full h-auto block" />
       </div>
     </div>
