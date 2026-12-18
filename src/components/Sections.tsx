@@ -15,7 +15,7 @@ import {
 import { Project } from '../types';
 import { EASE, Reveal, SectionHead, Rich } from './ui';
 import { ProteinCanvas } from './ProteinCanvas';
-import { Spectrum } from './Spectrum';
+import { RewiringRing, RewiringBand } from './Rewiring';
 
 const wrap = 'max-w-[1320px] mx-auto px-6 md:px-10';
 
@@ -227,13 +227,13 @@ const featured = [
     visual: 'photo' as const,
   },
   {
-    key: 'proteomics',
+    key: 'rewiring',
     when: '2026',
     where: 'Academia Sinica, Institute of Chemistry (Taipei)',
-    title: 'Phosphoproteomics of PC9 lung adenocarcinoma cells',
-    body: 'From cell lysis to an Orbitrap Fusion Lumos: IMAC phosphopeptide enrichment, LC gradient selection in Skyline, kinase-substrate enrichment in R, and an NNLS tool for 15N labeling efficiency.',
-    meta: 'Proteomics Laboratory Intern, Yu-Ju Chen Lab.',
-    visual: 'spectrum' as const,
+    title: 'Network rewiring across four lung cancer proteomes',
+    body: 'Which proteins stop moving together as a tumour changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumours, most significant pairs did not just weaken: they reversed.',
+    meta: 'Independent project during my internship in the Yu-Ju Chen Lab. Written in R.',
+    visual: 'network' as const,
   },
   {
     key: 'ripk1',
@@ -270,7 +270,7 @@ const FeaturedStep: React.FC<{ i: number; item: (typeof featured)[number]; onAct
   );
 };
 
-const FeaturedVisual: React.FC<{ kind: 'photo' | 'spectrum' | 'protein' }> = ({ kind }) => {
+const FeaturedVisual: React.FC<{ kind: 'photo' | 'network' | 'protein' }> = ({ kind }) => {
   if (kind === 'photo')
     return (
       <figure>
@@ -280,14 +280,14 @@ const FeaturedVisual: React.FC<{ kind: 'photo' | 'spectrum' | 'protein' }> = ({ 
         </figcaption>
       </figure>
     );
-  if (kind === 'spectrum')
+  if (kind === 'network')
     return (
       <figure>
-        <div className="aspect-[4/5] flex items-center bg-ink-2 border border-rule px-4">
-          <Spectrum className="w-full" />
+        <div className="aspect-[4/5] flex flex-col justify-center bg-ink-2 border border-rule px-4 py-6">
+          <RewiringRing />
         </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 4.</span> Illustrative MS/MS spectrum of a hypothetical phosphopeptide, VLE(pS)PEGLFR, at 2+. Fragment m/z values are computed; the dominant peak is the neutral loss of phosphoric acid (98 Da) typical of phosphoserine. Intensities are not measured data.
+          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one group; width follows its strength. Every pair changes sign.
         </figcaption>
       </figure>
     );
@@ -308,7 +308,7 @@ export const Featured: React.FC = () => {
   const onActive = React.useCallback((i: number) => setActive(i), []);
   return (
     <section id="research" className={`${wrap} pt-10 md:pt-20`}>
-      <SectionHead num="02" title="Selected research" note="Three pieces of work that show the range, from the wet lab to the mass spectrometer to the simulation box." />
+      <SectionHead num="02" title="Selected research" note="Three pieces of work that show the range, from the wet lab to network statistics to the simulation box." />
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-6">
           {featured.map((f, i) => (
@@ -823,6 +823,15 @@ export const Contact: React.FC = () => {
           ))}
         </ul>
       </div>
+      <Reveal className="mt-28">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6 border-t border-rule pt-6">
+          <p className="font-serif text-3xl md:text-4xl">Things that move together, until they don&rsquo;t.</p>
+        </div>
+        <RewiringBand />
+        <p className="mt-3 text-xs text-faint max-w-3xl">
+          <span className="text-muted">Fig. 7.</span> The same pairs as Fig. 4, one per row. Each dot slides between the pair&rsquo;s correlation in stable and unstable tumours; all of them cross zero. Values are from my report&rsquo;s pair-level figure (BH q &lt; 0.05).
+        </p>
+      </Reveal>
     </section>
   );
 };
