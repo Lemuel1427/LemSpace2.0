@@ -12,27 +12,39 @@ const VERM = '#e34234';
 export const ChibiFigure: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 120 170" className={className} aria-hidden="true">
     <style>{`
-      .cb-body { animation: cb-bob .5s ease-in-out infinite; transform-origin: 60px 160px; }
-      .cb-legL { animation: cb-step .5s ease-in-out infinite; transform-origin: 52px 128px; }
-      .cb-legR { animation: cb-step .5s ease-in-out infinite reverse; transform-origin: 68px 128px; }
-      .cb-arm  { animation: cb-swing .5s ease-in-out infinite; transform-origin: 44px 100px; }
-      @keyframes cb-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-2.5px) } }
-      @keyframes cb-step { 0%,100% { transform: rotate(16deg) } 50% { transform: rotate(-16deg) } }
-      @keyframes cb-swing { 0%,100% { transform: rotate(-18deg) } 50% { transform: rotate(18deg) } }
+      .cb-body { animation: cb-bob 1s ease-in-out infinite; transform-origin: 60px 160px; }
+      .cb-thigh { animation: cb-thigh 1s linear infinite; }
+      .cb-shin  { animation: cb-shin 1s linear infinite; }
+      .cb-l2 { animation-delay: -.5s; }
+      .cb-arm  { animation: cb-swing 1s ease-in-out infinite; transform-origin: 44px 100px; }
+      @keyframes cb-bob { 0%,100% { transform: translateY(0) } 25%,75% { transform: translateY(-2.5px) } 50% { transform: translateY(0) } }
+      @keyframes cb-thigh {
+        0%   { transform: rotate(22deg) }
+        50%  { transform: rotate(-22deg) }
+        100% { transform: rotate(22deg) }
+      }
+      @keyframes cb-shin {
+        0%   { transform: rotate(0deg) }
+        18%  { transform: rotate(42deg) }
+        36%  { transform: rotate(22deg) }
+        50%  { transform: rotate(0deg) }
+        100% { transform: rotate(0deg) }
+      }
+      @keyframes cb-swing { 0%,100% { transform: rotate(18deg) } 50% { transform: rotate(-18deg) } }
     `}</style>
     <ellipse cx="60" cy="166" rx="24" ry="3" fill="#000" opacity="0.35" />
 
-    {/* legs */}
-    <g className="cb-legL">
-      <rect x="47" y="126" width="11" height="30" rx="5" fill="#2a2a2c" />
-      <path d="M44 154 h16 a3 3 0 0 1 3 3 v2 a2 2 0 0 1 -2 2 h-17 a3 3 0 0 1 -3 -3 a4 4 0 0 1 3 -4z" fill="#f1eee8" />
-      <rect x="42" y="158" width="21" height="2.4" rx="1.2" fill={VERM} />
-    </g>
-    <g className="cb-legR">
-      <rect x="62" y="126" width="11" height="30" rx="5" fill="#2a2a2c" />
-      <path d="M59 154 h16 a3 3 0 0 1 3 3 v2 a2 2 0 0 1 -2 2 h-17 a3 3 0 0 1 -3 -3 a4 4 0 0 1 3 -4z" fill="#f1eee8" />
-      <rect x="57" y="158" width="21" height="2.4" rx="1.2" fill={VERM} />
-    </g>
+    {/* legs: thigh swings from the hip, shin bends at the knee; the two legs run half a cycle apart */}
+    {[{ x: 47, cls: 'cb-l1' }, { x: 62, cls: 'cb-l2' }].map(({ x, cls }) => (
+      <g key={cls} className={`cb-thigh ${cls}`} style={{ transformOrigin: `${x + 5.5}px 127px` }}>
+        <rect x={x} y="125" width="11" height="17" rx="5" fill="#2a2a2c" />
+        <g className={`cb-shin ${cls}`} style={{ transformOrigin: `${x + 5.5}px 140px` }}>
+          <rect x={x + 0.5} y="137" width="10" height="18" rx="4.5" fill="#2a2a2c" />
+          <path d={`M${x - 3} 153 h16 a3 3 0 0 1 3 3 v2 a2 2 0 0 1 -2 2 h-17 a3 3 0 0 1 -3 -3 a4 4 0 0 1 3 -4z`} fill="#f1eee8" />
+          <rect x={x - 5} y="157" width="21" height="2.4" rx="1.2" fill={VERM} />
+        </g>
+      </g>
+    ))}
 
     <g className="cb-body">
       {/* free arm, swinging */}
