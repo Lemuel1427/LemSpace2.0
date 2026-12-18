@@ -42,15 +42,14 @@ export const projectsData: Project[] = [
       doi: "https://doi.org/10.1007/s11696-026-05493-y",
       journal: "Chemical Papers",
       publisher: "Springer Nature",
-      authorship: "Co-first author (of 5)",
-      award: "DLSU Outstanding Undergraduate Thesis Award"
+      authorship: "Co-first author (of 5)"
     },
     featured: true
   },
   {
     id: "nnls-15n-deconvolution",
-    title: "15N Metabolic Labeling Efficiency Deconvolution Engine",
-    subtitle: "Algorithmic Enhancement with Non-Negative Least Squares & BIC Penalization",
+    title: "15N Labeling-Efficiency App",
+    subtitle: "NNLS Deconvolution with a BIC Penalty",
     category: "Computational & ML",
     role: "Developer",
     status: "Completed",
@@ -66,7 +65,7 @@ export const projectsData: Project[] = [
     ],
     tools: ["Python", "Streamlit", "NumPy", "SciPy", "Matplotlib", "Skyline", "Thermo Proteome Discoverer"],
     keyOutcomes: [
-      "Accurately resolved multi-population isotopic distributions without prior assumptions",
+      "Resolved mixed labeling populations without assuming how many there are",
       "Upgraded publication-ready graphical outputs to 300 DPI",
       "Reduced quantitative error in heavy peptide spike-in standards for MRM-HR workflows"
     ],
@@ -194,13 +193,13 @@ export const projectsData: Project[] = [
   {
     id: "digital-census-dlsu",
     title: "Digital Census & Governance Analytics Platform",
-    subtitle: "Modernizing Local Government Data Infrastructure for 1,000+ Residents",
+    subtitle: "Digital Records for 1,000+ Residents of Barangay 675",
     category: "Community & Data Systems",
     role: "Service-Learning Program Worker",
     status: "Completed",
     date: "2023 - 2024",
-    summary: "Engineered and launched a digital census platform for Barangay 675 Paco, Manila, moving from manual records to a centralized digital system for data-driven resource allocation.",
-    abstract: "Spearheaded through the De La Salle University Center for Social Concern and Action (COSCA). Conducted field stakeholder mapping, standardized data entry protocols, and trained local officials on data security.",
+    summary: "Built and launched a digital census platform for Barangay 675 Paco, Manila, moving from manual records to a centralized digital system for data-driven resource allocation.",
+    abstract: "Done with the De La Salle University Center for Social Concern and Action (COSCA). Conducted field stakeholder mapping, standardized data entry protocols, and trained local officials on data security.",
     methodologies: [
       "Field stakeholder mapping and semi-structured community interviews",
       "Standardized data entry protocols for the census platform",
@@ -208,7 +207,7 @@ export const projectsData: Project[] = [
     ],
     tools: ["Google Forms"],
     keyOutcomes: [
-      "Successfully transitioned over 1,000 resident records into a secure digital infrastructure",
+      "Moved over 1,000 resident records into a digital system",
       "Enabled data-driven resource allocation by moving from manual records to a centralized digital system"
     ]
   },
@@ -410,7 +409,7 @@ export const experienceData: ExperienceItem[] = [
       "Extracted, digested, and purified PC9 lung adenocarcinoma proteins; isolated phosphopeptides using Ni-NTA/Fe3+ IMAC and StageTip micro-columns.",
       "Operated Thermo Scientific UltiMate 3000 UHPLC and Orbitrap Fusion Lumos Tribrid Mass Spectrometer with Xcalibur and Proteome Discoverer.",
       "Evaluated 5 LC gradient programs via targeted MRM-HR in Skyline with a 54-peptide spike-in panel and recommended the optimal method.",
-      "Engineered an NNLS deconvolution engine with Bayesian Information Criterion (BIC) in Python/Streamlit for 15N isotopic labeling efficiency quantification, resolving 9 software defects.",
+      "Built NNLS deconvolution with Bayesian Information Criterion (BIC) in Python/Streamlit for 15N isotopic labeling efficiency quantification, resolving 9 software defects.",
       "Designed a differential correlation (rewiring) pipeline across four lung cancer proteomic cohorts in R, benchmarked against differential abundance, WGCNA, and STRING, and nominated rewired composite biomarkers."
     ],
     skillsUsed: ["LC-MS/MS", "Orbitrap Fusion Lumos", "IMAC Phospho-enrichment", "Skyline", "Python", "Streamlit", "Proteome Discoverer", "RStudio"]
@@ -455,7 +454,7 @@ export const experienceData: ExperienceItem[] = [
     description: [
       "Analyzed active pharmaceutical ingredients (APIs) in commercial formulations (tablets, injectables, creams) via Agilent HPLC in accordance with USP/NF.",
       "Conducted analytical method validation in accordance with ICH guidelines (linearity, accuracy, precision, specificity).",
-      "Ensured adherence to ISO/IEC 17025:2017 standards through environmental monitoring, reagent lifecycle management, chemical inventory, calibration logs, and hazardous waste disposal."
+      "Followed ISO/IEC 17025:2017 standards through environmental monitoring, reagent lifecycle management, chemical inventory, calibration logs, and hazardous waste disposal."
     ],
     skillsUsed: ["HPLC", "Method Validation (ICH)", "ISO/IEC 17025", "GLP/GDP", "Sample Preparation"]
   },
@@ -468,8 +467,8 @@ export const experienceData: ExperienceItem[] = [
     period: "Jan 2023 - Aug 2024",
     type: "Community & Leadership",
     description: [
-      "Engineered digital census platform serving over 1,000 residents in Barangay 675 Paco, replacing manual paper rosters with real-time analytics.",
-      "Directed prototyping of eco-friendly scented candles by upcycling spent coffee grounds and husks, designing a circular economy revenue stream for a local cooperative."
+      "Built a digital census serving over 1,000 residents in Barangay 675 Paco, replacing manual paper rosters with real-time analytics.",
+      "Led the prototyping of eco-friendly scented candles by upcycling spent coffee grounds and husks, designing a circular economy revenue stream for a local cooperative."
     ],
     skillsUsed: ["Data Governance", "Digital Transformation", "Green Chemistry", "Circular Economy", "Stakeholder Engagement"]
   },
@@ -598,67 +597,63 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "analytical-instruments",
     title: "Analytical Instrumentation & Wet-Lab",
-    description: "High-precision chromatography, mass spectrometry, and sterile molecular biology operations.",
-    iconName: "FlaskConical",
+    description: "Chromatography, mass spectrometry, and sterile molecular biology.",
     skills: [
-      { name: "Thermo Orbitrap Fusion Lumos Tribrid MS", context: "LC-MS/MS DDA & targeted proteomics", type: "instrument" },
-      { name: "Dionex UltiMate 3000 UHPLC", context: "Nano/micro-flow chromatographic separation", type: "instrument" },
-      { name: "Agilent HPLC / HPLC-DAD", context: "API potency assays, ICH method validation; curcumin encapsulation (thesis)", type: "instrument" },
-      { name: "ATR-FTIR (Shimadzu IRSpirit)", context: "Protein secondary structure (Amide I) analysis", type: "instrument" },
-      { name: "Differential Scanning Calorimetry (TA Instruments DSC 25)", context: "Thermal denaturation of protein complexes", type: "instrument" },
-      { name: "UV-Vis & Microplate Reader (FLUOstar Omega)", context: "Bradford assay, PrestoBlue cell viability", type: "instrument" },
-      { name: "Protein Extraction & Lyophilization", context: "Alkaline extraction, isoelectric precipitation, freeze drying", type: "technique" },
-      { name: "Ni-NTA/Fe3+ IMAC Enrichment", context: "Phosphopeptide isolation", type: "technique" },
-      { name: "StageTip C18 / SDB-XC Desalting", context: "Peptide clean-up for MS", type: "technique" },
-      { name: "Mammalian Cell Culture", context: "HEK293, PC9, GL01 lines, aseptic protocols", type: "technique" },
-      { name: "ELISA & TRIzol RNA Extraction", context: "Immune biomarker & nucleic acid quantification", type: "technique" },
-      { name: "Powder XRD & SEM", context: "Nanomaterial characterization (NUS)", type: "instrument" },
-      { name: "ISO/IEC 17025:2017 & GLP/GDP", context: "Regulatory laboratory compliance & ALCOA+", type: "standard" }
+      { name: "Thermo Orbitrap Fusion Lumos Tribrid MS", context: "LC-MS/MS DDA & targeted proteomics" },
+      { name: "Dionex UltiMate 3000 UHPLC", context: "Nano/micro-flow chromatographic separation" },
+      { name: "Agilent HPLC / HPLC-DAD", context: "API potency assays, ICH method validation; curcumin encapsulation (thesis)" },
+      { name: "ATR-FTIR (Shimadzu IRSpirit)", context: "Protein secondary structure (Amide I) analysis" },
+      { name: "Differential Scanning Calorimetry (TA Instruments DSC 25)", context: "Thermal denaturation of protein complexes" },
+      { name: "UV-Vis & Microplate Reader (FLUOstar Omega)", context: "Bradford assay, PrestoBlue cell viability" },
+      { name: "Protein Extraction & Lyophilization", context: "Alkaline extraction, isoelectric precipitation, freeze drying" },
+      { name: "Ni-NTA/Fe3+ IMAC Enrichment", context: "Phosphopeptide isolation" },
+      { name: "StageTip C18 / SDB-XC Desalting", context: "Peptide clean-up for MS" },
+      { name: "Mammalian Cell Culture", context: "HEK293, PC9, GL01 lines, aseptic protocols" },
+      { name: "ELISA & TRIzol RNA Extraction", context: "Immune biomarker & nucleic acid quantification" },
+      { name: "Powder XRD & SEM", context: "Nanomaterial characterization (NUS)" },
+      { name: "ISO/IEC 17025:2017 & GLP/GDP", context: "Regulatory laboratory compliance & ALCOA+" }
     ]
   },
   {
     id: "computational-datascience",
     title: "Data Science, Machine Learning & Code",
-    description: "Statistical modeling, deconvolution algorithms, and modern computational tooling.",
-    iconName: "Binary",
+    description: "Statistical modeling, deconvolution algorithms, and scientific programming.",
     skills: [
-      { name: "Python (NumPy, Pandas, SciPy)", context: "Algorithmic data processing & analysis", type: "software" },
-      { name: "Scikit-Learn (basic PyTorch)", context: "Statistical machine learning & modeling", type: "software" },
-      { name: "R & RStudio (Bioconductor)", context: "PCA, Pearson correlation, KSEA, GO/KEGG", type: "software" },
-      { name: "Streamlit", context: "Scientific web apps & analytical pipelines", type: "software" },
-      { name: "TypeScript / JavaScript", context: "Web interfaces for scientific tools", type: "software" },
-      { name: "Plotly, Seaborn & Matplotlib", context: "Publication-grade (300 DPI) visualization", type: "software" },
-      { name: "MATLAB & OriginPro", context: "Numerical modeling & curve fitting", type: "software" }
+      { name: "Python (NumPy, Pandas, SciPy)", context: "Data processing & analysis" },
+      { name: "Scikit-Learn (basic PyTorch)", context: "Statistical machine learning & modeling" },
+      { name: "R & RStudio (Bioconductor)", context: "PCA, Pearson correlation, KSEA, GO/KEGG" },
+      { name: "Streamlit", context: "Scientific web apps & analytical pipelines" },
+      { name: "TypeScript / JavaScript", context: "Web interfaces for scientific tools" },
+      { name: "Plotly, Seaborn & Matplotlib", context: "300 DPI figures" },
+      { name: "MATLAB & OriginPro", context: "Numerical modeling & curve fitting" }
     ]
   },
   {
     id: "bioinformatics-molecular",
     title: "Bioinformatics & In Silico Modeling",
     description: "Computational structural biology, mass spectrometry networks, and molecular docking.",
-    iconName: "Dna",
     skills: [
-      { name: "Thermo Proteome Discoverer", context: "Sequest HT, Percolator, IMP-ptmRS", type: "software" },
-      { name: "Skyline", context: "Targeted MRM-HR peptide method optimization", type: "software" },
-      { name: "GNPS (Global Natural Products Social)", context: "MS/MS molecular networking & dereplication", type: "software" },
-      { name: "Cytoscape", context: "Metabolic interaction network analysis", type: "software" },
-      { name: "ProteoWizard (MSConvert)", context: "mzXML/mzML spectral conversion", type: "software" },
-      { name: "GROMACS & CHARMM-GUI", context: "Atomistic molecular dynamics trajectories", type: "software" },
-      { name: "PyMOL, Swiss-Model & AutoDock", context: "Macromolecular modeling & docking", type: "software" },
-      { name: "UniProt & SwissDock", context: "Sequence and ligand binding prediction", type: "software" }
+      { name: "Thermo Proteome Discoverer", context: "Sequest HT, Percolator, IMP-ptmRS" },
+      { name: "Skyline", context: "Targeted MRM-HR peptide method optimization" },
+      { name: "GNPS (Global Natural Products Social)", context: "MS/MS molecular networking & dereplication" },
+      { name: "Cytoscape", context: "Metabolic interaction network analysis" },
+      { name: "ProteoWizard (MSConvert)", context: "mzXML/mzML spectral conversion" },
+      { name: "GROMACS & CHARMM-GUI", context: "Atomistic molecular dynamics trajectories" },
+      { name: "PyMOL, Swiss-Model & AutoDock", context: "Macromolecular modeling & docking" },
+      { name: "UniProt & SwissDock", context: "Sequence and ligand binding prediction" }
     ]
   },
   {
     id: "scientific-communication",
     title: "Research Leadership & Soft Skills",
     description: "Scientific grant formulation, manuscript preparation, peer review, and multidisciplinary leadership.",
-    iconName: "Award",
     skills: [
-      { name: "ACS Author Lab (IMRaD Publishing)", context: "High-impact manuscript formatting & peer review", type: "standard" },
-      { name: "Grant Writing & Strategic Budgeting", context: "PITAHC project formulation", type: "technique" },
-      { name: "National Chemistry Team Captain", context: "Two-time Captain, Philippine Assoc. of Chem Students", type: "standard" },
-      { name: "Orchestral Violinist (Violino Primo)", context: "CBBC Symphony Orchestra", type: "technique" },
-      { name: "Languages: English & Filipino", context: "Fluent / Bilingual professional proficiency", type: "standard" },
-      { name: "Languages: French & Japanese", context: "French: B1 reading, A2 otherwise. Japanese: A2 reading, A1 otherwise", type: "standard" }
+      { name: "ACS Author Lab (IMRaD Publishing)", context: "Manuscript writing & peer review" },
+      { name: "Grant Writing & Budgeting", context: "PITAHC project formulation" },
+      { name: "National Chemistry Team Captain", context: "Two-time Captain, Philippine Assoc. of Chem Students" },
+      { name: "Orchestral Violinist (Violino Primo)", context: "CBBC Symphony Orchestra" },
+      { name: "Languages: English & Filipino", context: "Fluent / Bilingual professional proficiency" },
+      { name: "Languages: French & Japanese", context: "French: B1 reading, A2 otherwise. Japanese: A2 reading, A1 otherwise" }
     ]
   }
 ];
@@ -676,24 +671,21 @@ export const certificationsData: CertificationItem[] = [
     title: "Chemist Licensure (Registered Chemist - RCh)",
     issuer: "Professional Regulation Commission, Republic of the Philippines",
     date: "Oct 2025",
-    category: "Licensure",
-    highlight: true
+    category: "Licensure"
   },
   {
     id: "r-programming-jhu",
     title: "R Programming",
     issuer: "The Johns Hopkins University",
     date: "Jul 2026",
-    category: "Data Science & Coding",
-    highlight: true
+    category: "Data Science & Coding"
   },
   {
     id: "genome-sequence-sanger",
     title: "Genome Sequence Analysis - Asia",
     issuer: "Wellcome Sanger Institute Scientific Training and Events (United Kingdom)",
     date: "May 2026",
-    category: "Bioinformatics & Omics",
-    highlight: true
+    category: "Bioinformatics & Omics"
   },
   {
     id: "bioinformatics-biologists-sanger",
@@ -794,16 +786,14 @@ export const awardsData: AwardItem[] = [
     title: "Magna Cum Laude (cGPA 3.7 / 4.0)",
     institution: "De La Salle University - Manila",
     date: "Aug 2025",
-    description: "B.S. Biochemistry, Minor in Data Science (198 Philippine Credit Units).",
-    highlight: true
+    description: "B.S. Biochemistry, Minor in Data Science (198 Philippine Credit Units)."
   },
   {
     id: "outstanding-thesis",
     title: "Outstanding Undergraduate Thesis Award",
     institution: "De La Salle University - Manila",
     date: "Aug 2025",
-    description: "For the thesis on bean-derived liprotide nanocarriers to enhance curcumin cytotoxicity against HT-29 colorectal cancer cells.",
-    highlight: true
+    description: "For the thesis on bean-derived liprotide nanocarriers to enhance curcumin cytotoxicity against HT-29 colorectal cancer cells."
   },
   {
     id: "deans-list",
@@ -815,30 +805,26 @@ export const awardsData: AwardItem[] = [
     id: "health-hack-1st",
     title: "1st Place - Health Hack Hackathon",
     institution: "ASES Manila & AstraZeneca",
-    date: "May 2025",
-    highlight: true
+    date: "May 2025"
   },
   {
     id: "dost-excellence",
     title: "DOST Excellence Award",
     institution: "Philippine Department of Science and Technology",
-    date: "Sep 2025",
-    highlight: true
+    date: "Sep 2025"
   },
   {
     id: "nus-ssi-study-award",
     title: "SSI Far East Organization Study Award",
     institution: "National University of Singapore",
     date: "Mar 2025",
-    description: "Awarded for outstanding academic status, NUS Science Summer Institute 2025.",
-    highlight: true
+    description: "Awarded for outstanding academic status, NUS Science Summer Institute 2025."
   },
   {
     id: "dlsu-star-scholar",
     title: "DLSU Star Scholarship Award",
     institution: "De La Salle University - Manila",
-    date: "Jun 2021",
-    highlight: true
+    date: "Jun 2021"
   },
   {
     id: "dost-merit-scholar",

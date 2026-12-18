@@ -15,7 +15,6 @@ export interface Project {
     journal?: string;
     publisher?: string;
     authorship?: string;
-    award?: string;
     doi?: string;
   };
   featured?: boolean;
@@ -31,7 +30,6 @@ export interface ExperienceItem {
   type: 'Research' | 'Laboratory & QC' | 'Data Analytics' | 'Community & Leadership';
   description: string[];
   skillsUsed: string[];
-  badge?: string;
 }
 
 export interface EducationItem {
@@ -65,11 +63,9 @@ export interface SkillCategory {
   id: string;
   title: string;
   description: string;
-  iconName: string;
   skills: {
     name: string;
     context?: string;
-    type?: 'instrument' | 'software' | 'technique' | 'standard';
   }[];
 }
 
@@ -79,7 +75,6 @@ export interface CertificationItem {
   issuer: string;
   date: string;
   category: 'Licensure' | 'Bioinformatics & Omics' | 'Data Science & Coding' | 'Laboratory Standards' | 'Professional Development';
-  highlight?: boolean;
 }
 
 export interface AwardItem {
@@ -88,5 +83,4 @@ export interface AwardItem {
   institution: string;
   date: string;
   description?: string;
-  highlight?: boolean;
 }
