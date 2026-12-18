@@ -1,11 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
-/** A small me with an ice cream who peeks in from a bottom corner when someone clicks an empty spot. */
-
 const IGNORE = 'a,button,input,textarea,select,label,summary,img,svg,canvas,video,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,figcaption,[role="dialog"],.cv-overlay';
 const BASE = `${import.meta.env.BASE_URL}img/`;
-// Safari only renders transparency from HEVC-with-alpha; other browsers use VP9 WebM with alpha.
+// WebKit (Safari, every iOS browser) only keeps transparency with HEVC alpha; others use VP9 WebM.
 const isWebKit = typeof navigator !== 'undefined' && /Apple/.test(navigator.vendor);
 const SRC = isWebKit ? `${BASE}chibi.mov?v=3` : `${BASE}chibi.webm?v=3`;
 
@@ -16,7 +14,6 @@ export const ChibiPeek: React.FC = () => {
 
   useEffect(() => {
     if (reduce) return;
-    // Fetch the clip ahead of time so the first peek starts right away.
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'video';

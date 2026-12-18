@@ -4,7 +4,6 @@ import Lenis from 'lenis';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Fades and lifts its children once, when they scroll into view. */
 export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; className?: string; y?: number }> = ({
   children,
   delay = 0,
@@ -25,7 +24,6 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
   );
 };
 
-/** Numbered section heading, styled like a section of a paper. */
 export const SectionHead: React.FC<{ num: string; title: string; note?: string }> = ({ num, title, note }) => (
   <div className="border-t border-rule pt-6 mb-14 md:mb-20 grid grid-cols-12 gap-6 items-baseline">
     <span className="col-span-2 md:col-span-1 text-sm text-faint tabular-nums">{num}</span>
