@@ -233,7 +233,7 @@ const featured = [
     when: '2026',
     where: 'Academia Sinica, Institute of Chemistry (Taipei)',
     title: 'Network rewiring across four lung cancer proteomes',
-    body: 'Which proteins stop moving together as a tumor changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumors, most significant pairs did not just weaken: they reversed. Machine learning then asked whether adding rewired proteins helps classify patients better than differentially abundant ones alone. Turns out, it depends on the cohort.',
+    body: 'Which proteins stop moving together as a tumor changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumors, most significant pairs did not just weaken; they reversed. Machine learning then asked whether adding rewired proteins helps classify patients better than differentially abundant ones alone. Turns out, it depends on the cohort.',
     meta: 'Independent project during my internship in the Yu-Ju Chen Lab. Written in R.',
     visual: 'network' as const,
   },
