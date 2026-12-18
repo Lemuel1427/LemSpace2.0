@@ -238,7 +238,7 @@ const featured = [
     when: '2025 - present',
     where: 'De La Salle University - Manila',
     title: 'Structural and energy networks of the RIPK1 kinase domain',
-    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains never came apart, but they reorganized their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
+    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains did not come apart, but they reorganized their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
     meta: 'Primary research, 1st author. Manuscripts in preparation.',
     visual: 'protein' as const,
   },
