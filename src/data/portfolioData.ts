@@ -516,7 +516,7 @@ export const educationData: EducationItem[] = [
     honors: "Outstanding Undergraduate Thesis Award | Star Scholarship Award | Dean's 1st Honors List",
     thesis: "Preparation and Evaluation of Bean-Derived Liprotide Nanocarriers to Enhance Curcumin Cytotoxicity Against HT-29 Colorectal Cancer Cells",
     focusAreas: [
-      "Organic, Analytical, & Physical Chemistry",
+      "Biochemistry, Analytical, & Physical Chemistry",
       "Drug Delivery & Nanoformulation",
       "Bioinformatics & Python for Scientific Computing",
       "Interdisciplinary Data Science Integration"
