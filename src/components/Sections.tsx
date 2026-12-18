@@ -187,7 +187,7 @@ export const About: React.FC = () => {
               />
             </div>
             <figcaption className="mt-3 text-xs text-faint">
-              <span className="text-muted">Fig. 2.</span> At the bench, De La Salle University - Manila.
+              <span className="text-muted">Fig. 2.</span> At the bench, National University of Singapore.
             </figcaption>
           </figure>
         </Reveal>
@@ -276,7 +276,7 @@ const FeaturedVisual: React.FC<{ kind: 'photo' | 'spectrum' | 'protein' }> = ({ 
       <figure>
         <img src="/img/lab-balance.jpg" alt="Lemuel weighing a sample on an analytical balance" className="w-full aspect-[4/5] object-cover grayscale-[35%]" />
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 3.</span> Sample preparation on the analytical balance.
+          <span className="text-muted">Fig. 3.</span> Weighing samples on an analytical balance, National University of Singapore.
         </figcaption>
       </figure>
     );
