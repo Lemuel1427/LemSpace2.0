@@ -427,8 +427,8 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
   );
 };
 
-type SortKey = 'curated' | 'date' | 'name' | 'topic' | 'status';
-const STATUS_ORDER = ['Active Research', 'Under Review', 'Published', 'Completed Thesis', 'Completed', 'Completed Project', 'Proposed'];
+type SortKey = 'date' | 'name' | 'topic' | 'status';
+const STATUS_ORDER = ['Active Research', 'Under Review', 'Published', 'Completed Thesis', 'Completed Project', 'Proposed'];
 const years = (d: string) => {
   const ys = (d.match(/\d{4}/g) || []).map(Number);
   const ongoing = /current/i.test(d);
@@ -439,7 +439,7 @@ const byDate = (a: Project, b: Project) => {
   const A = years(a.date), B = years(b.date);
   return B.end - A.end || B.start - A.start;
 };
-const sorters: Record<Exclude<SortKey, 'curated'>, (a: Project, b: Project) => number> = {
+const sorters: Record<SortKey, (a: Project, b: Project) => number> = {
   date: byDate,
   name: (a, b) => plain(a.title).localeCompare(plain(b.title)),
   topic: (a, b) => a.category.localeCompare(b.category) || byDate(a, b),
@@ -448,16 +448,15 @@ const sorters: Record<Exclude<SortKey, 'curated'>, (a: Project, b: Project) => n
 
 export const ResearchIndex: React.FC = () => {
   const [active, setActive] = useState<Project | null>(null);
-  const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: 'curated', asc: true });
+  const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: 'date', asc: true });
   const reduce = useReducedMotion();
   const close = React.useCallback(() => setActive(null), []);
   const list = React.useMemo(() => {
-    if (sort.key === 'curated') return projectsData;
     const out = [...projectsData].sort(sorters[sort.key]);
     return sort.asc ? out : out.reverse();
   }, [sort]);
   const choose = (key: SortKey) =>
-    setSort((s) => (s.key === key && key !== 'curated' ? { key, asc: !s.asc } : { key, asc: true }));
+    setSort((s) => (s.key === key ? { key, asc: !s.asc } : { key, asc: true }));
   const SortBtn: React.FC<{ k: SortKey; label: string; className?: string }> = ({ k, label, className = '' }) => {
     const on = sort.key === k;
     return (
@@ -468,11 +467,9 @@ export const ResearchIndex: React.FC = () => {
         className={`inline-flex items-center gap-1 transition-colors cursor-pointer ${on ? 'text-paper' : 'text-faint hover:text-muted'} ${className}`}
       >
         {label}
-        {k !== 'curated' && (
-          <span aria-hidden className={`text-accent transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`}>
-            {on && !sort.asc ? '\u2191' : '\u2193'}
-          </span>
-        )}
+        <span aria-hidden className={`text-accent transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`}>
+          {on && !sort.asc ? '\u2191' : '\u2193'}
+        </span>
       </button>
     );
   };
@@ -485,7 +482,6 @@ export const ResearchIndex: React.FC = () => {
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm mb-4 md:hidden" role="group" aria-label="Sort projects">
           <span className="text-faint">Sort</span>
-          <SortBtn k="curated" label="Selected" />
           <SortBtn k="date" label="Date" />
           <SortBtn k="name" label="Name" />
           <SortBtn k="topic" label="Topic" />
@@ -493,10 +489,7 @@ export const ResearchIndex: React.FC = () => {
         </div>
         <div className="hidden md:grid grid-cols-12 gap-4 pb-3 text-sm" role="group" aria-label="Sort projects">
           <SortBtn k="date" label="Date" className="col-span-2" />
-          <span className="col-span-6 flex items-center gap-5">
-            <SortBtn k="name" label="Name" />
-            <SortBtn k="curated" label="Selected order" />
-          </span>
+          <SortBtn k="name" label="Name" className="col-span-6" />
           <SortBtn k="topic" label="Topic" className="col-span-2" />
           <SortBtn k="status" label="Status" className="col-span-2 justify-end" />
         </div>
