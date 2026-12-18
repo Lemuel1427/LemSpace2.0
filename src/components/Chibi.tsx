@@ -41,15 +41,13 @@ export const ChibiPeek: React.FC = () => {
         setPeek(null);
       }}
     >
-      <div className="cb-peek-sway">
-        <img
-          src={SRC}
+      <img
+        src={SRC}
           alt=""
           draggable={false}
           className="block h-[150px] sm:h-[220px] w-auto select-none"
           style={left ? undefined : { transform: 'scaleX(-1)' }}
         />
-      </div>
     </div>
   );
 };
