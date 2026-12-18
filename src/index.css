@@ -82,7 +82,22 @@ html.lenis body {
   .cv-doc li, .cv-doc .break-inside-avoid { break-inside: avoid; }
 }
 
-@keyframes cb-walk {
-  from { transform: translateX(var(--cb-from)); }
-  to { transform: translateX(var(--cb-to)); }
+/* Chibi peek: rise in from a bottom corner with a lean, linger about two seconds, sink away. */
+.cb-peek { animation: cb-peek 3.6s cubic-bezier(.45, 0, .25, 1) forwards; }
+.cb-peek-l { --cb-lean: 12deg; --cb-x: -20%; transform-origin: 0% 100%; }
+.cb-peek-r { --cb-lean: -12deg; --cb-x: 20%; transform-origin: 100% 100%; }
+@keyframes cb-peek {
+  0%   { transform: translate(var(--cb-x), 105%) rotate(var(--cb-lean)); }
+  18%  { transform: translate(var(--cb-x), 14%) rotate(var(--cb-lean)); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  24%  { transform: translate(var(--cb-x), 18%) rotate(var(--cb-lean)); }
+  76%  { transform: translate(var(--cb-x), 18%) rotate(var(--cb-lean)); animation-timing-function: cubic-bezier(.5, 0, .75, 0); }
+  100% { transform: translate(var(--cb-x), 105%) rotate(var(--cb-lean)); }
+}
+.cb-peek-head { animation: cb-tilt 3.6s ease-in-out forwards; transform-origin: 50% 60%; }
+@keyframes cb-tilt {
+  0%, 22% { transform: rotate(0deg); }
+  38%     { transform: rotate(-7deg); }
+  52%     { transform: rotate(4deg); }
+  66%     { transform: rotate(-2deg); }
+  76%, 100% { transform: rotate(0deg); }
 }
