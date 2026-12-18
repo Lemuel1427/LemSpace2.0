@@ -222,7 +222,7 @@ const featured = [
     when: '2025 - 2026',
     where: 'De La Salle University - Manila',
     title: 'Bean-derived liprotide nanocarriers for curcumin',
-    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Our undergraduate thesis, which received the Outstanding Undergraduate Thesis Award; mung albumin liprotides reached 91% curcumin encapsulation efficiency.',
+    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, cutting HT-29 viability to 67% and to 61% once loaded with curcumin. Our undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
     meta: 'Accepted, Chemical Papers (Springer Nature). Co-first author (of 5).',
     visual: 'photo' as const,
   },
@@ -231,7 +231,7 @@ const featured = [
     when: '2026',
     where: 'Academia Sinica, Institute of Chemistry (Taipei)',
     title: 'Network rewiring across four lung cancer proteomes',
-    body: 'Which proteins stop moving together as a tumour changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumours, most significant pairs did not just weaken: they reversed.',
+    body: 'Which proteins stop moving together as a tumour changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumours, most significant pairs did not just weaken: they reversed. Machine learning then asked whether rewired proteins help classify patients: adding them lifted AUC from about 0.88 to 0.96 in one cohort, but abundance alone stayed ahead in another, so the gain depends on the cohort.',
     meta: 'Independent project during my internship in the Yu-Ju Chen Lab. Written in R.',
     visual: 'network' as const,
   },
@@ -240,7 +240,7 @@ const featured = [
     when: '2025 - present',
     where: 'De La Salle University - Manila',
     title: 'Structural and energy networks of the RIPK1 kinase domain',
-    body: 'Molecular dynamics of a cell death master switch, read through conformational dynamics, inter-chain contacts, and residue interaction energy networks.',
+    body: 'Three microsecond-long simulations of a pair of RIPK1 kinase domains, the switch between cell survival and death. The two chains never came apart, but they reorganised their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
     meta: 'Primary research, 1st author. Manuscripts in preparation.',
     visual: 'protein' as const,
   },
@@ -287,7 +287,7 @@ const FeaturedVisual: React.FC<{ kind: 'photo' | 'network' | 'protein' }> = ({ k
           <RewiringRing />
         </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one group; width follows its strength. Every pair changes sign.
+          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one group; width follows its strength.
         </figcaption>
       </figure>
     );
