@@ -26,7 +26,7 @@ const links = [
   { n: '02', name: 'Research', href: '#research' },
   { n: '03', name: 'Experience', href: '#experience' },
   { n: '04', name: 'Education', href: '#education' },
-  { n: '05', name: 'Honours', href: '#honours' },
+  { n: '05', name: 'Honors', href: '#honors' },
   { n: '06', name: 'Contact', href: '#contact' },
 ];
 
@@ -165,7 +165,7 @@ export const About: React.FC = () => {
   const facts = [
     ['Based in', 'San Pedro, Laguna & Manila, Philippines'],
     ['Studying', 'MS Data Science, DLSU (2026 - )'],
-    ['Licence', 'Registered Chemist (PRC, 2025)'],
+    ['License', 'Registered Chemist (PRC, 2025)'],
     ['Degree', 'BS Biochemistry, Magna Cum Laude'],
     ['Languages', 'English, Filipino; French and Japanese (basic)'],
     ['Music', 'Passionate violinist'],
@@ -223,7 +223,7 @@ const featured = [
     when: '2025 - 2026',
     where: 'De La Salle University - Manila',
     title: 'Bean-derived liprotide nanocarriers for curcumin',
-    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, cutting HT-29 viability to 67% and to 61% once loaded with curcumin. Our undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
+    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, and even more once loaded with curcumin. Our undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
     meta: 'Accepted, Chemical Papers (Springer Nature). Co-first author (of 5).',
     visual: 'photo' as const,
   },
@@ -232,7 +232,7 @@ const featured = [
     when: '2026',
     where: 'Academia Sinica, Institute of Chemistry (Taipei)',
     title: 'Network rewiring across four lung cancer proteomes',
-    body: 'Which proteins stop moving together as a tumour changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumours, most significant pairs did not just weaken: they reversed. Machine learning then asked whether rewired proteins help classify patients: adding them lifted AUC from about 0.88 to 0.96 in one cohort, but abundance alone stayed ahead in another, so the gain depends on the cohort.',
+    body: 'Which proteins stop moving together as a tumor changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumors, most significant pairs did not just weaken: they reversed. Machine learning then asked whether adding rewired proteins helps classify patients better than differentially abundant ones alone. Turns out, it depends on the cohort.',
     meta: 'Independent project during my internship in the Yu-Ju Chen Lab. Written in R.',
     visual: 'network' as const,
   },
@@ -241,7 +241,7 @@ const featured = [
     when: '2025 - present',
     where: 'De La Salle University - Manila',
     title: 'Structural and energy networks of the RIPK1 kinase domain',
-    body: 'Three microsecond-long simulations of a pair of RIPK1 kinase domains, the switch between cell survival and death. The two chains never came apart, but they reorganised their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
+    body: 'Three microsecond-long simulations of a pair of RIPK1 kinase domains, the switch between cell survival and death. The two chains never came apart, but they reorganized their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
     meta: 'Primary research, 1st author. Manuscripts in preparation.',
     visual: 'protein' as const,
   },
@@ -701,12 +701,12 @@ export const Education: React.FC = () => (
   </section>
 );
 
-/* -------------------------------------------------------------- Honours */
-export const Honours: React.FC = () => {
+/* -------------------------------------------------------------- Honors */
+export const Honors: React.FC = () => {
   const certs = certificationsData.filter((c) => c.category !== 'Licensure');
   return (
-    <section id="honours" className={`${wrap} py-28 md:py-40`}>
-      <SectionHead num="05" title="Honours & certificates" />
+    <section id="honors" className={`${wrap} py-28 md:py-40`}>
+      <SectionHead num="05" title="Honors & certificates" />
       <Reveal>
         <div className="mb-20 grid md:grid-cols-12 gap-6 items-baseline border-b border-rule pb-10">
           <span className="md:col-span-3 text-sm text-faint">Oct 2025</span>

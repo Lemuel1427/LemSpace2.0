@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Nav, Hero, About, Featured, ResearchIndex, Journey, Experience, Education, Honours, Skills, Contact, Footer } from './components/Sections';
+import { Nav, Hero, About, Featured, ResearchIndex, Journey, Experience, Education, Honors, Skills, Contact, Footer } from './components/Sections';
 import { CurriculumVitaeModal } from './components/CurriculumVitaeModal';
 import { useSmoothScroll } from './components/ui';
 
@@ -17,7 +17,7 @@ export default function App() {
         <Journey />
         <Experience />
         <Education />
-        <Honours />
+        <Honors />
         <Skills />
         <Contact />
       </main>
