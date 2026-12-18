@@ -5,22 +5,29 @@ import { EASE } from './ui';
 /** Animated vector redraw of the site logo: an L outline with stacked ridge lines and a dot grid. */
 const N = 15;
 const STEPS = 64;
-const X0 = 60;
-const X1 = 432;
+const X0 = 52; // left edge of the L frame
+const X1 = 440; // right corner of the base
+const TOP = 105; // top-left corner of the frame
+const CORNER = 383; // y of the right corner
 
 const ridge = (i: number, wave: number) => {
   const t = i / (N - 1);
-  const yLeft = 82 + t * 330;
-  const yEnd = 383 + t * 4;
+  const yStart = TOP + t * 335;
   const knee = 150 + t * 6;
   const bump = (1 - t) * (112 + 14 * wave) + 6;
   const centre = 282 + 10 * wave * (1 - t);
+  const raw = (x: number) => {
+    const drop = (yStart - CORNER) / (1 + Math.exp((x - knee) / 20));
+    const hill = bump * Math.exp(-(((x - centre) / 44) ** 2));
+    return CORNER + drop - hill * (x > knee - 30 ? 1 : 0.3);
+  };
+  // Pin every line to the frame: start on the left edge, end in the right corner.
+  const c0 = yStart - raw(X0);
+  const c1 = CORNER - raw(X1);
   let d = '';
   for (let k = 0; k <= STEPS; k++) {
     const x = X0 + ((X1 - X0) * k) / STEPS;
-    const drop = (yLeft - yEnd) / (1 + Math.exp((x - knee) / 20));
-    const hill = bump * Math.exp(-(((x - centre) / 44) ** 2));
-    const y = Math.min(455, yEnd + drop - hill * (x > knee - 30 ? 1 : 0.3));
+    const y = Math.min(455, raw(x) + c0 * Math.exp(-(x - X0) / 24) + c1 * Math.exp(-(X1 - x) / 24));
     d += `${k ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
   }
   return d;
