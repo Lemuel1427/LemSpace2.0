@@ -15,7 +15,8 @@ import {
 import { Project } from '../types';
 import { EASE, Reveal, SectionHead, Rich } from './ui';
 import { ProteinCanvas } from './ProteinCanvas';
-import { RewiringRing, RewiringBand } from './Rewiring';
+import { RewiringRing } from './Rewiring';
+import { LogoMark } from './LogoMark';
 
 const wrap = 'max-w-[1320px] mx-auto px-6 md:px-10';
 
@@ -823,15 +824,9 @@ export const Contact: React.FC = () => {
           ))}
         </ul>
       </div>
-      <Reveal className="mt-28">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6 border-t border-rule pt-6">
-          <p className="font-serif text-3xl md:text-4xl">Things that move together, until they don&rsquo;t.</p>
-        </div>
-        <RewiringBand />
-        <p className="mt-3 text-xs text-faint max-w-3xl">
-          <span className="text-muted">Fig. 7.</span> The same pairs as Fig. 4, one per row. Each dot slides between the pair&rsquo;s correlation in stable and unstable tumours; all of them cross zero. Values are from my report&rsquo;s pair-level figure (BH q &lt; 0.05).
-        </p>
-      </Reveal>
+      <div className="mt-32 flex justify-center">
+        <LogoMark className="w-48 md:w-64" />
+      </div>
     </section>
   );
 };

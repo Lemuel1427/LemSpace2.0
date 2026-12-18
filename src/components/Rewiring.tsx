@@ -70,7 +70,7 @@ const Legend: React.FC<{ state: number }> = ({ state }) => (
   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs whitespace-nowrap">
     {['Stable', 'Unstable'].map((l, i) => (
       <span key={l} className={`inline-flex items-center gap-2 transition-colors duration-500 ${state === i ? 'text-paper' : 'text-faint'}`}>
-        <span className={`w-1.5 h-1.5 rounded-full transition-colors duration-500 ${state === i ? 'bg-accent' : 'bg-rule'}`} />
+        <span className={`w-1.5 h-1.5 rounded-full transition-colors duration-500 ${state === i ? 'bg-paper' : 'bg-rule'}`} />
         {l} tumours
       </span>
     ))}
@@ -148,75 +148,6 @@ export const RewiringRing: React.FC<{ className?: string }> = ({ className }) =>
         })}
       </svg>
       <div className="mt-4 px-2"><Legend state={state} /></div>
-    </div>
-  );
-};
-
-/* ---------------------------------------------------- Wide pair-shift band */
-export const RewiringBand: React.FC<{ className?: string }> = ({ className }) => {
-  const wrap = useRef<HTMLDivElement>(null);
-  const dots = useRef<(SVGCircleElement | null)[]>([]);
-  const lines = useRef<(SVGLineElement | null)[]>([]);
-  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches);
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 640px)');
-    const on = () => setNarrow(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  const W = narrow ? 420 : 1200;
-  const rowH = narrow ? 20 : 14;
-  const fs = narrow ? 9 : 10;
-  const top = 18;
-  const H = top + PAIRS.length * rowH + 30;
-  const x = (r: number) => W / 2 + r * (W * (narrow ? 0.7 : 0.62));
-  const paint = (p: number) => {
-    PAIRS.forEach((e, i) => {
-      const r = e.stable + (e.unstable - e.stable) * p;
-      const d = dots.current[i];
-      const l = lines.current[i];
-      if (d) {
-        d.setAttribute('cx', String(x(r)));
-        d.setAttribute('fill', rgb(r >= 0 ? POS : NEG, 1));
-      }
-      if (l) l.setAttribute('x2', String(x(r)));
-    });
-  };
-  const state = useToggle(wrap, paint);
-  useEffect(() => paint(0), [narrow]);
-  return (
-    <div ref={wrap} className={className}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Each protein pair's correlation moving between stable and unstable tumours; every pair crosses zero">
-        <line x1={x(0)} x2={x(0)} y1={6} y2={H - 22} stroke="#3a3a3d" />
-        {[-0.5, 0.5].map((t) => (
-          <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={6} y2={H - 22} stroke="#1f1f22" />
-            <text x={x(t)} y={H - 6} fill="#5b5955" fontSize="11" textAnchor="middle" fontFamily="Inter Tight">
-              {t > 0 ? '+0.5' : '−0.5'}
-            </text>
-          </g>
-        ))}
-        <text x={x(0)} y={H - 6} fill="#5b5955" fontSize="11" textAnchor="middle" fontFamily="Inter Tight">
-          0
-        </text>
-        {PAIRS.map((e, i) => {
-          const y = top + i * rowH;
-          return (
-            <g key={i}>
-              <line x1={x(e.stable)} x2={x(e.unstable)} y1={y} y2={y} stroke="#2a2a2d" />
-              <line ref={(el) => (lines.current[i] = el)} x1={x(e.stable)} x2={x(e.stable)} y1={y} y2={y} stroke="#ebe8e2" strokeOpacity={0.35} />
-              <circle cx={x(e.stable)} cy={y} r={1.6} fill="#5b5955" />
-              <circle ref={(el) => (dots.current[i] = el)} cx={x(e.stable)} cy={y} r={3.6} />
-              {!narrow && (
-                <text x={i % 2 ? W - 6 : 6} y={y + 3.5} fill="#5b5955" fontSize={fs} textAnchor={i % 2 ? 'end' : 'start'} fontFamily="Inter Tight">
-                  {e.a} · {e.b}
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
-      <div className="mt-3"><Legend state={state} /></div>
     </div>
   );
 };
