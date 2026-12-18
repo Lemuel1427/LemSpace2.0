@@ -4,9 +4,9 @@ export const personalInfo = {
   name: "Lemuel Angelo Rayel",
   title: "Registered Chemist (RCh) & Data Scientist",
   shortBio: "Bridging analytical biochemistry and computational data science to advance proteomics, metabolomics, and targeted drug delivery.",
-  fullBio: `I am a Registered Chemist (RCh) and Data Science researcher based in the Philippines, currently pursuing a Master of Science in Data Science at De La Salle University - Manila after graduating Magna Cum Laude with a B.S. in Biochemistry (Minor in Data Science). 
+  fullBio: `I am a Registered Chemist and a Data Science graduate student from the Philippines, drawn to the place where experimental and computational biochemistry meet data science.
 
-My work unites wet-bench biochemistry with high-performance computational pipelines—ranging from LC-MS/MS mass spectrometry and proteomic deconvolution algorithms to molecular dynamics simulations and machine learning. Having conducted specialized proteomics training at Academia Sinica (Institute of Chemistry, Taiwan) and pharmaceutical validation under ISO/IEC 17025 standards, I focus on turning complex omics datasets into actionable clinical and therapeutic discoveries.`,
+I started at the bench because it let me investigate a system directly, generate evidence, and challenge what we think we know. That made me curious about the known unknowns: why particular interactions occur, and what mechanisms explain an effect. But I became just as bothered by the unknown unknowns, the questions not yet asked and the patterns still hidden in the enormous amounts of molecular data we now generate. I do not want to choose between asking why a molecular system behaves as it does and discovering what else might be happening within it. So I am building the experimental judgment to investigate mechanisms and the computational perspective to uncover patterns that lead to new questions. Where I come from, this field is still considered niche, and I hope to help it thrive at home.`,
   email: "lemuel.rayel@gmail.com",
   location: "San Pedro, Laguna & Manila, Philippines",
   linkedIn: "https://www.linkedin.com/in/lemuel-angelo-rayel",
@@ -112,7 +112,7 @@ export const projectsData: Project[] = [
     id: "pc9-proteomics-lcms",
     title: "PC9 Lung Adenocarcinoma Phosphoproteomics & Method Selection",
     subtitle: "Targeted MRM-HR Evaluation & Kinase-Substrate Enrichment (KSEA)",
-    category: "Omics & Proteomics",
+    category: "Omics",
     role: "Proteomics Laboratory Intern (Academia Sinica)",
     status: "Completed",
     date: "2026",
@@ -135,7 +135,7 @@ export const projectsData: Project[] = [
     id: "lung-cancer-rewiring",
     title: "Differential Correlation Rewiring Across Four Lung Cancer Proteomic Cohorts",
     subtitle: "Network Rewiring, Benchmarking, and Biomarker Nomination",
-    category: "Omics & Proteomics",
+    category: "Omics",
     role: "Proteomics Laboratory Intern (Academia Sinica)",
     status: "Completed",
     date: "2026",
