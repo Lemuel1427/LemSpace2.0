@@ -4,7 +4,10 @@ import { useReducedMotion } from 'motion/react';
 /** A small me with an ice cream who peeks in from a bottom corner when someone clicks an empty spot. */
 
 const IGNORE = 'a,button,input,textarea,select,label,summary,img,svg,canvas,video,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,figcaption,[role="dialog"],.cv-overlay';
-const SRC = `${import.meta.env.BASE_URL}img/chibi-peek.webp`;
+const BASE = `${import.meta.env.BASE_URL}img/`;
+// Safari only renders transparency from HEVC-with-alpha; other browsers use VP9 WebM with alpha.
+const isWebKit = typeof navigator !== 'undefined' && /Apple/.test(navigator.vendor);
+const SRC = isWebKit ? `${BASE}chibi.mov` : `${BASE}chibi.webm`;
 
 export const ChibiPeek: React.FC = () => {
   const reduce = useReducedMotion();
@@ -13,9 +16,12 @@ export const ChibiPeek: React.FC = () => {
 
   useEffect(() => {
     if (reduce) return;
-    // Warm the cache so the first peek doesn't arrive late.
-    const img = new Image();
-    img.src = SRC;
+    // Fetch the clip ahead of time so the first peek starts right away.
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'video';
+    link.href = SRC;
+    document.head.appendChild(link);
     const onClick = (e: MouseEvent) => {
       if (busy.current) return;
       const t = e.target as Element | null;
@@ -25,8 +31,16 @@ export const ChibiPeek: React.FC = () => {
       setPeek({ id: Date.now(), side: Math.random() < 0.5 ? 'left' : 'right' });
     };
     document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('click', onClick);
+      link.remove();
+    };
   }, [reduce]);
+
+  const done = () => {
+    busy.current = false;
+    setPeek(null);
+  };
 
   if (!peek) return null;
   const left = peek.side === 'left';
@@ -34,20 +48,22 @@ export const ChibiPeek: React.FC = () => {
     <div
       key={peek.id}
       aria-hidden="true"
-      className={`cb-peek fixed bottom-0 z-40 pointer-events-none ${left ? 'left-0 cb-peek-l' : 'right-0 cb-peek-r'}`}
-      onAnimationEnd={(e) => {
-        if (e.target !== e.currentTarget) return;
-        busy.current = false;
-        setPeek(null);
-      }}
+      className={`cb-peek fixed bottom-0 z-40 pointer-events-none ${left ? 'left-0' : 'right-0'}`}
     >
-      <img
+      <video
         src={SRC}
-          alt=""
-          draggable={false}
-          className="block h-[150px] sm:h-[220px] w-auto select-none"
-          style={left ? undefined : { transform: 'scaleX(-1)' }}
-        />
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        onEnded={done}
+        onError={done}
+        ref={(v) => {
+          v?.play().catch(done);
+        }}
+        className="block h-[190px] sm:h-[280px] w-auto"
+        style={left ? undefined : { transform: 'scaleX(-1)' }}
+      />
     </div>
   );
 };
