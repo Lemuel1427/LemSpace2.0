@@ -150,6 +150,8 @@ export const projectsData: Project[] = [
     ],
     tools: ["R", "WGCNA", "STRING", "DGIdb", "Random Forest", "Elastic-Net", "SVM"],
     keyOutcomes: [
+      "In chromosomally unstable lung adenocarcinoma, most significant rewired pairs reversed direction rather than just weakening",
+      "Adding rewired proteins to abundance features raised classifier AUC from about 0.88 to 0.96 in one cohort, while abundance alone stayed ahead in another",
       "Nominated rewired composite biomarkers and screened them for druggability",
       "Produced a complete methodological report"
     ]
@@ -172,7 +174,9 @@ export const projectsData: Project[] = [
     ],
     tools: ["GROMACS", "CHARMM-GUI", "PyMOL", "Python"],
     keyOutcomes: [
-      "Manuscripts in preparation as 1st author"
+      "The two kinase domains stayed in contact throughout but reorganised their interface, with one chain shifting asymmetrically at its \u03b1C helix and activation loop",
+      "Residue interaction energy networks are dominated by conserved salt bridges and charged residues",
+      "Two manuscripts in preparation as 1st author"
     ]
   },
   {
