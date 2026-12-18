@@ -561,7 +561,7 @@ export const trainingData: TrainingItem[] = [
     id: "iso-17025-training",
     title: "ISO/IEC 17025:2017 Laboratory Management System Awareness Training",
     institution: "AOAC Southeast Asia; XPRT Analytical Services Corporation",
-    location: "Singapore",
+    location: "Singapore; Manila",
     period: "Aug 2025"
   },
   {
