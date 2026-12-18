@@ -553,6 +553,14 @@ export const Experience: React.FC = () => (
             <div className="md:col-span-3 text-sm text-faint">
               <div className="tabular-nums">{e.period}</div>
               <div>{e.location}</div>
+              {e.id === 'up-manila-intern' && (
+                <figure className="mt-6 max-w-[240px]">
+                  <img src="/img/lab-upmanila.jpg" alt="Lemuel pipetting in a biosafety cabinet at UP Manila" loading="lazy" className="w-full aspect-[4/5] object-cover grayscale-[35%]" />
+                  <figcaption className="mt-2 text-xs text-faint leading-snug">
+                    <span className="text-muted">Fig. 6.</span> Cell culture work in the biosafety cabinet, UP Manila.
+                  </figcaption>
+                </figure>
+              )}
             </div>
             <div className="md:col-span-9">
               <h3 className="font-serif text-3xl md:text-4xl leading-tight">{e.role}</h3>
