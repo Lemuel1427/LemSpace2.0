@@ -18,6 +18,7 @@ import { ProteinCanvas } from './ProteinCanvas';
 import { RewiringRing } from './Rewiring';
 import { LogoMark } from './LogoMark';
 import { Globe } from './Globe';
+import { LiprotideFormation } from './Liprotide';
 
 const wrap = 'max-w-[1320px] mx-auto px-6 md:px-10';
 
@@ -223,7 +224,7 @@ const featured = [
     body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, and even more once loaded with curcumin. This is my undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
     meta: 'Published, Chemical Papers (Springer Nature). Co-first author (of 5).',
     link: 'https://doi.org/10.1007/s11696-026-05493-y',
-    visual: 'photo' as const,
+    visual: 'liprotide' as const,
   },
   {
     key: 'rewiring',
@@ -269,13 +270,15 @@ const FeaturedStep: React.FC<{ i: number; item: (typeof featured)[number]; onAct
   );
 };
 
-const FeaturedVisual: React.FC<{ kind: 'photo' | 'network' | 'protein' }> = ({ kind }) => {
-  if (kind === 'photo')
+const FeaturedVisual: React.FC<{ kind: 'liprotide' | 'network' | 'protein' }> = ({ kind }) => {
+  if (kind === 'liprotide')
     return (
       <figure>
-        <img src={`${import.meta.env.BASE_URL}img/lab-balance.jpg`} alt="Lemuel weighing a sample on an analytical balance" className="w-full aspect-[4/5] object-cover grayscale-[35%]" />
+        <div className="aspect-[4/5] bg-ink-2 border border-rule p-4 sm:p-6">
+          <LiprotideFormation />
+        </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 3.</span> Weighing samples on an analytical balance, National University of Singapore.
+          <span className="text-muted">Fig. 3.</span> How liprotides are thought to form, with oleic acid as the core and protein as the shell. This formation is hypothesized; I did not test it directly. The percentages are estimates from my FTIR data. Schematic, not to scale.
         </figcaption>
       </figure>
     );
@@ -747,7 +750,7 @@ export const Contact: React.FC = () => {
               src={`${import.meta.env.BASE_URL}img/lab-physiology.jpg`}
               alt="Lemuel working at a laboratory computer"
               loading="lazy"
-              className="w-full aspect-[69/74] object-cover grayscale-[35%]"
+              className="w-full aspect-[4/5] object-cover grayscale-[35%]"
             />
             <figcaption className="mt-3 text-xs text-faint"><span className="text-muted">Fig. 7.</span> Physiology laboratory, De La Salle University.</figcaption>
           </figure>
