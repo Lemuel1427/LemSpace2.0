@@ -2,15 +2,12 @@ import { Project, ExperienceItem, EducationItem, TrainingItem, MembershipItem, S
 
 export const personalInfo = {
   name: "Lemuel Angelo Rayel",
-  title: "Registered Chemist (RCh) & Data Scientist",
   fullBio: `I am a Registered Chemist and a Data Science graduate student from the Philippines, drawn to the place where experimental and computational biochemistry meet data science.
 
 I started at the bench, where I could test a system directly and question what we think we know. That made me curious about the known unknowns: why proteins and small molecules interact the way they do, and what mechanism sits behind an effect. Then I got just as curious about the unknown unknowns, the patterns hiding in all the molecular data we now collect. I don't want to pick one, though. So I'm learning three things: experiments to test a biochemical system, molecular modeling and simulation to explain its mechanisms, and data science to find the questions we haven't thought to ask yet.`,
   email: "lemuel.rayel@gmail.com",
   location: "San Pedro, Laguna & Manila, Philippines",
-  linkedIn: "https://www.linkedin.com/in/lemuel-angelo-rayel",
-  linkedInDisplay: "Lemuel Angelo Rayel",
-  github: "https://github.com/Lemuel1427"
+  linkedIn: "https://www.linkedin.com/in/lemuel-angelo-rayel"
 };
 
 export const projectsData: Project[] = [
@@ -23,10 +20,10 @@ export const projectsData: Project[] = [
     status: "Published",
     date: "2025 - 2026",
     summary: "Synthesized liprotides (protein-oleic acid complexes) from mung bean and soybean proteins, loaded them with curcumin, and tested their cytotoxicity against HT-29 colorectal cancer cells.",
-    abstract: "Mung bean and soybean proteins were extracted by alkaline extraction and isoelectric precipitation, separated into albumin and globulin fractions, and complexed with oleic acid at 80 \u00b0C to form four liprotides. Complexation was confirmed by ATR-FTIR (including Amide I secondary structure analysis), DSC, and turbidity. Curcumin was encapsulated by spontaneous hydrophobic interactions, with encapsulation efficiency measured by HPLC, and loaded carriers were imaged by TEM. Cytotoxicity against HT-29 cells was measured with the PrestoBlue assay.",
+    abstract: "Mung bean and soybean proteins were extracted by alkaline extraction and isoelectric precipitation, separated into albumin and globulin fractions, and complexed with oleic acid at 80 °C to form four liprotides. Complexation was confirmed by ATR-FTIR (including Amide I secondary structure analysis), DSC, and turbidity. Curcumin was encapsulated by spontaneous hydrophobic interactions, with encapsulation efficiency measured by HPLC, and loaded carriers were imaged by TEM. Cytotoxicity against HT-29 cells was measured with the PrestoBlue assay.",
     methodologies: [
       "Protein extraction by alkaline extraction and isoelectric precipitation; albumin/globulin fractionation; Bradford assay",
-      "Liprotide synthesis with oleic acid at 80 \u00b0C and lyophilization",
+      "Liprotide synthesis with oleic acid at 80 °C and lyophilization",
       "ATR-FTIR with Amide I secondary structure deconvolution, DSC, and turbidity assay",
       "HPLC-DAD quantification of curcumin encapsulation efficiency; TEM imaging",
       "PrestoBlue cell viability assay on HT-29 colorectal adenocarcinoma cells"
@@ -35,7 +32,7 @@ export const projectsData: Project[] = [
     keyOutcomes: [
       "Published in Chemical Papers (Springer Nature) as co-first author (of 5)",
       "Mung albumin liprotides showed the highest curcumin encapsulation efficiency (91%)",
-      "Soy globulin liprotides reduced HT-29 viability to 67.43 \u00b1 1.01% alone and 61.33 \u00b1 2.68% with curcumin after 24 h",
+      "Soy globulin liprotides reduced HT-29 viability to 67.43 ± 1.01% alone and 61.33 ± 2.68% with curcumin after 24 h",
       "Received the Outstanding Undergraduate Thesis Award at De La Salle University - Manila"
     ],
     publicationInfo: {
@@ -43,8 +40,7 @@ export const projectsData: Project[] = [
       journal: "Chemical Papers",
       publisher: "Springer Nature",
       authorship: "Co-first author (of 5)"
-    },
-    featured: true
+    }
   },
   {
     id: "nnls-15n-deconvolution",
@@ -68,8 +64,7 @@ export const projectsData: Project[] = [
       "Resolved mixed labeling populations without assuming how many there are",
       "Upgraded publication-ready graphical outputs to 300 DPI",
       "Reduced quantitative error in heavy peptide spike-in standards for MRM-HR workflows"
-    ],
-    featured: true
+    ]
   },
   {
     id: "emc-3p-poisonous-plants",
@@ -83,8 +78,7 @@ export const projectsData: Project[] = [
     abstract: "A 15-month project proposed to the Philippine Institute of Traditional and Alternative Health Care (PITAHC) by the Department of Biochemistry and Molecular Biology, College of Medicine, UP Manila. It plans to document the traditional uses and toxicity of about 50 poisonous Philippine plants, authenticate species by DNA barcoding, generate metabolomic profiles, and evaluate anticancer activity. My part was synthesizing the ethnopharmacological literature and co-writing the proposal.",
     methodologies: [],
     tools: [],
-    keyOutcomes: [],
-    featured: true
+    keyOutcomes: []
   },
   {
     id: "garlic-development-program",
@@ -114,14 +108,13 @@ export const projectsData: Project[] = [
       "SDC/SLS lysis, CHCl3/MeOH precipitation, BCA quantification, TCEP/IAM reduction and alkylation, Lys-C/trypsin digestion",
       "C18 StageTip desalting; Ni-NTA/Fe3+ IMAC phosphopeptide enrichment with SDB-XC desalting",
       "DDA on a Dionex UltiMate 3000 UHPLC with an Orbitrap Fusion Lumos; Proteome Discoverer (Sequest HT, Percolator, IMP-ptmRS)",
-      "Replicate reproducibility (Pearson correlation, PCA); phosphosites filtered at \u226575% localization probability and normalized to parent-protein abundance",
+      "Replicate reproducibility (Pearson correlation, PCA); phosphosites filtered at ≥75% localization probability and normalized to parent-protein abundance",
       "GO/KEGG enrichment and kinase-substrate enrichment analysis (KSEA) in R"
     ],
     tools: ["Thermo Orbitrap Fusion Lumos", "Dionex UltiMate 3000", "Xcalibur", "Proteome Discoverer", "R", "Bioconductor"],
     keyOutcomes: [
       "Inferred kinase activity with KSEA and linked the findings (e.g., endocytosis, glycolysis) to EGFR-mutant PC9 biology"
-    ],
-    featured: true
+    ]
   },
   {
     id: "lc-method-selection-skyline",
@@ -136,7 +129,7 @@ export const projectsData: Project[] = [
     methodologies: [
       "Targeted MRM-HR of light/heavy peptide pairs with parallel Glu-C and Lys-C spectral libraries",
       "Manual peak review and integration in Skyline",
-      "Quality filters: idotp \u2265 0.90, mass error within 10 ppm, library dot product \u2265 0.80",
+      "Quality filters: idotp ≥ 0.90, mass error within 10 ppm, library dot product ≥ 0.80",
       "Consensus accuracy from the median log2 light-to-heavy ratio across methods; composite ranking in R"
     ],
     tools: ["Skyline", "R", "Excel"],
@@ -189,7 +182,7 @@ export const projectsData: Project[] = [
     ],
     tools: ["GROMACS", "CHARMM-GUI", "PyMOL", "Python"],
     keyOutcomes: [
-      "The two kinase domains stayed in contact throughout but reorganized their interface, with one chain shifting asymmetrically at its \u03b1C helix and activation loop",
+      "The two kinase domains stayed in contact throughout but reorganized their interface, with one chain shifting asymmetrically at its αC helix and activation loop",
       "Residue interaction energy networks are dominated by conserved salt bridges and charged residues",
       "Two manuscripts in preparation as 1st author"
     ]
@@ -253,8 +246,7 @@ export const projectsData: Project[] = [
     tools: ["Python", "Pandas", "Scikit-Learn", "Web Scraping"],
     keyOutcomes: [
       "Built a working recommender that suggests alternative medicines for a given drug"
-    ],
-    featured: false
+    ]
   },
   {
     id: "energy-utilization-sea",
@@ -275,8 +267,7 @@ export const projectsData: Project[] = [
     tools: ["Python", "Pandas", "GeoJSON", "Figma"],
     keyOutcomes: [
       "Delivered a dashboard covering electrification rates, consumption trends, production mix, and renewable growth"
-    ],
-    featured: false
+    ]
   },
   {
     id: "wildfire-cnn-prediction",
@@ -289,7 +280,7 @@ export const projectsData: Project[] = [
     summary: "Co-built a convolutional neural network that classifies satellite images of Canadian regions as wildfire or no wildfire, reaching 90.5% test accuracy.",
     abstract: "Wildfires are increasing in area and severity with climate change. This study trained a CNN on labeled satellite images (wildfire and no wildfire) of Canadian regions, split 70/15/15 into training, validation, and test sets. Images were resized from 350 x 350 to 256 x 256 pixels and augmented to reduce overfitting.",
     methodologies: [
-      "Image preprocessing: resizing to 256 x 256 and augmentation (flips, rotations up to 45\u00b0, brightness, contrast, saturation, and hue changes)",
+      "Image preprocessing: resizing to 256 x 256 and augmentation (flips, rotations up to 45°, brightness, contrast, saturation, and hue changes)",
       "CNN with convolution, ReLU, max pooling, and dropout layers in PyTorch",
       "Learning-rate scheduling on validation loss",
       "Evaluation with precision, recall, F1 score, and confusion matrix"
@@ -298,8 +289,7 @@ export const projectsData: Project[] = [
     keyOutcomes: [
       "90.5% accuracy on the test images",
       "Wildfire class: 89.25% precision, 93.76% recall, 91.45% F1 score"
-    ],
-    featured: false
+    ]
   },
   {
     id: "gcms-alcoholic-beverages",
@@ -404,7 +394,6 @@ export const experienceData: ExperienceItem[] = [
     department: "Yu-Ju Chen Lab",
     location: "Taipei, Taiwan",
     period: "Jun 2026 - Sep 2026",
-    type: "Research",
     description: [
       "Extracted, digested, and purified PC9 lung adenocarcinoma proteins; isolated phosphopeptides using Ni-NTA/Fe3+ IMAC and StageTip micro-columns.",
       "Operated Thermo Scientific UltiMate 3000 UHPLC and Orbitrap Fusion Lumos Tribrid Mass Spectrometer with Xcalibur and Proteome Discoverer.",
@@ -421,7 +410,6 @@ export const experienceData: ExperienceItem[] = [
     department: "Dept. of Biochemistry & Molecular Biology (Multi-omics Lab)",
     location: "City of Manila, Philippines",
     period: "Oct 2025 - Jan 2026",
-    type: "Research",
     description: [
       "Co-wrote the GARLIC Development Program proposal to PITAHC for an anti-hypertensive and cholesterol-lowering formulation from Ilocos Pink *Allium sativum*.",
       "Contributed to the project 'Metabolomic Predictors of Preeclampsia in Filipino Pregnant Women'.",
@@ -436,7 +424,6 @@ export const experienceData: ExperienceItem[] = [
     department: "Dept. of Biochemistry & Molecular Biology (Multi-omics Lab)",
     location: "City of Manila, Philippines",
     period: "Sep 2025 - Dec 2025",
-    type: "Research",
     description: [
       "Maintained and propagated mammalian cell lines (HEK293) and lung cancer cells (GL01) under strict aseptic BSL-2 conditions.",
       "Executed ELISA protocols for immune response biomarkers and performed TRIzol-based RNA extractions with spectrophotometric validation.",
@@ -450,7 +437,6 @@ export const experienceData: ExperienceItem[] = [
     organization: "XPRT Analytical Services Corporation",
     location: "Makati City, Philippines",
     period: "Jun 2025 - Aug 2025",
-    type: "Laboratory & QC",
     description: [
       "Analyzed active pharmaceutical ingredients (APIs) in commercial formulations (tablets, injectables, creams) via Agilent HPLC in accordance with USP/NF.",
       "Conducted analytical method validation in accordance with ICH guidelines (linearity, accuracy, precision, specificity).",
@@ -465,7 +451,6 @@ export const experienceData: ExperienceItem[] = [
     department: "With the Dept. of English and Applied Linguistics & Dept. of Chemistry",
     location: "City of Manila, Philippines",
     period: "Jan 2023 - Aug 2024",
-    type: "Community & Leadership",
     description: [
       "Built a digital census serving over 1,000 residents in Barangay 675 Paco, replacing manual paper rosters with real-time analytics.",
       "Led the prototyping of eco-friendly scented candles by upcycling spent coffee grounds and husks, designing a circular economy revenue stream for a local cooperative."
@@ -479,7 +464,6 @@ export const experienceData: ExperienceItem[] = [
     department: "Meter Data Operations and Analytics",
     location: "Makati City, Philippines",
     period: "Jan 2020",
-    type: "Data Analytics",
     description: [
       "Audited large-scale smart metering time-series datasets to map regional peak/off-peak energy consumption and detect anomalies.",
       "Assisted in technical field audits, smart meter calibration, and cross-verification between physical readings and digital grid management records."
@@ -597,7 +581,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "analytical-instruments",
     title: "Analytical Instrumentation & Wet-Lab",
-    description: "Chromatography, mass spectrometry, and sterile molecular biology.",
     skills: [
       { name: "Thermo Orbitrap Fusion Lumos Tribrid MS", context: "LC-MS/MS DDA & targeted proteomics" },
       { name: "Dionex UltiMate 3000 UHPLC", context: "Nano/micro-flow chromatographic separation" },
@@ -617,7 +600,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "computational-datascience",
     title: "Data Science, Machine Learning & Code",
-    description: "Statistical modeling, deconvolution algorithms, and scientific programming.",
     skills: [
       { name: "Python (NumPy, Pandas, SciPy)", context: "Data processing & analysis" },
       { name: "Scikit-Learn (basic PyTorch)", context: "Statistical machine learning & modeling" },
@@ -631,7 +613,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "bioinformatics-molecular",
     title: "Bioinformatics & In Silico Modeling",
-    description: "Computational structural biology, mass spectrometry networks, and molecular docking.",
     skills: [
       { name: "Thermo Proteome Discoverer", context: "Sequest HT, Percolator, IMP-ptmRS" },
       { name: "Skyline", context: "Targeted MRM-HR peak review and LC method comparison" },
@@ -646,7 +627,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "scientific-communication",
     title: "Research Leadership & Soft Skills",
-    description: "Scientific grant formulation, manuscript preparation, peer review, and multidisciplinary leadership.",
     skills: [
       { name: "ACS Author Lab (IMRaD Publishing)", context: "Manuscript writing & peer review" },
       { name: "Grant Writing & Budgeting", context: "PITAHC project formulation" },

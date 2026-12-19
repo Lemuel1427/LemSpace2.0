@@ -17,7 +17,6 @@ export interface Project {
     authorship?: string;
     doi?: string;
   };
-  featured?: boolean;
 }
 
 export interface ExperienceItem {
@@ -27,7 +26,6 @@ export interface ExperienceItem {
   department?: string;
   location: string;
   period: string;
-  type: 'Research' | 'Laboratory & QC' | 'Data Analytics' | 'Community & Leadership';
   description: string[];
   skillsUsed: string[];
 }
@@ -62,7 +60,6 @@ export interface MembershipItem {
 export interface SkillCategory {
   id: string;
   title: string;
-  description: string;
   skills: {
     name: string;
     context?: string;

@@ -4,7 +4,6 @@ import { useReducedMotion } from 'motion/react';
 const CONTENT =
   'a,button,input,textarea,select,label,summary,img,svg,canvas,video,figure,table,dl,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,[role="dialog"]';
 
-/** True only for bare page background: not content, not loose text, and nothing that floats over the page. */
 const isBlank = (t: EventTarget | null) => {
   if (!(t instanceof Element) || t.closest(CONTENT)) return false;
   if (document.querySelector('[aria-modal="true"],.cv-overlay')) return false;

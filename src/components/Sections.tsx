@@ -21,6 +21,10 @@ import { Globe } from './Globe';
 import { LiprotideFormation } from './Liprotide';
 
 const wrap = 'max-w-[1320px] mx-auto px-6 md:px-10';
+const textLink = 'underline decoration-rule underline-offset-4 hover:text-accent';
+const subGap = 'mt-20 md:mt-28';
+const section = `${wrap} mt-28 md:mt-40 scroll-mt-24`;
+const subsection = `${wrap} ${subGap}`;
 
 const links = [
   { n: '01', name: 'About', href: '#about' },
@@ -170,7 +174,7 @@ export const About: React.FC = () => {
     ['Off the clock', 'Passionate violinist and a devoted consumer of desserts served below 0 °C'],
   ];
   return (
-    <section id="about" className={`${wrap} py-28 md:py-40`}>
+    <section id="about" className={`${wrap} mt-14 md:mt-20 scroll-mt-24`}>
       <SectionHead num="01" title="About" />
       <div className="grid md:grid-cols-12 gap-10 md:gap-16">
         <Reveal className="md:col-span-5">
@@ -240,7 +244,7 @@ const featured = [
     when: '2025 - present',
     where: 'De La Salle University - Manila',
     title: 'Structural and energy networks of the RIPK1 kinase domain',
-    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains did not come apart, but they reorganized their interface, and one chain shifted asymmetrically at its \u03b1C helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
+    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains did not come apart, but they reorganized their interface, and one chain shifted asymmetrically at its αC helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
     meta: 'Primary research, 1st author. Manuscripts in preparation.',
     visual: 'protein' as const,
   },
@@ -253,7 +257,7 @@ const FeaturedStep: React.FC<{ i: number; item: (typeof featured)[number]; onAct
     if (inView) onActive(i);
   }, [inView, i, onActive]);
   return (
-    <div ref={ref} className="min-h-[70vh] lg:min-h-[85vh] flex flex-col justify-center py-10">
+    <div ref={ref} className={`${subGap} first:mt-0 lg:not-first:mt-[45vh] lg:last:min-h-[85vh]`}>
       <div className="lg:hidden mb-8">
         <FeaturedVisual kind={item.visual} />
       </div>
@@ -264,7 +268,14 @@ const FeaturedStep: React.FC<{ i: number; item: (typeof featured)[number]; onAct
         </p>
         <h3 className="font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight mb-6">{item.title}</h3>
         <p className="text-base md:text-lg text-muted leading-relaxed max-w-xl">{item.body}</p>
-        <p className="mt-6 text-sm text-paper/80">{item.meta}{item.link && (<>{' '}<a href={item.link} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-4 hover:text-accent">Read the paper</a></>)}</p>
+        <p className="mt-6 text-sm text-paper/80">
+          {item.meta}{' '}
+          {item.link && (
+            <a href={item.link} target="_blank" rel="noreferrer" className={textLink}>
+              Read the paper
+            </a>
+          )}
+        </p>
       </Reveal>
     </div>
   );
@@ -309,7 +320,7 @@ export const Featured: React.FC = () => {
   const [active, setActive] = useState(0);
   const onActive = React.useCallback((i: number) => setActive(i), []);
   return (
-    <section id="research" className={`${wrap} pt-10 md:pt-20`}>
+    <section id="research" className={section}>
       <SectionHead num="02" title="Selected research" />
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-6">
@@ -388,30 +399,41 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
               {project.publicationInfo?.journal && (
                 <p className="mt-1 text-sm">
                   <span className="text-faint">Publication: </span>
-                  {project.publicationInfo.doi ? <a href={project.publicationInfo.doi} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-4 hover:text-accent">{project.publicationInfo.journal}</a> : project.publicationInfo.journal} ({project.publicationInfo.publisher}), {project.publicationInfo.authorship}
+                  {project.publicationInfo.doi ? (
+                    <a href={project.publicationInfo.doi} target="_blank" rel="noreferrer" className={textLink}>
+                      {project.publicationInfo.journal}
+                    </a>
+                  ) : (
+                    project.publicationInfo.journal
+                  )}{' '}
+                  ({project.publicationInfo.publisher}), {project.publicationInfo.authorship}
                 </p>
               )}
               <p className="mt-8 text-lg leading-relaxed text-paper/90"><Rich text={project.abstract} /></p>
-              {project.methodologies.length > 0 && (<>
-              <h4 className="mt-10 mb-3 text-sm text-faint">Methods</h4>
-              <ul className="space-y-2 text-sm text-muted leading-relaxed">
-                {project.methodologies.map((m) => (
-                  <li key={m} className="pl-4 relative before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-px before:bg-accent">
-                    <Rich text={m} />
-                  </li>
-                ))}
-              </ul>
-              </>)}
-              {project.keyOutcomes.length > 0 && (<>
-              <h4 className="mt-8 mb-3 text-sm text-faint">Outcomes</h4>
-              <ul className="space-y-2 text-sm leading-relaxed">
-                {project.keyOutcomes.map((m) => (
-                  <li key={m} className="pl-4 relative before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-px before:bg-paper">
-                    <Rich text={m} />
-                  </li>
-                ))}
-              </ul>
-              </>)}
+              {project.methodologies.length > 0 && (
+                <>
+                  <h4 className="mt-10 mb-3 text-sm text-faint">Methods</h4>
+                  <ul className="space-y-2 text-sm text-muted leading-relaxed">
+                    {project.methodologies.map((m) => (
+                      <li key={m} className="pl-4 relative before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-px before:bg-accent">
+                        <Rich text={m} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {project.keyOutcomes.length > 0 && (
+                <>
+                  <h4 className="mt-8 mb-3 text-sm text-faint">Outcomes</h4>
+                  <ul className="space-y-2 text-sm leading-relaxed">
+                    {project.keyOutcomes.map((m) => (
+                      <li key={m} className="pl-4 relative before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-px before:bg-paper">
+                        <Rich text={m} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               {project.tools.length > 0 && (
                 <p className="mt-8 text-sm text-muted">
                   <span className="text-faint">Tools: </span>
@@ -467,15 +489,15 @@ export const ResearchIndex: React.FC = () => {
       >
         {label}
         <span aria-hidden className={`text-accent transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`}>
-          {on && !sort.asc ? '\u2191' : '\u2193'}
+          {on && !sort.asc ? '↑' : '↓'}
         </span>
       </button>
     );
   };
   return (
-    <section className={`${wrap} py-24 md:py-32`}>
+    <section className={subsection}>
       <Reveal>
-        <div className="flex items-baseline justify-between mb-6">
+        <div className="flex items-baseline justify-between mb-8">
           <h3 className="font-serif text-3xl md:text-4xl">All projects</h3>
           <span className="text-sm text-faint tabular-nums">{projectsData.length} entries</span>
         </div>
@@ -526,7 +548,7 @@ const stops = [
 
 export const Journey: React.FC = () => {
   return (
-    <section className={`${wrap} py-20 md:py-28`}>
+    <section className={subsection}>
       <div className="grid lg:grid-cols-12 gap-10 items-center">
         <Reveal className="lg:col-span-4">
           <h3 className="font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight">Manila, and outward.</h3>
@@ -551,7 +573,7 @@ export const Journey: React.FC = () => {
 };
 
 export const Experience: React.FC = () => (
-  <section id="experience" className={`${wrap} py-28 md:py-40`}>
+  <section id="experience" className={section}>
     <SectionHead num="03" title="Experience" />
     <div className="border-t border-rule">
       {experienceData.map((e) => (
@@ -592,7 +614,7 @@ export const Experience: React.FC = () => (
 );
 
 export const Education: React.FC = () => (
-  <section id="education" className={`${wrap} py-28 md:py-40`}>
+  <section id="education" className={section}>
     <SectionHead num="04" title="Education & training" />
     <div className="grid md:grid-cols-2 gap-px bg-rule border border-rule">
       {educationData.map((ed) => (
@@ -612,7 +634,7 @@ export const Education: React.FC = () => (
         </Reveal>
       ))}
     </div>
-    <div className="mt-20">
+    <div className={subGap}>
       <Reveal>
         <h3 className="font-serif text-3xl md:text-4xl mb-8">Training</h3>
       </Reveal>
@@ -640,17 +662,17 @@ export const Education: React.FC = () => (
 export const Honors: React.FC = () => {
   const certs = certificationsData.filter((c) => c.category !== 'Licensure');
   return (
-    <section id="honors" className={`${wrap} py-28 md:py-40`}>
+    <section id="honors" className={section}>
       <SectionHead num="05" title="Honors & certificates" />
       <Reveal>
-        <div className="mb-20 grid md:grid-cols-12 gap-6 items-baseline border-b border-rule pb-10">
+        <div className="grid md:grid-cols-12 gap-6 items-baseline border-b border-rule pb-10">
           <span className="md:col-span-3 text-sm text-faint">Oct 2025</span>
           <p className="md:col-span-9 font-serif text-3xl md:text-5xl leading-tight">
             Registered Chemist <span className="text-muted">(RCh)</span>, Professional Regulation Commission, Philippines.
           </p>
         </div>
       </Reveal>
-      <div className="grid lg:grid-cols-2 gap-16">
+      <div className={`${subGap} grid lg:grid-cols-2 gap-x-16 gap-y-20 md:gap-y-28`}>
         <div>
           <h3 className="text-sm text-faint mb-4">Awards</h3>
           <ul className="border-t border-rule">
@@ -690,9 +712,9 @@ export const Honors: React.FC = () => {
 };
 
 export const Skills: React.FC = () => (
-  <section className={`${wrap} pb-28 md:pb-40`}>
+  <section className={subsection}>
     <Reveal>
-      <h3 className="font-serif text-3xl md:text-4xl mb-10">Toolkit</h3>
+      <h3 className="font-serif text-3xl md:text-4xl mb-8">Toolkit</h3>
     </Reveal>
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
       {skillCategories.map((cat, i) => (
@@ -720,7 +742,7 @@ export const Contact: React.FC = () => {
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <section id="contact" className={`${wrap} py-28 md:py-40`}>
+    <section id="contact" className={section}>
       <SectionHead num="06" title="Contact" />
       <div className="grid lg:grid-cols-12 gap-12 items-center">
         <Reveal className="lg:col-span-8">
@@ -756,7 +778,7 @@ export const Contact: React.FC = () => {
           </figure>
         </Reveal>
       </div>
-      <div className="mt-24">
+      <div className={subGap}>
         <h3 className="text-sm text-faint mb-4">Memberships</h3>
         <ul className="grid md:grid-cols-2 gap-x-16 border-t border-rule">
           {membershipsData.map((m) => (
@@ -770,15 +792,15 @@ export const Contact: React.FC = () => {
           ))}
         </ul>
       </div>
-      <div className="mt-20 -mb-10 flex justify-center">
-        <LogoMark className="w-64 h-64 md:w-[350px] md:h-[350px]" />
+      <div className={`${subGap} flex justify-center`}>
+        <LogoMark className="w-64 h-64 -mt-5 -mb-14 md:w-[350px] md:h-[350px] md:-mt-6 md:-mb-20" />
       </div>
     </section>
   );
 };
 
 export const Footer: React.FC = () => (
-  <footer className={`${wrap} py-10 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-sm text-faint`}>
+  <footer className={`${subsection} py-10 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-sm text-faint`}>
     <span>&copy; {new Date().getFullYear()} Lemuel Angelo Rayel</span>
     <a href="#top" className="inline-flex items-center gap-2 hover:text-paper transition-colors">
       Back to top <ArrowUp className="w-4 h-4" />

@@ -13,8 +13,8 @@ const DATA: { name: string; native: Share; bound: Share }[] = [
   { name: 'Soybean globulin', native: { sheet: 28.87, helix: 11.5 }, bound: { sheet: 38.35, helix: 7.49 } },
 ];
 const ROWS = [
-  { key: 'sheet', label: '\u03b2-sheet', fill: 'bg-paper' },
-  { key: 'helix', label: '\u03b1-helix', fill: 'bg-accent' },
+  { key: 'sheet', label: 'β-sheet', fill: 'bg-paper' },
+  { key: 'helix', label: 'α-helix', fill: 'bg-accent' },
 ] as const;
 
 const PAPER = [235, 232, 226];
