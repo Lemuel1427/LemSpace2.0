@@ -278,7 +278,7 @@ const FeaturedVisual: React.FC<{ kind: 'liprotide' | 'network' | 'protein' }> = 
           <LiprotideFormation />
         </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 3.</span> How liprotides are thought to form: oleic acid (blue) gathers into a core and protein surrounds it. I did not test this assembly directly. The protein drawn is a grass pea seed albumin (PDB 3LP9), standing in for the bean proteins. Bars show my FTIR estimates, where a full track is 100% of the protein's structure; the thin mark is the native protein.
+          <span className="text-muted">Fig. 3.</span> Changes to the secondary structures during liprotide formation. We did not test how they assemble; the formation above is just a literature-backed guess. The protein drawn is a grass pea seed albumin (PDB 3LP9), standing in for the bean proteins.
         </figcaption>
       </figure>
     );

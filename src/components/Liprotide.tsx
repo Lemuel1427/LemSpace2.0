@@ -65,7 +65,7 @@ const OLEATES = Array.from({ length: COUNT }, (_, i) => {
   const bend = unit(cross(out, [noise(i), noise(i + 60), noise(i + 120)]));
   const axis = unit([noise(i + 200), noise(i + 260), noise(i + 320)]);
   const kink = unit(cross(axis, [noise(i + 20), 1, noise(i + 90)]));
-  const at: V3 = [noise(i + 400) * 98, noise(i + 460) * 56, noise(i + 520) * 45];
+  const at: V3 = [noise(i + 400) * 98, noise(i + 460) * 46, noise(i + 520) * 45];
   const chain = [0, 1, 2, 3, 4];
   return {
     phase: i * 0.7,
@@ -88,6 +88,8 @@ type Piece = { z: number; a: V3; b?: V3; color: number[] };
 export const LiprotideFormation: React.FC = () => {
   const ref = useRef<HTMLCanvasElement>(null);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
+  const before = useRef<HTMLSpanElement>(null);
+  const after = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let trace: Trace = { kind: '', pts: [] };
@@ -111,6 +113,9 @@ export const LiprotideFormation: React.FC = () => {
           if (bar) bar.style.transform = `scaleX(${(native[key] + (bound[key] - native[key]) * change) / 100})`;
         }),
       );
+
+      if (before.current) before.current.style.opacity = String(clamp(1 - formed * 2.5) * seen);
+      if (after.current) after.current.style.opacity = String(clamp(formed * 2.5 - 1.5) * seen);
 
       const yaw = turn ? clock * 0.00012 : 0.4;
       const cy = Math.cos(yaw * formed);
@@ -202,6 +207,10 @@ export const LiprotideFormation: React.FC = () => {
           aria-label="Schematic of the hypothesized liprotide assembly: oleic acid gathers into a core and albumin molecules surround it"
         />
       </div>
+      <p className="relative mb-3 text-muted">
+        <span ref={before}>Native proteins and oleic acid (blue)</span>
+        <span ref={after} className="absolute left-0 top-0 opacity-0">Liprotide</span>
+      </p>
       <div className="grid grid-cols-2 gap-x-6 gap-y-4 pt-4 border-t border-rule">
         {DATA.map(({ name, native }, i) => (
           <div key={name}>
