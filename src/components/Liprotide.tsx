@@ -117,9 +117,10 @@ export const LiprotideFormation: React.FC = () => {
       if (before.current) before.current.style.opacity = String(clamp(1 - formed * 2.5) * seen);
       if (after.current) after.current.style.opacity = String(clamp(formed * 2.5 - 1.5) * seen);
 
-      const yaw = turn ? clock * 0.00012 : 0.4;
-      const cy = Math.cos(yaw * formed);
-      const sy = Math.sin(yaw * formed);
+      const spun = Math.max(0, t - WAIT - FORM * 0.4);
+      const yaw = turn ? (0.00008 * spun * spun) / (spun + 900) : 0.4;
+      const cy = Math.cos(yaw);
+      const sy = Math.sin(yaw);
       const wide = Math.min(w / 222, h / 124);
       const close = Math.min(w / 124, h / 124);
       const scale = wide + (close - wide) * formed;
@@ -150,8 +151,8 @@ export const LiprotideFormation: React.FC = () => {
         const g = smooth((f - 0.34 - c * 0.05) / 0.5);
         const at = lerp(free, [out[0] * DOCK, out[1] * DOCK, out[2] * DOCK], g);
         const loose = 1 - g;
-        const cs = Math.cos(loose * (spin + s * 0.16));
-        const sn = Math.sin(loose * (spin + s * 0.16));
+        const cs = Math.cos(loose * (spin + t * 0.0001));
+        const sn = Math.sin(loose * (spin + t * 0.0001));
         const ct = Math.cos(loose * tip);
         const st = Math.sin(loose * tip);
         const pts = trace.pts.map(([x, y, z]) => {
