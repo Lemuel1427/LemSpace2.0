@@ -42,7 +42,7 @@ export const Globe: React.FC<{ stops: Stop[]; className?: string; label: string 
     const home = onSphere(MANILA.lon, MANILA.lat);
     const routes = stops.map((s) => ({ ...s, at: onSphere(s.lon, s.lat), path: arcTo(onSphere(s.lon, s.lat)) }));
 
-    const fig = runFigure(ref.current!, { home: true, lean: [0.12, 0.08], maxPitch: 0.9 }, ({ ctx, w, h, now, turn }) => {
+    const fig = runFigure(ref.current!, { release: 'home', lean: [0.12, 0.08], maxPitch: 0.9 }, ({ ctx, w, h, now, turn }) => {
       if (!start) start = now;
       const s = turn ? (now - start) / 1000 : Infinity;
       const yaw = turn ? turn.yaw + 0.16 * Math.sin(s * 0.3) : 0;

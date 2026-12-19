@@ -77,7 +77,7 @@ export const LogoMark: React.FC<{ className?: string }> = ({ className }) => {
 
   useEffect(() => {
     let start = 0;
-    const fig = runFigure(ref.current!, { home: true, lean: [0.2, 0.12], maxPitch: 0.8 }, ({ ctx, w, now, turn }) => {
+    const fig = runFigure(ref.current!, { release: 'home', drag: false, lean: [0.2, 0.12] }, ({ ctx, w, now, turn }) => {
       if (!start) start = now;
       const s = turn ? (now - start) / 1000 : Infinity;
       const yaw = turn ? turn.yaw + 0.07 * Math.sin(s * 0.5) : 0;

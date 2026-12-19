@@ -286,14 +286,14 @@ const FeaturedVisual: React.FC<{ kind: 'photo' | 'network' | 'protein' }> = ({ k
           <RewiringRing />
         </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one group; width follows its strength.
+          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one group; width (and height in 3D) follows its strength.
         </figcaption>
       </figure>
     );
   return (
     <figure>
       <div className="aspect-[4/5] bg-ink-2 border border-rule">
-        <ProteinCanvas className="w-full h-full" drawInMs={1800} />
+        <ProteinCanvas className="w-full h-full" drawInMs={1800} draggable={false} />
       </div>
       <figcaption className="mt-3 text-xs text-faint">
         <span className="text-muted">Fig. 5.</span> RIPK1 kinase domain dimer, PDB 6RLN.

@@ -4,14 +4,14 @@ import { attachTurn } from '../lib/turn';
 type Segment = { chain: string; pts: [number, number, number][] };
 
 /** C-alpha trace of the RIPK1 kinase domain dimer (PDB 6RLN); data in public/data/ripk1_6rln_ca.json. */
-export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> = ({ className, drawInMs = 2600 }) => {
+export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number; draggable?: boolean }> = ({ className, drawInMs = 2600, draggable = true }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext('2d')!;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const turn = reduce ? null : attachTurn(canvas, { home: false, maxPitch: 1.1 });
+    const turn = reduce || !draggable ? null : attachTurn(canvas, { release: 'coast', maxPitch: 1.1 });
     let segs: Segment[] = [];
     let raf = 0;
     let visible = true;
@@ -115,7 +115,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> 
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
     };
-  }, [drawInMs]);
+  }, [drawInMs, draggable]);
 
   return <canvas ref={canvasRef} className={className} aria-label="Rotating C-alpha trace of the RIPK1 kinase domain dimer" role="img" />;
 };

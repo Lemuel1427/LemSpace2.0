@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
+import { runFigure } from '../lib/turn';
 
 /**
  * Top rewired protein pairs between chromosomally unstable and stable lung
@@ -81,9 +82,81 @@ const Legend: React.FC<{ state: number }> = ({ state }) => (
   </div>
 );
 
+type Node = { name: string; ang: number };
+
+const Ring3D: React.FC<{ nodes: Node[]; mix: React.RefObject<number> }> = ({ nodes, mix }) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const R = 170;
+    const at = Object.fromEntries(nodes.map((n) => [n.name, [R * Math.cos(n.ang), R * Math.sin(n.ang)]]));
+    let start = 0;
+    const fig = runFigure(ref.current!, { release: 'stay', maxPitch: 0.6 }, ({ ctx, w, now, turn }) => {
+      if (!start) start = now;
+      // Opens from the flat view, then holds still until dragged.
+      const open = turn ? ease(Math.min(1, (now - start) / 900)) : 1;
+      const k = w / 500;
+      const a = -(turn?.yaw ?? 0);
+      const b = open * (0.68 - (turn?.pitch ?? 0));
+      const project = (x: number, y: number, z: number) => {
+        const x1 = x * Math.cos(a) - y * Math.sin(a);
+        const y1 = x * Math.sin(a) + y * Math.cos(a);
+        const d = y1 * Math.sin(b) + z * Math.cos(b);
+        const s = 700 / (700 - d);
+        return [(250 + x1 * s) * k, (250 + open * 20 + (y1 * Math.cos(b) - z * Math.sin(b)) * s) * k, d] as const;
+      };
+      const trace = (n: number, point: (t: number) => readonly [number, number, number]) => {
+        ctx.beginPath();
+        for (let i = 0; i <= n; i++) {
+          const q = project(...point(i / n));
+          if (i) ctx.lineTo(q[0], q[1]);
+          else ctx.moveTo(q[0], q[1]);
+        }
+        ctx.stroke();
+      };
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#2b2b2e';
+      trace(72, (t) => [R * Math.cos(t * Math.PI * 2), R * Math.sin(t * Math.PI * 2), 0]);
+      for (const p of PAIRS) {
+        const r = p.stable + (p.unstable - p.stable) * mix.current;
+        const [ax, ay] = at[p.a];
+        const [bx, by] = at[p.b];
+        const lift = open * Math.abs(r) * 260;
+        ctx.strokeStyle = rgb(r >= 0 ? POS : NEG, Math.min(1, 0.15 + Math.abs(r) * 1.6));
+        ctx.lineWidth = (0.4 + Math.abs(r) * 4.2) * k;
+        trace(24, (t) => {
+          const u = 1 - t;
+          const m = (2 * u * t) / 8;
+          return [u * u * ax + m * (ax + bx) + t * t * bx, u * u * ay + m * (ay + by) + t * t * by, 4 * u * t * lift];
+        });
+      }
+      ctx.font = `${Math.max(8, 10 * k)}px "Inter Tight", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const n of nodes) {
+        const [x, y] = at[n.name];
+        const q = project(x, y, 0);
+        const t = project(x * 1.14, y * 1.14, 0);
+        ctx.fillStyle = '#ebe8e2';
+        ctx.beginPath();
+        ctx.arc(q[0], q[1], 2.4 * k, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.75 + (0.25 * q[2]) / R;
+        ctx.fillStyle = '#8c8982';
+        ctx.fillText(n.name, t[0], t[1]);
+        ctx.globalAlpha = 1;
+      }
+    });
+    return fig.stop;
+  }, [nodes, mix]);
+  return <canvas ref={ref} className="block w-full aspect-square" role="img" aria-label="3D ring network of the top rewired protein pairs; taller arcs are stronger correlations" />;
+};
+
 export const RewiringRing: React.FC<{ className?: string }> = ({ className }) => {
   const wrap = useRef<HTMLDivElement>(null);
   const paths = useRef<(SVGPathElement | null)[]>([]);
+  const mix = useRef(0);
+  const [view, setView] = useState<'Flat' | '3D'>('Flat');
   const R = 190;
   const C = 250;
   const { nodes, edges } = useMemo(() => {
@@ -106,6 +179,7 @@ export const RewiringRing: React.FC<{ className?: string }> = ({ className }) =>
   }, []);
 
   const paint = (p: number) => {
+    mix.current = p;
     edges.forEach((e, i) => {
       const el = paths.current[i];
       if (!el) return;
@@ -115,11 +189,23 @@ export const RewiringRing: React.FC<{ className?: string }> = ({ className }) =>
     });
   };
   const state = useToggle(wrap, paint);
-  useEffect(() => paint(0), []);
+  useEffect(() => paint(mix.current), [view]);
 
   return (
     <div ref={wrap} className={className}>
-      <svg viewBox="0 0 500 500" className="w-full" role="img" aria-label="Ring network of the top rewired protein pairs; edges change sign between stable and unstable tumors">
+      <div role="group" aria-label="Network view" className="flex justify-end gap-4 px-2 text-xs">
+        {(['Flat', '3D'] as const).map((v) => (
+          <button
+            key={v}
+            onClick={() => setView(v)}
+            aria-pressed={view === v}
+            className={`py-1 border-b cursor-pointer transition-colors ${view === v ? 'text-paper border-accent' : 'text-faint border-transparent hover:text-paper'}`}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+      {view === '3D' ? <Ring3D nodes={nodes} mix={mix} /> : <svg viewBox="0 0 500 500" className="w-full" role="img" aria-label="Ring network of the top rewired protein pairs; edges change sign between stable and unstable tumors">
         <circle cx={C} cy={C} r={R} fill="none" stroke="#1f1f22" />
         {edges.map((e, i) => (
           <path key={i} ref={(el) => (paths.current[i] = el)} d={e.d} fill="none" strokeLinecap="round" />
@@ -145,7 +231,7 @@ export const RewiringRing: React.FC<{ className?: string }> = ({ className }) =>
             </g>
           );
         })}
-      </svg>
+      </svg>}
       <div className="mt-4 px-2"><Legend state={state} /></div>
     </div>
   );
