@@ -4,7 +4,7 @@ export const personalInfo = {
   name: "Lemuel Angelo Rayel",
   fullBio: `I am a Registered Chemist and a Data Science graduate student from the Philippines, drawn to the place where experimental and computational biochemistry meet data science.
 
-I started at the bench, where I could develop concrete solutions for real-world problems. But inside, I still wondered about the deeper known unknowns such as why proteins and small molecules interact the way they do, and what chemistry drives the effects we see. Soon, I got just as curious about the unknown unknowns, the patterns hiding in all the molecular data we collect. I don't want to pick one, though.`,
+I loved the bench, where I could wield chemical principles to develop concrete solutions for clinical problems. But inside, I still wondered about the deeper known unknowns, such as why proteins and small molecules interact the way they do, and what chemistry drives the effects we see. Soon, I got just as curious about the unknown unknowns, the patterns hiding in all the molecular data we collect. So, I pursued...and didn't pick one.`,
   email: "lemuel.rayel@gmail.com",
   location: "San Pedro, Laguna & Manila, Philippines",
   linkedIn: "https://www.linkedin.com/in/lemuel-angelo-rayel"

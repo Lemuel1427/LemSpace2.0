@@ -771,10 +771,10 @@ export const Contact: React.FC = () => {
           <figure>
             <div className="relative [-webkit-tap-highlight-color:transparent]" onClick={() => setOffDuty((o) => !o)}>
               <img
-                src={`${import.meta.env.BASE_URL}img/lab-physiology.jpg?v=2`}
+                src={`${import.meta.env.BASE_URL}img/lab-physiology.jpg?v=3`}
                 alt="Lemuel working at a laboratory computer"
                 loading="lazy"
-                className="w-full aspect-[4/5] object-cover"
+                className="w-full aspect-[4/5] object-cover grayscale-[35%]"
               />
               <img
                 src={`${import.meta.env.BASE_URL}img/violin.jpg?v=3`}
