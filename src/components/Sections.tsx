@@ -286,7 +286,7 @@ const FeaturedVisual: React.FC<{ kind: 'photo' | 'network' | 'protein' }> = ({ k
           <RewiringRing />
         </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one group; width (and height in 3D) follows its strength.
+          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one group; width follows its strength. In 3D, positive pairs arc up and negative pairs arc down.
         </figcaption>
       </figure>
     );
