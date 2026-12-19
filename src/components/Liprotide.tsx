@@ -198,13 +198,13 @@ export const LiprotideFormation: React.FC = () => {
 
   return (
     <div className="h-full flex flex-col text-xs">
-      <p className="text-accent">Hypothesized assembly</p>
+      <p className="text-accent">Hypothetical schematic</p>
       <div className="relative flex-1 min-h-0 my-3">
         <canvas
           ref={ref}
           className="absolute inset-0 w-full h-full"
           role="img"
-          aria-label="Schematic of the hypothesized liprotide assembly: oleic acid gathers into a core and albumin molecules surround it"
+          aria-label="Schematic of a hypothetical liprotide assembly: oleic acid gathers into a core and albumin molecules surround it"
         />
       </div>
       <p className="relative mb-3 text-muted">
