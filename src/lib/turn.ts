@@ -1,4 +1,13 @@
-export type Turn = { yaw: number; pitch: number; step: (dt: number) => void; detach: () => void };
+export type Turn = {
+  yaw: number;
+  pitch: number;
+  step: (dt: number) => void;
+  setDrag: (on: boolean) => void;
+  /** Takes whole turns out of the yaw, so easing it to zero goes the short way round. */
+  unwind: () => void;
+  reset: () => void;
+  detach: () => void;
+};
 
 type Options = {
   /** On release: spring back to the resting view, coast to a stop, or stay exactly where it was left. */
@@ -29,13 +38,19 @@ export const attachTurn = (el: HTMLElement, { release, drag = true, lean = [0, 0
   let moved = 0;
 
   // Sideways swipes turn the figure; vertical ones still scroll the page.
-  if (drag) {
-    el.style.touchAction = 'pan-y';
-    el.style.cursor = 'grab';
-  }
+  const setDrag = (on: boolean) => {
+    drag = on;
+    active = null;
+    el.style.touchAction = on ? 'pan-y' : '';
+    el.style.cursor = on ? 'grab' : '';
+  };
+  const unwind = () => {
+    yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+  };
+  setDrag(drag);
 
   const down = (e: PointerEvent) => {
-    if (active !== null || e.button !== 0) return;
+    if (!drag || active !== null || e.button !== 0) return;
     active = e.pointerId;
     el.setPointerCapture(e.pointerId);
     el.style.cursor = 'grabbing';
@@ -64,7 +79,7 @@ export const attachTurn = (el: HTMLElement, { release, drag = true, lean = [0, 0
     active = null;
     el.style.cursor = 'grab';
     if (e.timeStamp - at > 80) vYaw = 0;
-    if (release === 'home') yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+    if (release === 'home') unwind();
   };
   const click = (e: MouseEvent) => {
     if (moved > 5) e.stopPropagation();
@@ -75,7 +90,7 @@ export const attachTurn = (el: HTMLElement, { release, drag = true, lean = [0, 0
     toY = (e.clientY / window.innerHeight - 0.5) * 2;
   };
 
-  if (drag) el.addEventListener('pointerdown', down);
+  el.addEventListener('pointerdown', down);
   el.addEventListener('pointermove', move);
   el.addEventListener('pointerup', up);
   el.addEventListener('pointercancel', up);
@@ -100,6 +115,11 @@ export const attachTurn = (el: HTMLElement, { release, drag = true, lean = [0, 0
       vPitch += (-STIFFNESS * pitch - DAMPING * vPitch) * dt;
       yaw += vYaw * dt;
       pitch += vPitch * dt;
+    },
+    setDrag,
+    unwind,
+    reset() {
+      yaw = pitch = vYaw = vPitch = 0;
     },
     detach() {
       el.removeEventListener('pointerdown', down);

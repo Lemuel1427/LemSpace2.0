@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
 import { runFigure } from '../lib/turn';
 
@@ -82,28 +82,59 @@ const Legend: React.FC<{ state: number }> = ({ state }) => (
   </div>
 );
 
-type Node = { name: string; ang: number };
+// Chosen so each chord spans roughly a third of the ring.
+const ORDER = ['WDR1', 'GNPDA2', 'MLPH', 'MAGI1', 'CYBRD1', 'RFC4', 'CST3', 'GGCT', 'TUBB', 'LILRB4', 'NID1', 'LAMC1', 'IFIT5', 'LILRB1', 'BCAT1', 'CPM', 'PAPLN', 'ANP32B', 'PSMD5', 'TRPC6', 'PARVG', 'OTULIN', 'PDXDC1', 'IST1', 'MUC5AC', 'RFC3', 'ICAM1', 'RPL35', 'TRIM29', 'RAPGEF1', 'DSTN', 'KLC4'];
+const NODES = ORDER.map((name, i) => {
+  const ang = -Math.PI / 2 + (i / ORDER.length) * Math.PI * 2;
+  return { name, x: Math.cos(ang), y: Math.sin(ang), slant: Math.cos(ang) >= -1e-9 ? ang : ang - Math.PI };
+});
+const AT = Object.fromEntries(NODES.map((n) => [n.name, n]));
+const MORPH = 1100;
+const VIEW_ANGLE = 1.16;
 
-const Ring3D: React.FC<{ nodes: Node[]; mix: React.RefObject<number> }> = ({ nodes, mix }) => {
+type View = 'Flat' | '3D';
+
+/** One drawing for both views: `open` runs from 0 (flat ring) to 1 (positive pairs arc up, negative pairs arc down). */
+const Ring: React.FC<{ view: View; mix: React.RefObject<number> }> = ({ view, mix }) => {
   const ref = useRef<HTMLCanvasElement>(null);
+  const target = useRef(view);
+  const figure = useRef<ReturnType<typeof runFigure> | null>(null);
+
   useEffect(() => {
-    const R = 170;
-    const at = Object.fromEntries(nodes.map((n) => [n.name, [R * Math.cos(n.ang), R * Math.sin(n.ang)]]));
-    let start = 0;
-    const fig = runFigure(ref.current!, { release: 'stay', maxPitch: 0.6 }, ({ ctx, w, now, turn }) => {
-      if (!start) start = now;
-      // Opens from the flat view, then holds still until dragged.
-      const open = turn ? ease(Math.min(1, (now - start) / 900)) : 1;
+    let progress = target.current === '3D' ? 1 : 0;
+    let last = 0;
+    let seen: View = 'Flat';
+    const fig = runFigure(ref.current!, { release: 'stay', drag: false, maxPitch: 0.6 }, ({ ctx, w, now, turn }) => {
+      const want = target.current;
+      if (turn) {
+        const dt = Math.min(now - last, 40) / MORPH;
+        last = now;
+        progress = Math.max(0, Math.min(1, progress + (want === '3D' ? dt : -dt)));
+        if (want !== seen) {
+          seen = want;
+          turn.setDrag(want === '3D');
+          turn.unwind();
+        }
+        if (progress === 0) turn.reset();
+      } else progress = want === '3D' ? 1 : 0;
+
+      const open = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
       const k = w / 500;
-      const a = -(turn?.yaw ?? 0);
-      const b = open * (0.68 - (turn?.pitch ?? 0));
+      const R = 190 - 25 * open;
+      const a = -(turn?.yaw ?? 0) * open;
+      const b = (VIEW_ANGLE - (turn?.pitch ?? 0)) * open;
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      const cb = Math.cos(b);
+      const sb = Math.sin(b);
       const project = (x: number, y: number, z: number) => {
-        const x1 = x * Math.cos(a) - y * Math.sin(a);
-        const y1 = x * Math.sin(a) + y * Math.cos(a);
-        const d = y1 * Math.sin(b) + z * Math.cos(b);
-        const s = 700 / (700 - d);
-        return [(250 + x1 * s) * k, (250 + open * 20 + (y1 * Math.cos(b) - z * Math.sin(b)) * s) * k, d] as const;
+        const x1 = x * ca - y * sa;
+        const y1 = x * sa + y * ca;
+        const d = y1 * sb + z * cb;
+        const s = 800 / (800 - d * open);
+        return [(250 + x1 * s) * k, (250 + (y1 * cb - z * sb) * s) * k, d] as const;
       };
+      const fade = (d: number) => 1 - open * 0.6 * Math.max(0, Math.min(1, 0.5 - d / (2 * R)));
       const trace = (n: number, point: (t: number) => readonly [number, number, number]) => {
         ctx.beginPath();
         for (let i = 0; i <= n; i++) {
@@ -113,83 +144,77 @@ const Ring3D: React.FC<{ nodes: Node[]; mix: React.RefObject<number> }> = ({ nod
         }
         ctx.stroke();
       };
+
       ctx.lineCap = 'round';
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = '#2b2b2e';
-      trace(72, (t) => [R * Math.cos(t * Math.PI * 2), R * Math.sin(t * Math.PI * 2), 0]);
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = k;
+      ctx.strokeStyle = open > 0.5 ? '#2b2b2e' : '#1f1f22';
+      trace(96, (t) => [R * Math.cos(t * Math.PI * 2), R * Math.sin(t * Math.PI * 2), 0]);
+
       for (const p of PAIRS) {
         const r = p.stable + (p.unstable - p.stable) * mix.current;
-        const [ax, ay] = at[p.a];
-        const [bx, by] = at[p.b];
-        const lift = open * Math.abs(r) * 260;
-        ctx.strokeStyle = rgb(r >= 0 ? POS : NEG, Math.min(1, 0.15 + Math.abs(r) * 1.6));
-        ctx.lineWidth = (0.4 + Math.abs(r) * 4.2) * k;
-        trace(24, (t) => {
+        const A = AT[p.a];
+        const B = AT[p.b];
+        const lift = open * r * 340;
+        const point = (t: number) => {
           const u = 1 - t;
           const m = (2 * u * t) / 8;
-          return [u * u * ax + m * (ax + bx) + t * t * bx, u * u * ay + m * (ay + by) + t * t * by, 4 * u * t * lift];
-        });
+          return [R * (u * u * A.x + m * (A.x + B.x) + t * t * B.x), R * (u * u * A.y + m * (A.y + B.y) + t * t * B.y), 4 * u * t * lift] as const;
+        };
+        ctx.strokeStyle = rgb(r >= 0 ? POS : NEG, Math.min(1, 0.15 + Math.abs(r) * 1.6) * fade(project(...point(0.5))[2]));
+        ctx.lineWidth = (0.4 + Math.abs(r) * 4.2) * k;
+        trace(32, point);
       }
-      ctx.font = `${Math.max(8, 10 * k)}px "Inter Tight", sans-serif`;
+
+      ctx.font = `${Math.max(9 * k, open * 8, (9 + open) * k)}px "Inter Tight", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      for (const n of nodes) {
-        const [x, y] = at[n.name];
-        const q = project(x, y, 0);
-        const t = project(x * 1.14, y * 1.14, 0);
+      for (const n of NODES) {
+        const q = project(n.x * R, n.y * R, 0);
+        const alpha = fade(q[2]);
+        ctx.globalAlpha = alpha;
         ctx.fillStyle = '#ebe8e2';
         ctx.beginPath();
-        ctx.arc(q[0], q[1], 2.4 * k, 0, Math.PI * 2);
+        ctx.arc(q[0], q[1], 2.6 * k, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 0.75 + (0.25 * q[2]) / R;
+        const half = ctx.measureText(n.name).width / 2 / k;
+        const reach = R + (9 + half) * (1 - open) + 24 * open;
+        const t = project(n.x * reach, n.y * reach, 0);
+        ctx.save();
+        ctx.translate(t[0], t[1]);
+        ctx.rotate(n.slant * (1 - open));
         ctx.fillStyle = '#8c8982';
-        ctx.fillText(n.name, t[0], t[1]);
+        ctx.fillText(n.name, 0, 0);
+        ctx.restore();
         ctx.globalAlpha = 1;
       }
     });
+    figure.current = fig;
     return fig.stop;
-  }, [nodes, mix]);
-  return <canvas ref={ref} className="block w-full aspect-square" role="img" aria-label="3D ring network of the top rewired protein pairs; taller arcs are stronger correlations" />;
+  }, [mix]);
+
+  useEffect(() => {
+    target.current = view;
+    figure.current?.still();
+  }, [view]);
+
+  return (
+    <canvas
+      ref={ref}
+      className="block w-full aspect-square"
+      role="img"
+      aria-label="Ring network of the top rewired protein pairs; edges change sign between stable and unstable tumors"
+    />
+  );
 };
 
 export const RewiringRing: React.FC<{ className?: string }> = ({ className }) => {
   const wrap = useRef<HTMLDivElement>(null);
-  const paths = useRef<(SVGPathElement | null)[]>([]);
   const mix = useRef(0);
-  const [view, setView] = useState<'Flat' | '3D'>('Flat');
-  const R = 190;
-  const C = 250;
-  const { nodes, edges } = useMemo(() => {
-    // Order chosen so each chord spans roughly a third of the ring.
-    const order = ['WDR1', 'GNPDA2', 'MLPH', 'MAGI1', 'CYBRD1', 'RFC4', 'CST3', 'GGCT', 'TUBB', 'LILRB4', 'NID1', 'LAMC1', 'IFIT5', 'LILRB1', 'BCAT1', 'CPM', 'PAPLN', 'ANP32B', 'PSMD5', 'TRPC6', 'PARVG', 'OTULIN', 'PDXDC1', 'IST1', 'MUC5AC', 'RFC3', 'ICAM1', 'RPL35', 'TRIM29', 'RAPGEF1', 'DSTN', 'KLC4'];
-    const all = order.map((name, i) => {
-      const ang = -Math.PI / 2 + (i / order.length) * Math.PI * 2;
-      return { name, ang, x: C + R * Math.cos(ang), y: C + R * Math.sin(ang) };
-    });
-    const at = Object.fromEntries(all.map((n) => [n.name, n]));
-    const e = PAIRS.map((p) => {
-      const A = at[p.a];
-      const B = at[p.b];
-      const mx = (A.x + B.x) / 2;
-      const my = (A.y + B.y) / 2;
-      const d = `M${A.x},${A.y} Q${C + (mx - C) * 0.25},${C + (my - C) * 0.25} ${B.x},${B.y}`;
-      return { ...p, d };
-    });
-    return { nodes: all, edges: e };
-  }, []);
-
-  const paint = (p: number) => {
+  const [view, setView] = useState<View>('Flat');
+  const state = useToggle(wrap, (p) => {
     mix.current = p;
-    edges.forEach((e, i) => {
-      const el = paths.current[i];
-      if (!el) return;
-      const r = e.stable + (e.unstable - e.stable) * p;
-      el.setAttribute('stroke', rgb(r >= 0 ? POS : NEG, Math.min(1, 0.15 + Math.abs(r) * 1.6)));
-      el.setAttribute('stroke-width', String(0.4 + Math.abs(r) * 4.2));
-    });
-  };
-  const state = useToggle(wrap, paint);
-  useEffect(() => paint(mix.current), [view]);
+  });
 
   return (
     <div ref={wrap} className={className}>
@@ -205,33 +230,7 @@ export const RewiringRing: React.FC<{ className?: string }> = ({ className }) =>
           </button>
         ))}
       </div>
-      {view === '3D' ? <Ring3D nodes={nodes} mix={mix} /> : <svg viewBox="0 0 500 500" className="w-full" role="img" aria-label="Ring network of the top rewired protein pairs; edges change sign between stable and unstable tumors">
-        <circle cx={C} cy={C} r={R} fill="none" stroke="#1f1f22" />
-        {edges.map((e, i) => (
-          <path key={i} ref={(el) => (paths.current[i] = el)} d={e.d} fill="none" strokeLinecap="round" />
-        ))}
-        {nodes.map((n) => {
-          const right = Math.cos(n.ang) >= 0;
-          const deg = (n.ang * 180) / Math.PI + (right ? 0 : 180);
-          return (
-            <g key={n.name}>
-              <circle cx={n.x} cy={n.y} r={2.6} fill="#ebe8e2" />
-              <text
-                x={n.x + Math.cos(n.ang) * 9}
-                y={n.y + Math.sin(n.ang) * 9}
-                transform={`rotate(${deg} ${n.x + Math.cos(n.ang) * 9} ${n.y + Math.sin(n.ang) * 9})`}
-                textAnchor={right ? 'start' : 'end'}
-                dominantBaseline="middle"
-                fill="#8c8982"
-                fontSize="9"
-                fontFamily="Inter Tight"
-              >
-                {n.name}
-              </text>
-            </g>
-          );
-        })}
-      </svg>}
+      <Ring view={view} mix={mix} />
       <div className="mt-4 px-2"><Legend state={state} /></div>
     </div>
   );

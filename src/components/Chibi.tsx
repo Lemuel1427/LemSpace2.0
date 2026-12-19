@@ -1,7 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
-const IGNORE = 'a,button,input,textarea,select,label,summary,img,svg,video,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,figcaption,[role="dialog"],.cv-overlay';
+const CONTENT =
+  'a,button,input,textarea,select,label,summary,img,svg,canvas,video,figure,table,dl,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,[role="dialog"]';
+
+/** True only for bare page background: not content, not loose text, and nothing that floats over the page. */
+const isBlank = (t: EventTarget | null) => {
+  if (!(t instanceof Element) || t.closest(CONTENT)) return false;
+  if (document.querySelector('[aria-modal="true"],.cv-overlay')) return false;
+  if ([...t.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim())) return false;
+  for (let e: Element | null = t; e; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') return false;
+  return true;
+};
+
 const BASE = `${import.meta.env.BASE_URL}img/`;
 // WebKit (Safari, every iOS browser) only keeps transparency with HEVC alpha; others use VP9 WebM.
 const isWebKit = typeof navigator !== 'undefined' && /Apple/.test(navigator.vendor);
@@ -19,16 +30,21 @@ export const ChibiPeek: React.FC = () => {
     link.as = 'video';
     link.href = SRC;
     document.head.appendChild(link);
+    // Judged on press, because a click that closes a panel has already removed it by the time it gets here.
+    let blank = false;
+    const onPress = (e: PointerEvent) => {
+      blank = isBlank(e.target);
+    };
     const onClick = (e: MouseEvent) => {
-      if (busy.current) return;
-      const t = e.target as Element | null;
-      if (!t || t.closest(IGNORE)) return;
+      if (busy.current || !blank || !isBlank(e.target)) return;
       if (window.getSelection()?.toString()) return;
       busy.current = true;
       setPeek({ id: Date.now(), side: Math.random() < 0.5 ? 'left' : 'right' });
     };
+    document.addEventListener('pointerdown', onPress, true);
     document.addEventListener('click', onClick);
     return () => {
+      document.removeEventListener('pointerdown', onPress, true);
       document.removeEventListener('click', onClick);
       link.remove();
     };
