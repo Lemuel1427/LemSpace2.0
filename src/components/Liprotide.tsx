@@ -16,7 +16,6 @@ const ROWS = [
   { key: 'sheet', label: '\u03b2-sheet', fill: 'bg-paper' },
   { key: 'helix', label: '\u03b1-helix', fill: 'bg-accent' },
 ] as const;
-const FULL = 46;
 
 const PAPER = [235, 232, 226];
 const RED = [227, 66, 52];
@@ -109,7 +108,7 @@ export const LiprotideFormation: React.FC = () => {
       DATA.forEach(({ native, bound }, i) =>
         ROWS.forEach(({ key }, j) => {
           const bar = bars.current[i * 2 + j];
-          if (bar) bar.style.transform = `scaleX(${(native[key] + (bound[key] - native[key]) * change) / FULL})`;
+          if (bar) bar.style.transform = `scaleX(${(native[key] + (bound[key] - native[key]) * change) / 100})`;
         }),
       );
 
@@ -214,9 +213,9 @@ export const LiprotideFormation: React.FC = () => {
                   <span
                     ref={(el) => { bars.current[i * 2 + j] = el; }}
                     className={`absolute inset-0 origin-left ${fill}`}
-                    style={{ transform: `scaleX(${native[key] / FULL})` }}
+                    style={{ transform: `scaleX(${native[key] / 100})` }}
                   />
-                  <span className="absolute -top-1 -bottom-1 w-px bg-muted" style={{ left: `${(native[key] / FULL) * 100}%` }} />
+                  <span className="absolute -top-1 -bottom-1 w-px bg-muted" style={{ left: `${native[key]}%` }} />
                 </span>
               </div>
             ))}
