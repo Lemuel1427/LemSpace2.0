@@ -719,27 +719,40 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className={`${wrap} py-28 md:py-40`}>
       <SectionHead num="06" title="Contact" />
-      <Reveal>
-        <p className="text-muted text-lg max-w-xl mb-10">
-          For research collaborations or questions about my work, email is the best way to reach me.
-        </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <a href={`mailto:${personalInfo.email}`} className="font-serif text-4xl sm:text-6xl md:text-7xl tracking-tight link-sweep break-all">
-            {personalInfo.email}
+      <div className="grid lg:grid-cols-12 gap-12 items-center">
+        <Reveal className="lg:col-span-8">
+          <p className="text-muted text-lg max-w-xl mb-10">
+            For research collaborations or questions about my work, email is the best way to reach me.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href={`mailto:${personalInfo.email}`} className="font-serif text-4xl sm:text-6xl tracking-tight link-sweep break-all">
+              {personalInfo.email}
+            </a>
+            <button onClick={copy} aria-label="Copy email address" className="text-muted hover:text-paper transition-colors cursor-pointer">
+              {copied ? <Check className="w-5 h-5 text-accent" /> : <Copy className="w-5 h-5" />}
+            </button>
+          </div>
+          <a
+            href={personalInfo.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 text-lg link-sweep"
+          >
+            LinkedIn <ArrowUpRight className="w-4 h-4 text-accent" />
           </a>
-          <button onClick={copy} aria-label="Copy email address" className="text-muted hover:text-paper transition-colors cursor-pointer">
-            {copied ? <Check className="w-5 h-5 text-accent" /> : <Copy className="w-5 h-5" />}
-          </button>
-        </div>
-        <a
-          href={personalInfo.linkedIn}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-2 text-lg link-sweep"
-        >
-          LinkedIn <ArrowUpRight className="w-4 h-4 text-accent" />
-        </a>
-      </Reveal>
+        </Reveal>
+        <Reveal delay={0.15} className="lg:col-span-4">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}img/lab-physiology.jpg`}
+              alt="Lemuel working at a laboratory computer"
+              loading="lazy"
+              className="w-full aspect-[69/74] object-cover grayscale-[35%]"
+            />
+            <figcaption className="mt-3 text-xs text-faint"><span className="text-muted">Fig. 7.</span> Physiology laboratory, De La Salle University.</figcaption>
+          </figure>
+        </Reveal>
+      </div>
       <div className="mt-24">
         <h3 className="text-sm text-faint mb-4">Memberships</h3>
         <ul className="grid md:grid-cols-2 gap-x-16 border-t border-rule">
