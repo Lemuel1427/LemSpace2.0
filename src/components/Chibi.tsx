@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
-const IGNORE = 'a,button,input,textarea,select,label,summary,img,svg,canvas,video,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,figcaption,[role="dialog"],.cv-overlay';
+const IGNORE = 'a,button,input,textarea,select,label,summary,img,svg,video,p,h1,h2,h3,h4,h5,h6,li,span,em,strong,figcaption,[role="dialog"],.cv-overlay';
 const BASE = `${import.meta.env.BASE_URL}img/`;
 // WebKit (Safari, every iOS browser) only keeps transparency with HEVC alpha; others use VP9 WebM.
 const isWebKit = typeof navigator !== 'undefined' && /Apple/.test(navigator.vendor);
