@@ -736,6 +736,7 @@ export const Skills: React.FC = () => (
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const [offDuty, setOffDuty] = useState(false);
   const copy = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopied(true);
@@ -768,13 +769,21 @@ export const Contact: React.FC = () => {
         </Reveal>
         <Reveal delay={0.15} className="lg:col-span-4">
           <figure>
-            <img
-              src={`${import.meta.env.BASE_URL}img/lab-physiology.jpg`}
-              alt="Lemuel working at a laboratory computer"
-              loading="lazy"
-              className="w-full aspect-[4/5] object-cover grayscale-[35%]"
-            />
-            <figcaption className="mt-3 text-xs text-faint"><span className="text-muted">Fig. 7.</span> Physiology laboratory, De La Salle University.</figcaption>
+            <div className="relative [-webkit-tap-highlight-color:transparent]" onClick={() => setOffDuty((o) => !o)}>
+              <img
+                src={`${import.meta.env.BASE_URL}img/lab-physiology.jpg`}
+                alt="Lemuel working at a laboratory computer"
+                loading="lazy"
+                className="w-full aspect-[4/5] object-cover grayscale-[35%]"
+              />
+              <img
+                src={`${import.meta.env.BASE_URL}img/violin.jpg`}
+                alt={offDuty ? 'Lemuel holding a violin' : ''}
+                loading="lazy"
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${offDuty ? 'opacity-100' : 'opacity-0'}`}
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-faint"><span className="text-muted">Fig. 7.</span> In my element.</figcaption>
           </figure>
         </Reveal>
       </div>
