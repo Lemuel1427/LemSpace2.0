@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { attachTurn } from '../lib/turn';
 
 type Segment = { chain: string; pts: [number, number, number][] };
 
@@ -10,6 +11,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> 
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext('2d')!;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const turn = reduce ? null : attachTurn(canvas, { home: false, maxPitch: 1.1 });
     let segs: Segment[] = [];
     let raf = 0;
     let visible = true;
@@ -30,6 +32,9 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> 
       last = now;
       if (!start) start = now;
       if (!reduce) angle += dt * 0.00012;
+      turn?.step(dt);
+      const yaw = angle + tilt.x * 0.5 - (turn?.yaw ?? 0);
+      const pitch = 0.25 + tilt.y * 0.4 + (turn?.pitch ?? 0);
       tilt.x += (tilt.tx - tilt.x) * 0.04;
       tilt.y += (tilt.ty - tilt.y) * 0.04;
       const progress = reduce ? 1 : Math.min((now - start) / drawInMs, 1);
@@ -39,10 +44,10 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> 
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
       const scale = Math.min(w, h) / 120;
-      const cy = Math.cos(angle + tilt.x * 0.5);
-      const sy = Math.sin(angle + tilt.x * 0.5);
-      const cx = Math.cos(0.25 + tilt.y * 0.4);
-      const sx = Math.sin(0.25 + tilt.y * 0.4);
+      const cy = Math.cos(yaw);
+      const sy = Math.sin(yaw);
+      const cx = Math.cos(pitch);
+      const sx = Math.sin(pitch);
 
       const project = (p: [number, number, number]) => {
         const x1 = p[0] * cy + p[2] * sy;
@@ -88,6 +93,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> 
       });
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.buttons) return;
       tilt.tx = (e.clientX / window.innerWidth - 0.5) * 2;
       tilt.ty = (e.clientY / window.innerHeight - 0.5) * 2;
     };
@@ -105,6 +111,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number }> 
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      turn?.detach();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
     };

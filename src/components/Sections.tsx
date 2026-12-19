@@ -17,6 +17,7 @@ import { EASE, Reveal, SectionHead, Rich } from './ui';
 import { ProteinCanvas } from './ProteinCanvas';
 import { RewiringRing } from './Rewiring';
 import { LogoMark } from './LogoMark';
+import { Globe } from './Globe';
 
 const wrap = 'max-w-[1320px] mx-auto px-6 md:px-10';
 
@@ -124,7 +125,7 @@ export const Hero: React.FC = () => {
         <ProteinCanvas className="w-full h-full" />
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent lg:via-ink/20" />
-      <motion.div style={{ y: lift }} className={`${wrap} relative w-full pb-14 md:pb-20 pt-32`}>
+      <motion.div style={{ y: lift }} className={`${wrap} pointer-events-none [&_p]:pointer-events-auto relative w-full pb-14 md:pb-20 pt-32`}>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -514,26 +515,13 @@ export const ResearchIndex: React.FC = () => {
   );
 };
 
-const place = (lon: number, lat: number) => [40 + (lon - 100) * 12, 40 + (40 - lat) * 12] as const;
-const MNL = place(121.0, 14.6);
 const stops = [
-  { name: 'Singapore', sub: 'NUS Science Summer Institute; AOAC SEA training, 2025', at: place(103.8, 1.35), end: false },
-  { name: 'Taipei', sub: 'Academia Sinica, Institute of Chemistry, 2026', at: place(121.56, 25.03), end: true },
-  { name: 'Tokyo', sub: 'GCI World 2026, The University of Tokyo', at: place(139.7, 35.68), end: true },
+  { name: 'Singapore', sub: 'NUS Science Summer Institute; AOAC SEA training, 2025', lon: 103.8, lat: 1.35, end: false },
+  { name: 'Taipei', sub: 'Academia Sinica, Institute of Chemistry, 2026', lon: 121.56, lat: 25.03, end: true },
+  { name: 'Tokyo', sub: 'GCI World 2026, The University of Tokyo', lon: 139.7, lat: 35.68, end: true },
 ];
 
 export const Journey: React.FC = () => {
-  const reduce = useReducedMotion();
-  const mapRef = useRef<SVGSVGElement>(null);
-  const seen = useInView(mapRef, { once: true, amount: 0.25 });
-  const show = reduce || seen;
-  const arc = (a: readonly [number, number], b: readonly [number, number]) => {
-    const mx = (a[0] + b[0]) / 2;
-    const my = (a[1] + b[1]) / 2;
-    const dx = b[0] - a[0];
-    const dy = b[1] - a[1];
-    return `M${a[0]},${a[1]} Q${mx + dy * 0.2},${my - dx * 0.2} ${b[0]},${b[1]}`;
-  };
   return (
     <section className={`${wrap} py-20 md:py-28`}>
       <div className="grid lg:grid-cols-12 gap-10 items-center">
@@ -544,47 +532,7 @@ export const Journey: React.FC = () => {
           </p>
         </Reveal>
         <div className="lg:col-span-8">
-          <svg ref={mapRef} viewBox="0 30 640 520" className="w-full" role="img" aria-label="Arcs from Manila to Singapore, Taipei and Tokyo">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <line key={`v${i}`} x1={i * 80} y1={0} x2={i * 80} y2={580} stroke="#1b1b1d" />
-            ))}
-            {Array.from({ length: 8 }).map((_, i) => (
-              <line key={`h${i}`} x1={0} y1={i * 80} x2={640} y2={i * 80} stroke="#1b1b1d" />
-            ))}
-            {stops.map((s, i) => (
-              <motion.path
-                key={s.name}
-                d={arc(MNL, s.at)}
-                fill="none"
-                stroke="#e34234"
-                strokeWidth={1.25}
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={show ? { pathLength: 1 } : undefined}
-                transition={{ duration: 1.6, ease: EASE, delay: 0.2 + i * 0.35 }}
-              />
-            ))}
-            <circle cx={MNL[0]} cy={MNL[1]} r={5} fill="#e34234" />
-            <circle cx={MNL[0]} cy={MNL[1]} r={11} fill="none" stroke="#e34234" strokeOpacity={0.4} />
-            <text x={MNL[0] + 16} y={MNL[1] + 5} fill="#ebe8e2" fontSize="16" fontFamily="Instrument Serif">
-              Manila
-            </text>
-            {stops.map((s, i) => (
-              <motion.g
-                key={s.name}
-                initial={reduce ? false : { opacity: 0 }}
-                animate={show ? { opacity: 1 } : undefined}
-                transition={{ duration: 0.8, delay: 1.2 + i * 0.35 }}
-              >
-                <circle cx={s.at[0]} cy={s.at[1]} r={3.5} fill="#ebe8e2" />
-                <text x={s.at[0] + (s.end ? -12 : 12)} y={s.at[1] + (s.end ? -14 : 5)} textAnchor={s.end ? 'end' : 'start'} fill="#ebe8e2" fontSize="16" fontFamily="Instrument Serif">
-                  {s.name}
-                </text>
-                <text x={s.at[0] + (s.end ? -12 : 12)} y={s.at[1] + (s.end ? -32 : 22)} textAnchor={s.end ? 'end' : 'start'} fill="#8c8982" fontSize="10" fontFamily="Inter Tight">
-                  {s.sub}
-                </text>
-              </motion.g>
-            ))}
-          </svg>
+          <Globe stops={stops} className="block w-full aspect-square sm:aspect-[16/13]" label="Globe with arcs from Manila to Singapore, Taipei and Tokyo" />
           <ul className="md:hidden mt-6 space-y-3 text-sm">
             {stops.map((s) => (
               <li key={s.name} className="flex gap-3">
@@ -806,8 +754,8 @@ export const Contact: React.FC = () => {
           ))}
         </ul>
       </div>
-      <div className="mt-32 flex justify-center">
-        <LogoMark className="w-48 md:w-64" />
+      <div className="mt-20 -mb-10 flex justify-center">
+        <LogoMark className="w-64 h-64 md:w-[350px] md:h-[350px]" />
       </div>
     </section>
   );
