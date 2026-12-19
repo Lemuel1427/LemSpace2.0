@@ -37,7 +37,6 @@ const HOLD = 2600;
 const MOVE = 1600;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-/** Drives a 0..1 value that rests on each state and eases between them while visible. */
 const useToggle = (ref: React.RefObject<Element | null>, onFrame: (p: number) => void) => {
   const reduce = useReducedMotion();
   const inView = useInView(ref, { amount: 0.2 });
@@ -94,7 +93,6 @@ const VIEW_ANGLE = 1.16;
 
 type View = 'Flat' | '3D';
 
-/** One drawing for both views: `open` runs from 0 (flat ring) to 1 (positive pairs arc up, negative pairs arc down). */
 const Ring: React.FC<{ view: View; mix: React.RefObject<number> }> = ({ view, mix }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const target = useRef(view);

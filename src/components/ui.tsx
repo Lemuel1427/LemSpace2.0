@@ -24,17 +24,15 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
   );
 };
 
-export const SectionHead: React.FC<{ num: string; title: string; note?: string }> = ({ num, title, note }) => (
+export const SectionHead: React.FC<{ num: string; title: string }> = ({ num, title }) => (
   <div className="border-t border-rule pt-6 mb-14 md:mb-20 grid grid-cols-12 gap-6 items-baseline">
     <span className="col-span-2 md:col-span-1 text-sm text-faint tabular-nums">{num}</span>
     <Reveal className="col-span-10 md:col-span-7">
       <h2 className="font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight">{title}</h2>
     </Reveal>
-    {note && <p className="hidden md:block col-span-4 text-sm text-muted leading-relaxed">{note}</p>}
   </div>
 );
 
-/** Smooth, inertial scrolling; switched off when the visitor prefers reduced motion. */
 export const useSmoothScroll = () => {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -53,7 +51,7 @@ export const useSmoothScroll = () => {
       const el = document.querySelector(id);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -20 });
+        lenis.scrollTo(el as HTMLElement);
       }
     };
     document.addEventListener('click', onClick);
@@ -65,7 +63,7 @@ export const useSmoothScroll = () => {
   }, []);
 };
 
-/** Renders text with *asterisk-marked* spans in italics (for scientific names). */
+// *Asterisks* mark scientific names, which go in italics.
 export const Rich: React.FC<{ text: string }> = ({ text }) => (
   <>
     {text.split(/(\*[^*]+\*)/g).map((part, i) =>

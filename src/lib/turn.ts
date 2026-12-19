@@ -21,7 +21,6 @@ type Options = {
 const STIFFNESS = 14;
 const DAMPING = 6.6;
 
-/** Lets a canvas be turned by dragging, with a slight lean toward the cursor. */
 export const attachTurn = (el: HTMLElement, { release, drag = true, lean = [0, 0], maxPitch = 0.7 }: Options): Turn => {
   let yaw = 0;
   let pitch = 0;
@@ -134,7 +133,7 @@ export const attachTurn = (el: HTMLElement, { release, drag = true, lean = [0, 0
 
 type Frame = { ctx: CanvasRenderingContext2D; w: number; h: number; now: number; turn: Turn | null };
 
-/** Runs a canvas figure: sizing, pausing off screen, dragging, and a single still frame under reduced motion. */
+// Under reduced motion `turn` is null and only one frame is drawn.
 export const runFigure = (canvas: HTMLCanvasElement, options: Options, draw: (f: Frame) => void) => {
   const ctx = canvas.getContext('2d')!;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

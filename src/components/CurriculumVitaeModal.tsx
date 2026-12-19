@@ -36,7 +36,9 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
       onClick={onClose}
     >
       <div
+        data-lenis-prevent
         role="dialog"
+        aria-modal="true"
         aria-label="Curriculum vitae"
         className="cv-card relative w-full max-w-4xl max-h-[90vh] my-auto bg-ink-2 border border-rule flex flex-col text-left overflow-hidden"
         onClick={(e) => e.stopPropagation()}
