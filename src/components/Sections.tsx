@@ -777,7 +777,7 @@ export const Contact: React.FC = () => {
                 className="w-full aspect-[4/5] object-cover grayscale-[35%]"
               />
               <img
-                src={`${import.meta.env.BASE_URL}img/violin.jpg`}
+                src={`${import.meta.env.BASE_URL}img/violin.jpg?v=2`}
                 alt={offDuty ? 'Lemuel holding a violin' : ''}
                 loading="lazy"
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${offDuty ? 'opacity-100' : 'opacity-0'}`}
