@@ -5,11 +5,11 @@ type V3 = [number, number, number];
 export type Stop = { name: string; sub: string; lon: number; lat: number; end: boolean };
 
 const MANILA = { lon: 121, lat: 14.6 };
-const CENTRE = { lon: 121, lat: 17 };
+const CENTER = { lon: 121, lat: 17 };
 const RAD = Math.PI / 180;
 
 const onSphere = (lon: number, lat: number): V3 => {
-  const l = (lon - CENTRE.lon) * RAD;
+  const l = (lon - CENTER.lon) * RAD;
   const p = lat * RAD;
   return [Math.cos(p) * Math.sin(l), -Math.sin(p), Math.cos(p) * Math.cos(l)];
 };
@@ -46,7 +46,7 @@ export const Globe: React.FC<{ stops: Stop[]; className?: string; label: string 
       if (!start) start = now;
       const s = turn ? (now - start) / 1000 : Infinity;
       const yaw = turn ? turn.yaw + 0.16 * Math.sin(s * 0.3) : 0;
-      const pitch = CENTRE.lat * RAD + (turn ? turn.pitch : 0);
+      const pitch = CENTER.lat * RAD + (turn ? turn.pitch : 0);
       const cy = Math.cos(yaw);
       const sy = Math.sin(yaw);
       const cp = Math.cos(pitch);

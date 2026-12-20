@@ -50,19 +50,19 @@ export const projectsData: Project[] = [
     role: "Developer",
     status: "Completed Project",
     date: "2026",
-    summary: "Developed mathematical deconvolution algorithms in Python and Streamlit to evaluate 15N isotopic labeling efficiency in heavy peptide internal standards for targeted proteomics.",
-    abstract: "Conducted at Academia Sinica Institute of Chemistry (Taipei, Taiwan). Traditional labeling efficiency estimators suffered from rigid single/dual-population assumptions. Built an NNLS algorithm across a 0-100% labeling grid with Bayesian Information Criterion (BIC) penalty to prevent overfitting to detector noise, integrating bootstrap confidence resampling and 300 DPI visualization exports.",
+    summary: "Rebuilt the deconvolution in a prototype Python/Streamlit tool that measures 15N isotopic labeling efficiency in heavy peptide internal standards for targeted proteomics.",
+    abstract: "Conducted at Academia Sinica Institute of Chemistry (Taipei, Taiwan). The prototype assumed only one or two labeling populations. I replaced that with NNLS deconvolution across a 0-100% labeling grid, with a Bayesian Information Criterion (BIC) penalty to prevent overfitting to noise, and added bootstrap confidence estimates and 300 DPI figure exports.",
     methodologies: [
       "Non-Negative Least Squares (NNLS) constrained matrix deconvolution",
       "Bayesian Information Criterion (BIC) model complexity regularization",
-      "Intensity weighting to eliminate detector noise bias",
+      "Intensity weighting to correct for detector noise bias",
       "Bootstrap resampling for empirical confidence interval calculation",
-      "Diagnostics and unit test validation suite resolving 9 core defects"
+      "One-command diagnostics and validation suite; nine software defects fixed"
     ],
     tools: ["Python", "Streamlit", "NumPy", "SciPy", "Matplotlib", "Skyline", "Thermo Proteome Discoverer"],
     keyOutcomes: [
       "Resolved mixed labeling populations without assuming how many there are",
-      "Upgraded publication-ready graphical outputs to 300 DPI",
+      "Raised figure exports to 300 DPI",
       "Reduced quantitative error in heavy peptide spike-in standards for MRM-HR workflows"
     ]
   },
@@ -182,8 +182,8 @@ export const projectsData: Project[] = [
     ],
     tools: ["GROMACS", "CHARMM-GUI", "PyMOL", "Python"],
     keyOutcomes: [
-      "The two kinase domains stayed in contact throughout but reorganized their interface, with one chain shifting asymmetrically at its αC helix and activation loop",
-      "Residue interaction energy networks are dominated by conserved salt bridges and charged residues",
+      "The two kinase domains stayed in contact throughout but reorganized their interface, and in one run, one chain shifted at its αC helix and activation loop",
+      "Within each domain, the residue interaction energy networks are dominated by conserved salt bridges and charged residues",
       "Two manuscripts in preparation as 1st author"
     ]
   },
@@ -398,7 +398,7 @@ export const experienceData: ExperienceItem[] = [
       "Extracted, digested, and purified PC9 lung adenocarcinoma proteins; isolated phosphopeptides using Ni-NTA/Fe3+ IMAC and StageTip micro-columns.",
       "Operated Thermo Scientific UltiMate 3000 UHPLC and Orbitrap Fusion Lumos Tribrid Mass Spectrometer with Xcalibur and Proteome Discoverer.",
       "Evaluated 5 LC gradient programs via targeted MRM-HR in Skyline with a 54-peptide spike-in panel and recommended the optimal method.",
-      "Built NNLS deconvolution with Bayesian Information Criterion (BIC) in Python/Streamlit for 15N isotopic labeling efficiency quantification, resolving 9 software defects.",
+      "Added NNLS deconvolution with a Bayesian Information Criterion (BIC) penalty to a prototype Python/Streamlit tool for 15N labeling efficiency, and fixed nine software defects.",
       "Designed a differential correlation (rewiring) pipeline across four lung cancer proteomic cohorts in R, benchmarked against differential abundance, WGCNA, and STRING, and nominated rewired composite biomarkers."
     ],
     skillsUsed: ["LC-MS/MS", "Orbitrap Fusion Lumos", "IMAC Phospho-enrichment", "Skyline", "Python", "Streamlit", "Proteome Discoverer", "RStudio"]
@@ -541,7 +541,7 @@ export const trainingData: TrainingItem[] = [
     id: "iso-17025-training",
     title: "ISO/IEC 17025:2017 Laboratory Management System Awareness Training",
     institution: "AOAC Southeast Asia; XPRT Analytical Services Corporation",
-    location: "Singapore; City of Makati",
+    location: "Singapore; Makati City, Philippines",
     period: "Aug 2025"
   },
   {
@@ -556,7 +556,7 @@ export const trainingData: TrainingItem[] = [
     id: "xprt-gdp-glp",
     title: "Training on Good Documentation and Laboratory Practices",
     institution: "XPRT Analytical Services Corporation",
-    location: "City of Makati, Philippines",
+    location: "Makati City, Philippines",
     period: "Jun 2025 - Aug 2025",
     summary: "OECD GLP principles, ALCOA+ documentation, SOP writing, and laboratory quality skills."
   }
@@ -647,13 +647,6 @@ export const certificationsData: CertificationItem[] = [
     category: "Laboratory Standards"
   },
   {
-    id: "chemist-licensure",
-    title: "Chemist Licensure (Registered Chemist - RCh)",
-    issuer: "Professional Regulation Commission, Republic of the Philippines",
-    date: "Oct 2025",
-    category: "Licensure"
-  },
-  {
     id: "r-programming-jhu",
     title: "R Programming",
     issuer: "The Johns Hopkins University",
@@ -689,11 +682,32 @@ export const certificationsData: CertificationItem[] = [
     category: "Bioinformatics & Omics"
   },
   {
+    id: "chemist-licensure",
+    title: "Chemist Licensure (Registered Chemist - RCh)",
+    issuer: "Professional Regulation Commission, Republic of the Philippines",
+    date: "Oct 2025",
+    category: "Licensure"
+  },
+  {
+    id: "game-theory-stanford",
+    title: "Game Theory",
+    issuer: "Stanford University",
+    date: "Sep 2025",
+    category: "Data Science & Coding"
+  },
+  {
     id: "iso-17025",
     title: "ISO/IEC 17025:2017 Laboratory Management System Awareness",
     issuer: "AOAC Southeast Asia & XPRT Analytical Services",
     date: "Aug 2025",
     category: "Laboratory Standards"
+  },
+  {
+    id: "nus-oral-presentation",
+    title: "Oral Presentation of Study",
+    issuer: "National University of Singapore",
+    date: "Jul 2025",
+    category: "Professional Development"
   },
   {
     id: "method-validation-chromatography",
@@ -708,27 +722,6 @@ export const certificationsData: CertificationItem[] = [
     issuer: "King Mongkut’s University of Technology Thonburi",
     date: "Jun 2025",
     category: "Data Science & Coding"
-  },
-  {
-    id: "game-theory-stanford",
-    title: "Game Theory",
-    issuer: "Stanford University",
-    date: "Sep 2025",
-    category: "Data Science & Coding"
-  },
-  {
-    id: "creative-web-design-tesda",
-    title: "Creative Web Design",
-    issuer: "TESDA / MFI Polytechnic Institute",
-    date: "Nov 2021",
-    category: "Data Science & Coding"
-  },
-  {
-    id: "nus-oral-presentation",
-    title: "Oral Presentation of Study",
-    issuer: "National University of Singapore",
-    date: "Jul 2025",
-    category: "Professional Development"
   },
   {
     id: "us-state-personal-growth",
@@ -752,6 +745,13 @@ export const certificationsData: CertificationItem[] = [
     category: "Professional Development"
   },
   {
+    id: "creative-web-design-tesda",
+    title: "Creative Web Design",
+    issuer: "TESDA / MFI Polytechnic Institute",
+    date: "Nov 2021",
+    category: "Data Science & Coding"
+  },
+  {
     id: "cisco-it-essentials",
     title: "IT Essentials",
     issuer: "Cisco Networking Academy; MFI Polytechnic Institute Inc.",
@@ -761,6 +761,12 @@ export const certificationsData: CertificationItem[] = [
 ];
 
 export const awardsData: AwardItem[] = [
+  {
+    id: "dost-excellence",
+    title: "DOST Excellence Award",
+    institution: "Philippine Department of Science and Technology",
+    date: "Sep 2025"
+  },
   {
     id: "magna-cum-laude",
     title: "Magna Cum Laude (cGPA 3.7 / 4.0)",
@@ -788,12 +794,6 @@ export const awardsData: AwardItem[] = [
     date: "May 2025"
   },
   {
-    id: "dost-excellence",
-    title: "DOST Excellence Award",
-    institution: "Philippine Department of Science and Technology",
-    date: "Sep 2025"
-  },
-  {
     id: "nus-ssi-study-award",
     title: "SSI Far East Organization Study Award",
     institution: "National University of Singapore",
@@ -801,10 +801,10 @@ export const awardsData: AwardItem[] = [
     description: "Awarded for outstanding academic status, NUS Science Summer Institute 2025."
   },
   {
-    id: "dlsu-star-scholar",
-    title: "DLSU Star Scholarship Award",
+    id: "dlsu-literature-essay",
+    title: "3rd Place, Essay Category (36th DLSU Annual Awards for Literature)",
     institution: "De La Salle University - Manila",
-    date: "Jun 2021"
+    date: "Mar 2022"
   },
   {
     id: "dost-merit-scholar",
@@ -813,10 +813,10 @@ export const awardsData: AwardItem[] = [
     date: "Sep 2021",
   },
   {
-    id: "dlsu-literature-essay",
-    title: "3rd Place, Essay Category (36th DLSU Annual Awards for Literature)",
+    id: "dlsu-star-scholar",
+    title: "DLSU Star Scholarship Award",
     institution: "De La Salle University - Manila",
-    date: "Mar 2022"
+    date: "Jun 2021"
   },
   {
     id: "lsgh-highest-honors",

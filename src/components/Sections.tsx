@@ -153,7 +153,7 @@ export const Hero: React.FC = () => {
           </Reveal>
           <Reveal delay={0.85} className="md:col-span-4 md:col-start-9">
             <p className="text-xs text-faint leading-relaxed">
-              <span className="text-muted">Fig. 1.</span> C&alpha; trace of the RIPK1 kinase domain dimer (PDB 6RLN), the
+              <span className="text-muted">Fig. 1.</span> C&alpha; trace of two RIPK1 kinase domains (PDB 6RLN), the
               structure behind my molecular dynamics study.
             </p>
           </Reveal>
@@ -182,7 +182,7 @@ export const About: React.FC = () => {
             <div className="overflow-hidden">
               <motion.img
                 src={`${import.meta.env.BASE_URL}img/lab-fumehood.jpg`}
-                alt="Lemuel at a fume hood in the DLSU chemistry laboratory"
+                alt="Lemuel at a fume hood at the National University of Singapore"
                 className="w-full aspect-[4/5] object-cover grayscale-[35%] contrast-[1.05]"
                 initial={{ scale: 1.08 }}
                 whileInView={{ scale: 1 }}
@@ -244,7 +244,7 @@ const featured = [
     when: '2025 - present',
     where: 'De La Salle University - Manila',
     title: 'Structural and energy networks of the RIPK1 kinase domain',
-    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains did not come apart, but they reorganized their interface, and one chain shifted asymmetrically at its αC helix and activation loop. Energy networks show the pair held together mainly by conserved salt bridges.',
+    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains did not come apart, but they reorganized their interface, and in one run, one chain shifted at its αC helix and activation loop. Energy networks show that each domain is held together mainly by conserved salt bridges.',
     meta: 'Primary research, 1st author. Manuscripts in preparation.',
     visual: 'protein' as const,
   },
@@ -310,7 +310,7 @@ const FeaturedVisual: React.FC<{ kind: 'liprotide' | 'network' | 'protein' }> = 
         <ProteinCanvas className="w-full h-full" drawInMs={1800} draggable={false} />
       </div>
       <figcaption className="mt-3 text-xs text-faint">
-        <span className="text-muted">Fig. 5.</span> RIPK1 kinase domain dimer, PDB 6RLN.
+        <span className="text-muted">Fig. 5.</span> A pair of RIPK1 kinase domains, PDB 6RLN.
       </figcaption>
     </figure>
   );
@@ -449,7 +449,7 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
 };
 
 type SortKey = 'date' | 'name' | 'topic' | 'status';
-const STATUS_ORDER = ['Active Research', 'Under Review', 'Published', 'Completed Thesis', 'Completed Project', 'Proposed'];
+const STATUS_ORDER = ['Active Research', 'Under Review', 'Published', 'Completed Project', 'Proposed'];
 const years = (d: string) => {
   const ys = (d.match(/\d{4}/g) || []).map(Number);
   const ongoing = /current/i.test(d);
@@ -478,7 +478,7 @@ export const ResearchIndex: React.FC = () => {
   }, [sort]);
   const choose = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, asc: !s.asc } : { key, asc: true }));
-  const SortBtn: React.FC<{ k: SortKey; label: string; className?: string }> = ({ k, label, className = '' }) => {
+  const sortButton = (k: SortKey, label: string, className = '') => {
     const on = sort.key === k;
     return (
       <button
@@ -503,16 +503,16 @@ export const ResearchIndex: React.FC = () => {
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm mb-4 md:hidden" role="group" aria-label="Sort projects">
           <span className="text-faint">Sort</span>
-          <SortBtn k="date" label="Date" />
-          <SortBtn k="name" label="Name" />
-          <SortBtn k="topic" label="Topic" />
-          <SortBtn k="status" label="Status" />
+          {sortButton('date', 'Date')}
+          {sortButton('name', 'Name')}
+          {sortButton('topic', 'Topic')}
+          {sortButton('status', 'Status')}
         </div>
         <div className="hidden md:grid grid-cols-12 gap-4 pb-3 text-sm" role="group" aria-label="Sort projects">
-          <SortBtn k="date" label="Date" className="col-span-2" />
-          <SortBtn k="name" label="Name" className="col-span-6" />
-          <SortBtn k="topic" label="Topic" className="col-span-2" />
-          <SortBtn k="status" label="Status" className="col-span-2 justify-end" />
+          {sortButton('date', 'Date', 'col-span-2')}
+          {sortButton('name', 'Name', 'col-span-6')}
+          {sortButton('topic', 'Topic', 'col-span-2')}
+          {sortButton('status', 'Status', 'col-span-2 justify-end')}
         </div>
       </Reveal>
       <ul className="border-t border-rule">

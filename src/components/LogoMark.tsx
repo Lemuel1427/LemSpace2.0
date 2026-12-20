@@ -40,10 +40,10 @@ const ridge = (i: number, wave: number): V3[] => {
   const yStart = TOP + t * 335;
   const knee = 150 + t * 6;
   const bump = (1 - t) * (112 + 14 * wave) + 6;
-  const centre = 282 + 10 * wave * (1 - t);
+  const center = 282 + 10 * wave * (1 - t);
   const raw = (x: number) => {
     const drop = (yStart - CORNER) / (1 + Math.exp((x - knee) / 20));
-    const hill = bump * Math.exp(-(((x - centre) / 44) ** 2));
+    const hill = bump * Math.exp(-(((x - center) / 44) ** 2));
     return CORNER + drop - hill * (x > knee - 30 ? 1 : 0.3);
   };
   // Pin every line to the frame: start on the left edge, end in the right corner.

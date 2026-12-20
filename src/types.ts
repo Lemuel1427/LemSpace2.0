@@ -4,7 +4,7 @@ export interface Project {
   subtitle: string;
   category: 'Omics' | 'Metabolomics & Drug Discovery' | 'Computational & ML' | 'Nanotechnology & Materials' | 'Community & Data Systems';
   role: string;
-  status: 'Published' | 'Under Review' | 'Active Research' | 'Proposed' | 'Completed Thesis' | 'Completed Project';
+  status: 'Published' | 'Under Review' | 'Active Research' | 'Proposed' | 'Completed Project';
   date: string;
   summary: string;
   abstract: string;

@@ -3,7 +3,7 @@ import { attachTurn } from '../lib/turn';
 
 type Segment = { chain: string; pts: [number, number, number][] };
 
-/** C-alpha trace of the RIPK1 kinase domain dimer (PDB 6RLN); data in public/data/ripk1_6rln_ca.json. */
+/** C-alpha trace of two RIPK1 kinase domains (PDB 6RLN); data in public/data/ripk1_6rln_ca.json. */
 export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number; draggable?: boolean }> = ({ className, drawInMs = 2600, draggable = true }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -15,6 +15,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number; dr
     let segs: Segment[] = [];
     let raf = 0;
     let visible = true;
+    let gone = false;
     let start = 0;
     let last = 0;
     let angle = 0.6;
@@ -25,6 +26,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number; dr
       const r = canvas.getBoundingClientRect();
       canvas.width = r.width * dpr;
       canvas.height = r.height * dpr;
+      if (reduce && segs.length) raf = requestAnimationFrame(draw);
     };
 
     const draw = (now: number) => {
@@ -85,11 +87,12 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number; dr
     fetch(`${import.meta.env.BASE_URL}data/ripk1_6rln_ca.json`)
       .then((r) => r.json())
       .then((data: Segment[]) => {
+        if (gone) return;
         const all = data.flatMap((s) => s.pts);
         const c = [0, 1, 2].map((k) => all.reduce((a, p) => a + p[k], 0) / all.length);
         segs = data.map((s) => ({ chain: s.chain, pts: s.pts.map((p) => [p[0] - c[0], p[1] - c[1], p[2] - c[2]]) as Segment['pts'] }));
         resize();
-        raf = requestAnimationFrame(draw);
+        if (!reduce) raf = requestAnimationFrame(draw);
       });
 
     const onMove = (e: PointerEvent) => {
@@ -109,6 +112,7 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number; dr
     window.addEventListener('resize', resize);
     if (!reduce) window.addEventListener('pointermove', onMove);
     return () => {
+      gone = true;
       cancelAnimationFrame(raf);
       io.disconnect();
       turn?.detach();
@@ -117,5 +121,5 @@ export const ProteinCanvas: React.FC<{ className?: string; drawInMs?: number; dr
     };
   }, [drawInMs, draggable]);
 
-  return <canvas ref={canvasRef} className={className} aria-label="Rotating C-alpha trace of the RIPK1 kinase domain dimer" role="img" />;
+  return <canvas ref={canvasRef} className={className} aria-label="Rotating C-alpha trace of two RIPK1 kinase domains" role="img" />;
 };

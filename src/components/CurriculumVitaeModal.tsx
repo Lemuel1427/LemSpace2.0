@@ -4,6 +4,9 @@ import { X, Printer } from 'lucide-react';
 import { Rich } from './ui';
 import { personalInfo, experienceData, educationData, certificationsData, projectsData } from '../data/portfolioData';
 
+const SELECTED = ['liprotides-curcumin', 'ripk1-kinase-networks', 'lung-cancer-rewiring', 'gcms-alcoholic-beverages', 'nnls-15n-deconvolution'];
+const selected = projectsData.filter((p) => SELECTED.includes(p.id)).sort((a, b) => SELECTED.indexOf(a.id) - SELECTED.indexOf(b.id));
+
 interface CurriculumVitaeModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -117,7 +120,7 @@ export const CurriculumVitaeModal: React.FC<CurriculumVitaeModalProps> = ({ isOp
           <section>
             <H2>Selected research</H2>
             <div className="space-y-4">
-              {projectsData.slice(0, 5).map((proj) => (
+              {selected.map((proj) => (
                 <div key={proj.id} className="break-inside-avoid">
                   <div className="flex flex-col sm:flex-row sm:justify-between gap-x-4">
                     <span className="text-paper"><Rich text={proj.title} /></span>
