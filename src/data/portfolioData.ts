@@ -167,7 +167,7 @@ export const projectsData: Project[] = [
   {
     id: "ripk1-kinase-networks",
     title: "Structural and Energy Network Studies of the RIPK1 Kinase Domain",
-    subtitle: "In Silico Study of a Cell Death Master Switch",
+    subtitle: "Molecular Dynamics of a Cell Death Switch",
     category: "Computational & ML",
     role: "Primary Researcher & 1st Author",
     status: "Active Research",
@@ -452,8 +452,8 @@ export const experienceData: ExperienceItem[] = [
     location: "City of Manila, Philippines",
     period: "Jan 2023 - Aug 2024",
     description: [
-      "Built a digital census serving over 1,000 residents in Barangay 675 Paco, replacing manual paper rosters with real-time analytics.",
-      "Led the prototyping of eco-friendly scented candles by upcycling spent coffee grounds and husks, designing a circular economy revenue stream for a local cooperative."
+      "Built a digital census serving over 1,000 residents in Barangay 675 Paco, replacing paper rosters.",
+      "Led the prototyping of eco-friendly scented candles by upcycling spent coffee grounds and husks, as a possible source of income for a local cooperative."
     ],
     skillsUsed: ["Data Governance", "Digital Transformation", "Green Chemistry", "Circular Economy", "Stakeholder Engagement"]
   },
@@ -626,7 +626,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "scientific-communication",
-    title: "Research Leadership & Soft Skills",
+    title: "Communication & Leadership",
     skills: [
       { name: "ACS Author Lab (IMRaD Publishing)", context: "Manuscript writing & peer review" },
       { name: "Grant Writing & Budgeting", context: "PITAHC project formulation" },

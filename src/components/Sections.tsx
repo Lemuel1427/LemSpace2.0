@@ -551,7 +551,7 @@ export const Journey: React.FC = () => {
     <section className={subsection}>
       <div className="grid lg:grid-cols-12 gap-10 items-center">
         <Reveal className="lg:col-span-4">
-          <h3 className="font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight">Manila, and outward.</h3>
+          <h3 className="font-serif text-4xl md:text-5xl leading-[1.02] tracking-tight">Beyond Manila</h3>
           <p className="mt-5 text-muted leading-relaxed">
             Based in Manila, with training and research in Singapore and Taipei, and data science coursework with the University of Tokyo.
           </p>
