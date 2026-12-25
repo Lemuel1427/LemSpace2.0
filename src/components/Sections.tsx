@@ -167,7 +167,7 @@ export const About: React.FC = () => {
   const paras = personalInfo.fullBio.split(/\n\s*\n/);
   const facts = [
     ['Based in', 'San Pedro, Laguna & Manila, Philippines'],
-    ['Studying', 'MS Data Science, DLSU (2026 - )'],
+    ['Studying', 'MS Data Science, DLSU (2026 - 2028)'],
     ['License', 'Registered Chemist (PRC, 2025)'],
     ['Degree', 'BS Biochemistry, Magna Cum Laude'],
     ['Languages', 'English, Filipino; French and Japanese (basic)'],
@@ -225,7 +225,7 @@ const featured = [
     when: '2025 - 2026',
     where: 'De La Salle University - Manila',
     title: 'Bean-derived liprotide nanocarriers for curcumin',
-    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung albumin liprotides encapsulated the most curcumin (91%), while soy globulin liprotides were cytotoxic on their own, and even more once loaded with curcumin. This is my undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
+    body: 'Mung bean and soybean protein-oleic acid complexes that carry curcumin against HT-29 colorectal cancer cells. Mung bean albumin liprotides encapsulated the most curcumin (91%), while soybean globulin liprotides were cytotoxic on their own, and even more once loaded with curcumin. This is my undergraduate thesis, which received the Outstanding Undergraduate Thesis Award.',
     meta: 'Published, Chemical Papers (Springer Nature). Co-first author (of 5).',
     link: 'https://doi.org/10.1007/s11696-026-05493-y',
     visual: 'liprotide' as const,
@@ -235,7 +235,7 @@ const featured = [
     when: '2026',
     where: 'Academia Sinica, Institute of Chemistry (Taipei)',
     title: 'Network rewiring across four lung cancer proteomes',
-    body: 'Which proteins stop moving together as a tumor changes? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds what abundance, WGCNA and STRING miss. In chromosomally unstable tumors, most significant pairs did not just weaken; they reversed. Machine learning then asked whether adding rewired proteins helps classify patients better than differentially abundant ones alone. Turns out, it depends on the cohort.',
+    body: 'How do protein relationships change across different lung cancer-associated conditions? I built differential correlation networks for four lung cancer cohorts and 11 group contrasts, then tested whether rewiring finds information that abundance, WGCNA and STRING miss. In chromosomally unstable tumors, most significant pairs did not just weaken; they reversed. Machine learning then explored whether considering rewired proteins helps classify patients better than looking at just their proteins that shifted abundances. Turns out, it depends on the cohort.',
     meta: 'Independent project during my internship in the Yu-Ju Chen Lab. Written in R.',
     visual: 'network' as const,
   },
@@ -244,7 +244,7 @@ const featured = [
     when: '2025 - present',
     where: 'De La Salle University - Manila',
     title: 'Structural and energy networks of the RIPK1 kinase domain',
-    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains did not come apart, but they reorganized their interface, and in one run, one chain shifted at its αC helix and activation loop. Energy networks show that each domain is held together mainly by conserved salt bridges.',
+    body: 'Three microsecond-long simulations of a pair of kinase domains of RIPK1, the switch between cell survival and death. The two chains did not come apart, but they reorganized their interface, and in one run, one chain shifted at its αC helix and activation loop. Energy networks showed that each domain is held together mainly by conserved salt bridges.',
     meta: 'Primary research, 1st author. Manuscripts in preparation.',
     visual: 'protein' as const,
   },
@@ -300,7 +300,7 @@ const FeaturedVisual: React.FC<{ kind: 'liprotide' | 'network' | 'protein' }> = 
           <RewiringRing />
         </div>
         <figcaption className="mt-3 text-xs text-faint">
-          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of Satpathy et al., 2025). Each edge is a pair&rsquo;s Spearman correlation within one tumor group; width follows its strength.
+          <span className="text-muted">Fig. 4.</span> Top rewired protein pairs between chromosomally stable and unstable lung adenocarcinomas (my reanalysis of <a href="https://doi.org/10.1016/j.ccell.2025.07.011" target="_blank" rel="noreferrer" className={textLink}>Satpathy et al., 2025</a>). Each edge is a pair&rsquo;s Spearman correlation within one tumor group; width represents correlation strength.
         </figcaption>
       </figure>
     );
@@ -374,7 +374,7 @@ const ProjectPanel: React.FC<{ project: Project | null; onClose: () => void }> =
             data-lenis-prevent
             role="dialog"
             aria-modal="true"
-            aria-label={project.title}
+            aria-label={plain(project.title)}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -455,7 +455,7 @@ const years = (d: string) => {
   const ongoing = /current/i.test(d);
   return { end: ongoing ? 9999 : Math.max(...ys, 0), start: ys.length ? Math.min(...ys) : 9999 };
 };
-const plain = (t: string) => t.replace(/\*/g, '');
+const plain = (t: string) => t.replace(/[*^~]/g, '');
 const byDate = (a: Project, b: Project) => {
   const A = years(a.date), B = years(b.date);
   return B.end - A.end || B.start - A.start;
@@ -723,7 +723,7 @@ export const Skills: React.FC = () => (
           <ul className="space-y-3">
             {cat.skills.map((s) => (
               <li key={s.name}>
-                <p className="text-sm leading-snug">{s.name}</p>
+                <p className="text-sm leading-snug"><Rich text={s.name} /></p>
                 {s.context && <p className="text-xs text-faint leading-snug">{s.context}</p>}
               </li>
             ))}

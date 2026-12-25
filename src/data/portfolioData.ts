@@ -4,7 +4,7 @@ export const personalInfo = {
   name: "Lemuel Angelo Rayel",
   fullBio: `I am a Registered Chemist and a Data Science graduate student from the Philippines, drawn to the place where experimental and computational biochemistry meet data science.
 
-I've always loved the bench, where I could wield chemical principles to develop concrete solutions for clinical problems. But inside, I still wondered about the deeper known unknowns, such as why proteins and small molecules interact the way they do, and what chemistry drives the effects we see. Soon, I got just as curious about the unknown unknowns, the patterns and anomalies hiding in all the molecular data we collect. I never could pick one, so I didn't.`,
+I've always loved the bench, where I could wield chemical principles to develop concrete solutions for clinical problems. But inside, I still wondered about the deeper known unknowns, such as why proteins and small molecules interact the way they do, and what chemistry drives the effects we see. Soon, I got just as curious about the unknown unknowns, the patterns and anomalies hiding in all the molecular data we collect. I could never pick just one to study. So, I didn't.`,
   email: "lemuel.rayel@gmail.com",
   location: "San Pedro, Laguna & Manila, Philippines",
   linkedIn: "https://www.linkedin.com/in/lemuel-angelo-rayel"
@@ -31,8 +31,8 @@ export const projectsData: Project[] = [
     tools: ["Agilent 1260 Infinity II HPLC-DAD", "Shimadzu IRSpirit ATR-FTIR", "TA Instruments DSC 25", "FLUOstar Omega Microplate Reader", "Telstar LyoQuest Freeze Dryer", "UV-Vis Spectroscopy"],
     keyOutcomes: [
       "Published in Chemical Papers (Springer Nature) as co-first author (of 5)",
-      "Mung albumin liprotides showed the highest curcumin encapsulation efficiency (91%)",
-      "Soy globulin liprotides reduced HT-29 viability to 67.43 ± 1.01% alone and 61.33 ± 2.68% with curcumin after 24 h",
+      "Mung bean albumin liprotides showed the highest curcumin encapsulation efficiency (91%)",
+      "Soybean globulin liprotides reduced HT-29 viability to 67.43 ± 1.01% alone and 61.33 ± 2.68% with curcumin after 24 h",
       "Received the Outstanding Undergraduate Thesis Award at De La Salle University - Manila"
     ],
     publicationInfo: {
@@ -44,13 +44,13 @@ export const projectsData: Project[] = [
   },
   {
     id: "nnls-15n-deconvolution",
-    title: "15N Labeling-Efficiency App",
+    title: "^15^N Labeling-Efficiency App",
     subtitle: "NNLS Deconvolution with a BIC Penalty",
     category: "Computational & ML",
     role: "Developer",
     status: "Completed Project",
     date: "2026",
-    summary: "Rebuilt the deconvolution in a prototype Python/Streamlit tool that measures 15N isotopic labeling efficiency in heavy peptide internal standards for targeted proteomics.",
+    summary: "Rebuilt the deconvolution in a prototype Python/Streamlit tool that measures ^15^N isotopic labeling efficiency in heavy peptide internal standards for targeted proteomics.",
     abstract: "Conducted at Academia Sinica Institute of Chemistry (Taipei, Taiwan). The prototype assumed only one or two labeling populations. I replaced that with NNLS deconvolution across a 0-100% labeling grid, with a Bayesian Information Criterion (BIC) penalty to prevent overfitting to noise, and added bootstrap confidence estimates and 300 DPI figure exports.",
     methodologies: [
       "Non-Negative Least Squares (NNLS) constrained matrix deconvolution",
@@ -103,10 +103,10 @@ export const projectsData: Project[] = [
     status: "Completed Project",
     date: "2026",
     summary: "Prepared PC9 lung adenocarcinoma samples from cell lysis to phosphopeptide enrichment, acquired them on an Orbitrap Fusion Lumos, and analyzed the proteome and phosphoproteome in R.",
-    abstract: "PC9 cells carry an activating EGFR mutation. I lysed the cells (SDC/SLS buffer, heat, sonication), precipitated and quantified the proteins, reduced and alkylated them, digested with Lys-C/trypsin, desalted on C18 StageTips, and enriched phosphopeptides by Ni-NTA/Fe3+ IMAC. Triplicate proteome and phosphoproteome runs were acquired by DDA and searched in Proteome Discoverer, then analyzed in R for reproducibility, phosphosite characterization, functional enrichment, and kinase activity.",
+    abstract: "PC9 cells carry an activating EGFR mutation. I lysed the cells (SDC/SLS buffer, heat, sonication), precipitated and quantified the proteins, reduced and alkylated them, digested with Lys-C/trypsin, desalted on C~18~ StageTips, and enriched phosphopeptides by Ni-NTA/Fe^3+^ IMAC. Triplicate proteome and phosphoproteome runs were acquired by DDA and searched in Proteome Discoverer, then analyzed in R for reproducibility, phosphosite characterization, functional enrichment, and kinase activity.",
     methodologies: [
-      "SDC/SLS lysis, CHCl3/MeOH precipitation, BCA quantification, TCEP/IAM reduction and alkylation, Lys-C/trypsin digestion",
-      "C18 StageTip desalting; Ni-NTA/Fe3+ IMAC phosphopeptide enrichment with SDB-XC desalting",
+      "SDC/SLS lysis, CHCl~3~/MeOH precipitation, BCA quantification, TCEP/IAM reduction and alkylation, Lys-C/trypsin digestion",
+      "C~18~ StageTip desalting; Ni-NTA/Fe^3+^ IMAC phosphopeptide enrichment with SDB-XC desalting",
       "DDA on a Dionex UltiMate 3000 UHPLC with an Orbitrap Fusion Lumos; Proteome Discoverer (Sequest HT, Percolator, IMP-ptmRS)",
       "Replicate reproducibility (Pearson correlation, PCA); phosphosites filtered at ≥75% localization probability and normalized to parent-protein abundance",
       "GO/KEGG enrichment and kinase-substrate enrichment analysis (KSEA) in R"
@@ -130,7 +130,7 @@ export const projectsData: Project[] = [
       "Targeted MRM-HR of light/heavy peptide pairs with parallel Glu-C and Lys-C spectral libraries",
       "Manual peak review and integration in Skyline",
       "Quality filters: idotp ≥ 0.90, mass error within 10 ppm, library dot product ≥ 0.80",
-      "Consensus accuracy from the median log2 light-to-heavy ratio across methods; composite ranking in R"
+      "Consensus accuracy from the median log~2~ light-to-heavy ratio across methods; composite ranking in R"
     ],
     tools: ["Skyline", "R", "Excel"],
     keyOutcomes: [
@@ -347,14 +347,14 @@ export const projectsData: Project[] = [
   },
   {
     id: "gci-home-credit",
-    title: "Home Credit Default Risk and Telecom Pricing Analysis",
+    title: "Home Credit Default Risk and Telecom Customer Retention Analysis",
     subtitle: "GCI World 2026, Matsuo-Iwasawa Laboratory, The University of Tokyo",
     category: "Computational & ML",
     role: "Participant, GCI World 2026",
     status: "Completed Project",
     date: "2026",
-    summary: "Built a loan repayment risk prediction workflow for the Home Credit Default Risk competition and a data-informed proposal on Philippine telecom competition and plan pricing.",
-    abstract: "For the Home Credit Default Risk competition, engineered tabular features and compared multiple model families through validation, exploring feature engineering, hyperparameter tuning, and ensembles. For the final business assignment, developed a proposal on Philippine telecommunications competition and plan pricing from operator reports, public plan information, GDP, and wage data.",
+    summary: "Built a loan repayment risk prediction workflow for the Home Credit Default Risk competition and a data-informed proposal for keeping telecom customers who are down to their last active line.",
+    abstract: "For the Home Credit Default Risk competition, engineered tabular features and compared multiple model families through validation, exploring feature engineering, hyperparameter tuning, and ensembles. For the final business assignment, analyzed churn in the course's telecom customer records and proposed check-in calls for household accounts down to one active line, with a break-even cost estimate and a randomized trial plan set against the Philippine telecom market.",
     methodologies: [
       "Feature engineering on tabular credit data",
       "Logistic regression, decision trees, histogram gradient boosting, LightGBM, CatBoost, and XGBoost",
@@ -395,10 +395,10 @@ export const experienceData: ExperienceItem[] = [
     location: "Taipei, Taiwan",
     period: "Jun 2026 - Sep 2026",
     description: [
-      "Extracted, digested, and purified PC9 lung adenocarcinoma proteins; isolated phosphopeptides using Ni-NTA/Fe3+ IMAC and StageTip micro-columns.",
+      "Extracted, digested, and purified PC9 lung adenocarcinoma proteins; isolated phosphopeptides using Ni-NTA/Fe^3+^ IMAC and StageTip micro-columns.",
       "Operated Thermo Scientific UltiMate 3000 UHPLC and Orbitrap Fusion Lumos Tribrid Mass Spectrometer with Xcalibur and Proteome Discoverer.",
-      "Evaluated 5 LC gradient programs via targeted MRM-HR in Skyline with a 54-peptide spike-in panel and recommended the optimal method.",
-      "Added NNLS deconvolution with a Bayesian Information Criterion (BIC) penalty to a prototype Python/Streamlit tool for 15N labeling efficiency, and fixed nine software defects.",
+      "Evaluated five LC gradient programs via targeted MRM-HR in Skyline with a 54-peptide spike-in panel and recommended the optimal method.",
+      "Added NNLS deconvolution with a Bayesian Information Criterion (BIC) penalty to a prototype Python/Streamlit tool for ^15^N labeling efficiency, and fixed nine software defects.",
       "Designed a differential correlation (rewiring) pipeline across four lung cancer proteomic cohorts in R, benchmarked against differential abundance, WGCNA, and STRING, and nominated rewired composite biomarkers."
     ],
     skillsUsed: ["LC-MS/MS", "Orbitrap Fusion Lumos", "IMAC Phospho-enrichment", "Skyline", "Python", "Streamlit", "Proteome Discoverer", "RStudio"]
@@ -427,7 +427,7 @@ export const experienceData: ExperienceItem[] = [
     description: [
       "Maintained and propagated mammalian cell lines (HEK293) and lung cancer cells (GL01) under strict aseptic BSL-2 conditions.",
       "Executed ELISA protocols for immune response biomarkers and performed TRIzol-based RNA extractions with spectrophotometric validation.",
-      "Co-authored the EMC-3P proposal to PITAHC on Philippine poisonous plants for anticancer lead discovery, synthesizing the ethnopharmacological literature."
+      "Co-authored the EMC-3P proposal to PITAHC on Philippine poisonous plants for anticancer lead discovery, synthesizing the literature with internal ethnopharmacological findings."
     ],
     skillsUsed: ["Cell Culture (HEK293, GL01)", "ELISA", "RNA Extraction", "Spectrophotometry", "Aseptic Technique"]
   },
@@ -453,7 +453,7 @@ export const experienceData: ExperienceItem[] = [
     period: "Jan 2023 - Aug 2024",
     description: [
       "Built a digital census serving over 1,000 residents in Barangay 675 Paco, replacing paper rosters.",
-      "Led the prototyping of eco-friendly scented candles by upcycling spent coffee grounds and husks, as a possible source of income for a local cooperative."
+      "Formulated and prototyped eco-friendly scented candles by upcycling spent coffee grounds and husks, as a possible source of income for Cafe Amadeo Development Cooperative."
     ],
     skillsUsed: ["Data Governance", "Digital Transformation", "Green Chemistry", "Circular Economy", "Stakeholder Engagement"]
   },
@@ -511,7 +511,7 @@ export const trainingData: TrainingItem[] = [
     institution: "Matsuo-Iwasawa Laboratory, The University of Tokyo",
     location: "Tokyo, Japan",
     period: "Sep 2026 - Dec 2026",
-    summary: "Python data analysis, statistical modeling and machine learning, the Home Credit Default Risk competition, and a final business assignment on Philippine telecom pricing."
+    summary: "Python data analysis, statistical modeling and machine learning, feature engineering, ensemble modeling and cross-validation for credit default prediction, and building a business case for telecom customer retention, from churn analysis to cost, break-even and trial planning."
   },
   {
     id: "sinica-proteomics-training",
@@ -542,7 +542,8 @@ export const trainingData: TrainingItem[] = [
     title: "ISO/IEC 17025:2017 Laboratory Management System Awareness Training",
     institution: "AOAC Southeast Asia; XPRT Analytical Services Corporation",
     location: "Singapore; Makati City, Philippines",
-    period: "Aug 2025"
+    period: "Aug 2025",
+    summary: "Awareness of the standard's general, structural, resource, process, and management system requirements, including impartiality and confidentiality, personnel competence, metrological traceability, method validation, measurement uncertainty, document and record control, risk-based thinking, nonconforming work and corrective action, and internal audits."
   },
   {
     id: "nus-ssi-2025",
@@ -565,7 +566,7 @@ export const trainingData: TrainingItem[] = [
 export const membershipsData: MembershipItem[] = [
   { name: "Integrated Chemists of the Philippines", role: "Regular Member", period: "2025 - Present" },
   { name: "American Chemical Society", role: "Community Associate", period: "2024 - Present" },
-  { name: "CBBC Symphony Orchestra", role: "Violino Primo", period: "2015 - Present" },
+  { name: "CBBC Symphony Orchestra", role: "Violino Primo", period: "2015 - 2026" },
   { name: "DLSU Alternative Learning System", role: "Volunteer Student-Teacher", period: "2025 - 2026" },
   { name: "AOAC International", role: "Student Member", period: "2025 - 2026" },
   { name: "AOAC Southeast Asia", role: "Student Member", period: "2025 - 2026" },
@@ -589,8 +590,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "Differential Scanning Calorimetry (TA Instruments DSC 25)", context: "Thermal denaturation of protein complexes" },
       { name: "UV-Vis & Microplate Reader (FLUOstar Omega)", context: "Bradford assay, PrestoBlue cell viability" },
       { name: "Protein Extraction & Lyophilization", context: "Alkaline extraction, isoelectric precipitation, freeze drying" },
-      { name: "Ni-NTA/Fe3+ IMAC Enrichment", context: "Phosphopeptide isolation" },
-      { name: "StageTip C18 / SDB-XC Desalting", context: "Peptide clean-up for MS" },
+      { name: "Ni-NTA/Fe^3+^ IMAC Enrichment", context: "Phosphopeptide isolation" },
+      { name: "StageTip C~18~ / SDB-XC Desalting", context: "Peptide clean-up for MS" },
       { name: "Mammalian Cell Culture", context: "HEK293, PC9, GL01 lines, aseptic protocols" },
       { name: "ELISA & TRIzol RNA Extraction", context: "Immune biomarker & nucleic acid quantification" },
       { name: "Powder XRD & SEM", context: "Nanomaterial characterization (NUS)" },
@@ -606,7 +607,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "R & RStudio (Bioconductor)", context: "PCA, Pearson correlation, KSEA, GO/KEGG" },
       { name: "Streamlit", context: "Scientific web apps & analytical pipelines" },
       { name: "TypeScript / JavaScript", context: "Web interfaces for scientific tools" },
-      { name: "Plotly, Seaborn & Matplotlib", context: "300 DPI figures" },
+      { name: "Plotly, Seaborn, & Matplotlib", context: "High-quality figures and visualization" },
       { name: "MATLAB & OriginPro", context: "Numerical modeling & curve fitting" }
     ]
   },
@@ -620,7 +621,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Cytoscape", context: "Metabolic interaction network analysis" },
       { name: "ProteoWizard (MSConvert)", context: "mzXML/mzML spectral conversion" },
       { name: "GROMACS & CHARMM-GUI", context: "Atomistic molecular dynamics trajectories" },
-      { name: "PyMOL, Swiss-Model & AutoDock", context: "Macromolecular modeling & docking" },
+      { name: "PyMOL, Swiss-Model, & AutoDock", context: "Macromolecular modeling & docking" },
       { name: "UniProt & SwissDock", context: "Sequence and ligand binding prediction" }
     ]
   },

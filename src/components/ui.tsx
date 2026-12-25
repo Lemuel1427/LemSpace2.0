@@ -63,11 +63,13 @@ export const useSmoothScroll = () => {
   }, []);
 };
 
-// *Asterisks* mark scientific names, which go in italics.
+// Inline marks: *scientific name* is italic, ^3+^ is superscript, ~2~ is subscript.
+const MARKS = { '*': 'em', '^': 'sup', '~': 'sub' } as const;
 export const Rich: React.FC<{ text: string }> = ({ text }) => (
   <>
-    {text.split(/(\*[^*]+\*)/g).map((part, i) =>
-      part.startsWith('*') && part.endsWith('*') && part.length > 2 ? <em key={i}>{part.slice(1, -1)}</em> : <React.Fragment key={i}>{part}</React.Fragment>
-    )}
+    {text.split(/(\*[^*]+\*|\^[^^]+\^|~[^~]+~)/g).map((part, i) => {
+      const Tag = part.length > 2 && part[0] === part[part.length - 1] ? MARKS[part[0] as keyof typeof MARKS] : undefined;
+      return Tag ? <Tag key={i}>{part.slice(1, -1)}</Tag> : <React.Fragment key={i}>{part}</React.Fragment>;
+    })}
   </>
 );
